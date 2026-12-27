@@ -214,6 +214,11 @@ body.subview .top img{display:none}
 .fishtag{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12.5px;margin:2px 3px 2px 0}
 .fishtag.small{border-color:var(--coral);color:var(--coral-2)}
 
+/* quiz */
+.qopt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;font-size:17px;line-height:1.35;color:var(--text);background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;cursor:pointer}
+.qopt b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--line);display:grid;place-items:center}
+.qopt.right{border-color:var(--green);background:rgba(111,191,115,.16)}.qopt.wrong{border-color:var(--red);background:rgba(224,83,61,.16)}.qopt.dim{opacity:.55}
+
 /* running now + map */
 #spotMap{height:380px;border-radius:14px;border:1px solid var(--line);margin-top:8px;background:#1d2a33}
 @media(max-width:520px){#spotMap{height:320px}}
@@ -258,6 +263,10 @@ body.subview .top img{display:none}
   </div>
   <div class="card" style="border-color:var(--coral)" id="homeDeadline"></div>
 
+  <div class="card">
+    <div class="dayhead"><h3>🧠 Boat licence quiz</h3><a href="#" onclick="go('quiz');return false" class="small">Play →</a></div>
+    <p class="small muted">The official practice tests and 114 more questions. Reads aloud for the drive.</p>
+  </div>
   <div class="card">
     <div class="dayhead"><h3>🗳️ New merch: the mottos</h3><a href="#" onclick="go('merch');return false" class="small">Vote →</a></div>
     <p class="small muted">Mottos No. 1 and No. 2 are now official. Vote on tees, hoodies, fishing shirts, bucket hats, mugs and stickers — and pick a name for the boat.</p>
@@ -499,9 +508,17 @@ body.subview .top img{display:none}
   </div>
 </section>
 
+<!-- ========== QUIZ ========== -->
+<section class="view" id="v-quiz">
+  <div class="sec"><div class="eyebrow">Boat licence</div><h2>Quiz</h2><div class="sub">Pass mark in the real test: 26 out of 30.</div></div>
+  <div id="qzOut"><div class="card muted">Loading questions…</div></div>
+</section>
+
 <!-- ========== BOAT LICENCE ========== -->
 <section class="view" id="v-licence">
   <div class="sec"><div class="eyebrow">Next job for the crew</div><h2>Get your boat licence</h2><div class="sub">Victoria calls it a marine licence. Study, one multiple-choice test, one form.</div></div>
+  <div class="card" style="border-color:var(--gold)"><h3>📖 Study</h3><p class="small">The three official practice tests, plus 114 more questions from the handbook. Works without signal once it's been opened.</p>
+    <div class="row"><button class="btn" onclick="go('quiz')">🧠 Start the quiz</button><a class="btn ghost" style="text-decoration:none;text-align:center" href="https://safetransport.vic.gov.au/wp-content/uploads/2023/10/ST204_2023_update_ST-Vic__Boating-Safety-Handbook_Full-Doc_V1INT.pdf" target="_blank" rel="noopener">⬇️ Handbook (PDF, 16 MB)</a></div></div>
   <div class="card"><h3>Who's got theirs?</h3><div id="licWho"></div><p class="small muted">Tap when you've got it. Shared with the crew.</p></div>
   <div class="card">
     <h3>⚖️ Do I actually need one?</h3>
@@ -528,6 +545,23 @@ body.subview .top img{display:none}
       <li><b>Pay the licence fee</b>, then tick yourself off at the top of this page.</li>
     </ol>
     <p><a class="btn sm" style="text-decoration:none;display:inline-block" href="https://www.vicroads.vic.gov.au/licences/boat-motorbike-other-licences/marine-boat-licence" target="_blank" rel="noopener">Start at VicRoads →</a></p>
+  </div>
+  <div class="card">
+    <h3>⚡ Booking it fast</h3>
+    <p class="small"><b>Quickest: an accredited course, not VicRoads.</b> Providers run the official test themselves, so there's no VicRoads test queue. Some give you the certificate the same night, and some run it all online. You still go to VicRoads afterwards to have the licence issued.</p>
+    <ul class="tidy small">
+      <li><b>Places to try</b> (not checked by us): <a href="https://vicboatlicence.com.au/" target="_blank" rel="noopener">Vic Boat Licence</a> (online with a video-call test) · <a href="https://www.boatschool.com.au/" target="_blank" rel="noopener">Boatschool</a> (Docklands, one evening) · <a href="https://www.melbourneboattraining.com.au/" target="_blank" rel="noopener">Melbourne Boat Training</a> (one evening).</li>
+      <li><b>Ask them:</b> are you accredited by Safe Transport Victoria, when is your next date, do we get the certificate the same day, and is a re-sit included?</li>
+    </ul>
+    <p class="small"><b>If you'd rather sit it at VicRoads:</b></p>
+    <ul class="tidy small">
+      <li><b>Call 13 11 71 or go to a centre.</b> It's by appointment. We couldn't find online booking for the boat test.</li>
+      <li><b>Monday 28 December is a public holiday,</b> so call first thing Tuesday 29th. Friday 1 January is one too.</li>
+      <li><b>Say "marine licence knowledge test".</b> Ask for the earliest date at any centre, and about cancellations.</li>
+      <li><b>Have a card ready:</b> you pay when you book. Cancel at least 24 hours ahead or you lose the fee.</li>
+      <li><b>Take the same proof of ID</b> to the test and to collect the licence. Bring the application form filled in.</li>
+      <li><b>Combine trips:</b> ask Ace to lodge the boat and trailer transfers at the same visit.</li>
+    </ul>
   </div>
   <div class="card">
     <h3>💵 What it costs</h3>
@@ -1315,7 +1349,7 @@ const ICON={
  conditions:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
  more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
-const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['licence','Boat Licence','🎓'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰'],['archive','Past Boats','🗄️']];
+const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['licence','Boat Licence','🎓'],['quiz','Licence Quiz','🧠'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰'],['archive','Past Boats','🗄️']];
 function navBtn(id,label){return `<button data-v="${id}" onclick="${id==='more'?'openMenu()':`go('${id}')`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${label}</button>`}
 $('nav').innerHTML=navBtn('home','Home')+navBtn('boat','Boat')+navBtn('conditions','Conditions')+navBtn('money','Money')+navBtn('more','Menu');
 const menuHTML=(list,fromSheet)=>list.map(([id,l,e])=>`<button onclick="go('${id}'${fromSheet?",'replace'":''})"><span>${e}</span>${l}</button>`).join('');
@@ -1337,6 +1371,7 @@ function go(v,mode){
   if(v!==curView)window.scrollTo({top:0});
   curView=v; document.body.classList.toggle('subview',v!=='home');
   if(v==='archive') loadArchive();
+  if(v==='quiz') quizHome(); else if(window.speechSynthesis)speechSynthesis.cancel();
   if(v==='conditions'&&!condLoaded) loadConditions();
   if(v==='conditions'){if(!SPECIES_GUIDE)loadGuides();else setTimeout(()=>{if(spotMap&&$('spotMap').offsetWidth){spotMap.invalidateSize();renderSpots()}},60)}
 }
@@ -1378,7 +1413,7 @@ $('stagePill').textContent='Stage: '+STAGES[STAGE_NOW];
 $('stageNo').textContent=`Stage ${STAGE_NOW+1} of ${STAGES.length}`; $('stageLbl').innerHTML=STAGES.map(s=>`<span>${s}</span>`).join('');
 (()=>{const el=$('homeDeadline');if(!REGO_DUE){el.style.display='none';return}
   const d=Math.round((new Date(REGO_DUE+'T12:00')-new Date().setHours(12,0,0,0))/864e5);
-  el.innerHTML=`<div class="dayhead"><h3>⏰ Lodge the rego transfer</h3><b style="color:var(--coral-2)">${d>0?d+' day'+(d===1?'':'s')+' left':d===0?'due today':'overdue'}</b></div><p class="small">Due 9 January 2027. Boat <b>and</b> trailer: they're separate transfers. <a href="#" onclick="go('legal');return false">What's missing on the form →</a></p>`})();
+  el.innerHTML=`<div class="dayhead"><h3>⏰ Lodge the rego transfer</h3><b style="color:var(--coral-2)">${d>0?d+' day'+(d===1?'':'s')+' left':d===0?'due today':'overdue'}</b></div><p class="small">Due 9 January 2027, which is a Saturday, so aim for Friday 8th. Boat <b>and</b> trailer: they're separate transfers. <a href="#" onclick="go('legal');return false">What's missing on the form →</a></p>`})();
 $('boatFacts').innerHTML=BOAT_FACTS.map(([k,v])=>`<tr><th style="width:38%">${k}</th><td>${esc(v)}</td></tr>`).join('');
 const tl=a=>a.map(e=>`<div class="ev ${e.future?'future':''}"><div class="when">${e.when}</div>${esc(e.what)}</div>`).join('');
 $('boatTimeline').innerHTML=tl(BOAT_TIMELINE); $('readyLog').innerHTML=tl(READY_LOG);
@@ -1922,7 +1957,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='2.1.4', APP_DATE='28-12-2026';
+const APP_VERSION='2.2.0', APP_DATE='28-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){
@@ -2055,6 +2090,76 @@ async function renderSpots(){
   fit();setTimeout(fit,120);
 }
 function flyTo(lat,lon){if(spotMap&&$('spotMap').offsetWidth){spotMap.setView([lat,lon],13);$('spotMap').scrollIntoView({behavior:'smooth',block:'center'})}}
+
+/* ================= LICENCE QUIZ ================= */
+// data/quiz.json: tests = Safe Transport Victoria's own practice tests with their answers · own = our questions from the 2023 handbook (p = printed page).
+let QZ=null, qzTopic='';
+const qs=()=>S.quiz=S.quiz||{players:[],wrong:[],speak:false,cur:null,best:{}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+async function quizLoad(){if(QZ)return QZ;const d=await fetch('data/quiz.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+  const all={};d.tests.forEach((t,ti)=>t.q.forEach((q,i)=>all[`t${ti+1}-${i+1}`]={...q,src:`${t.name}, question ${i+1}`}));d.own.forEach((q,i)=>all['h'+i]={...q,src:'Handbook question · '+q.t});
+  // fetch the pictures now so the quiz works without signal later
+  Object.values(all).forEach(q=>{if(q.img)new Image().src=`data/quiz/${q.img}.png`});
+  return QZ={...d,all}}
+async function quizHome(){
+  try{await quizLoad()}catch(e){$('qzOut').innerHTML='<div class="card">Couldn\'t load the questions. Open this page once with signal and it will work offline after that.</div>';return}
+  const q=qs();if(q.cur&&!q.cur.done){quizShow();return}
+  const topics=[...new Set(QZ.own.map(x=>x.t))], names=['Merv','Ace','Bouncing',...q.players.filter(p=>!['Merv','Ace','Bouncing'].includes(p))];
+  $('qzOut').innerHTML=`<div class="card" style="border-color:var(--coral)"><p class="small" style="margin:0">🚗 <b>In the car?</b> A passenger holds the phone. Turn on "Read aloud" and the driver can just listen and call out A, B or C.</p></div>
+  <div class="card"><h3>Who's playing?</h3><p class="small muted">Pick more than one and it takes turns, keeping score for each.</p>
+    <div class="chips">${names.map(n=>`<button class="chip ${q.players.includes(n)?'on':''}" onclick="quizPlayer(this.textContent)">${esc(n)}</button>`).join('')}<button class="chip" onclick="quizAdd()">＋ Add</button></div>
+    <label class="item" style="margin:8px 0 0;font-size:15px;color:var(--text)"><input type="checkbox" ${q.speak?'checked':''} onchange="qs().speak=this.checked;save();if(this.checked)say('Read aloud is on')"><div class="main">🔊 Read aloud</div></label></div>
+  <div class="card" style="border-color:var(--gold)"><div class="eyebrow">Official</div><h3>Practice tests</h3><p class="small muted">Safe Transport Victoria's own questions and answers, 30 in each. They say the tests include sample questions from the real one.</p>
+    ${QZ.tests.map((t,i)=>`<div class="item"><div class="main"><b>${t.name}</b><div class="small muted">${q.best[t.name]!=null?`Best: ${q.best[t.name]} / 30 ${q.best[t.name]>=26?'✅ pass':''}`:'not tried yet'}</div></div><button class="btn sm" style="flex:0" onclick="quizStart('t${i+1}')">Start</button></div>`).join('')}</div>
+  <div class="card"><h3>More practice</h3>
+    <div class="item"><div class="main"><b>Mock test</b><div class="small muted">30 random questions from everything</div></div><button class="btn sm" style="flex:0" onclick="quizStart('mock')">Start</button></div>
+    <div class="item"><div class="main"><b>Long drive</b><div class="small muted">All ${QZ.own.length} handbook questions, shuffled. Stop any time</div></div><button class="btn sm" style="flex:0" onclick="quizStart('long')">Start</button></div>
+    <div class="item"><div class="main"><b>Ones we got wrong</b><div class="small muted">${q.wrong.length} to fix</div></div><button class="btn sm" style="flex:0" ${q.wrong.length?'':'disabled style="opacity:.4"'} onclick="quizStart('wrong')">Start</button></div>
+    <p class="small" style="margin:12px 0 6px"><b>By topic</b></p><div class="chips">${topics.map((t,i)=>`<button class="chip" onclick="quizStart('topic',${i})">${esc(t)}</button>`).join('')}</div></div>
+  <p class="small muted">Practice tests and handbook: <a href="https://safetransport.vic.gov.au/on-the-water/recreational-boating/boat-licence-and-registration/marine-licence-practice-tests/marine-licence-practice-test-1/" target="_blank" rel="noopener">Safe Transport Victoria</a>. A few typos fixed. The extra questions are ours, from the 2023 handbook. Rules change, so the official site has the final say.</p>`;
+}
+function quizPlayer(n){const q=qs();q.players=q.players.includes(n)?q.players.filter(x=>x!==n):[...q.players,n];save();quizHome()}
+function quizAdd(){const n=(prompt('Name?')||'').trim().slice(0,16);if(n&&!qs().players.includes(n)){qs().players.push(n);save();quizHome()}}
+function quizStart(kind,ti){const q=qs(),ids=Object.keys(QZ.all),topics=[...new Set(QZ.own.map(x=>x.t))];let list,name;
+  if(/^t\d$/.test(kind)){list=ids.filter(i=>i.startsWith(kind+'-'));name=QZ.tests[kind[1]-1].name}
+  else if(kind==='mock'){list=shuf(ids).slice(0,30);name='Mock test'}
+  else if(kind==='long'){list=shuf(ids.filter(i=>i[0]==='h'));name='Long drive'}
+  else if(kind==='wrong'){list=shuf(q.wrong.filter(i=>QZ.all[i]));name='Ones we got wrong'}
+  else{list=shuf(ids.filter(i=>i[0]==='h'&&QZ.all[i].t===topics[ti]));name=topics[ti]}
+  if(!list.length)return;
+  // official tests keep their printed answer order; ours are shuffled
+  q.cur={name,list,ord:list.map(i=>i[0]==='h'?shuf([0,1,2]):[0,1,2]),i:0,pick:null,players:q.players.length?[...q.players]:['You'],score:{},asked:{},miss:[],done:false};save();quizShow(true)}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-AU';u.rate=.95;speechSynthesis.speak(u)}
+function quizRead(){const c=qs().cur,q=QZ.all[c.list[c.i]];
+  if(c.pick===null)say(`${c.players.length>1?c.players[c.i%c.players.length]+'. ':''}${q.q} ${q.say?'The picture shows: '+q.say:''} ${c.ord[c.i].map((o,k)=>'ABC'[k]+'. '+q.o[o]+'.').join(' ')}`);
+  else say(`${c.ord[c.i][c.pick]===q.a?'Correct.':'No.'} The answer is ${'ABC'[c.ord[c.i].indexOf(q.a)]}. ${q.o[q.a]}. ${q.w||''}`)}
+function quizShow(fresh){const s=qs(),c=s.cur;if(c.done)return quizEnd();
+  const id=c.list[c.i],q=QZ.all[id];if(!q){s.cur=null;save();return quizHome()}
+  const who=c.players[c.i%c.players.length],tot=Object.values(c.score).reduce((a,b)=>a+b,0),n=c.i+(c.pick===null?0:1);
+  $('qzOut').innerHTML=`<div class="card"><div class="dayhead"><b>${esc(c.name)}</b><span class="small muted">${c.i+1} of ${c.list.length} · ${tot}/${n} right</span></div>
+    <div style="height:6px;border-radius:4px;background:var(--line);margin:8px 0 12px"><div style="height:6px;border-radius:4px;background:var(--gold);width:${n/c.list.length*100}%"></div></div>
+    ${c.players.length>1?`<div class="eyebrow">${esc(who)}'s turn</div>`:''}
+    <p style="font-size:20px;line-height:1.35;font-weight:600;margin:6px 0 12px">${esc(q.q)}</p>
+    ${q.img?`<div style="background:#fff;border-radius:12px;padding:12px;text-align:center;margin-bottom:12px"><img src="data/quiz/${q.img}.png" alt="${esc(q.say)}" style="max-width:100%;max-height:220px"></div>`:''}
+    ${c.ord[c.i].map((o,k)=>{const right=o===q.a,p=c.pick!==null;return `<button class="qopt ${p?(right?'right':k===c.pick?'wrong':'dim'):''}" ${p?'disabled':''} onclick="quizPick(${k})"><b>${'ABC'[k]}</b><span>${esc(q.o[o])}</span></button>`}).join('')}
+    ${c.pick!==null?`<div style="margin:12px 0"><b style="font-size:18px;color:${c.ord[c.i][c.pick]===q.a?'var(--green)':'var(--coral-2)'}">${c.ord[c.i][c.pick]===q.a?'✅ Correct':'❌ Not this time'}</b>${q.w?`<p class="small">${esc(q.w)}</p>`:''}<p class="small muted">${esc(q.src)}${q.p?` · handbook p. ${q.p}`:''}</p></div><button class="btn" style="width:100%;padding:15px;font-size:17px" onclick="quizNext()">${c.i+1<c.list.length?'Next':'See results'}</button>`:''}
+    <div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="quizRead()">🔊 Read it</button><button class="btn ghost sm" onclick="quizStop()">Stop here</button></div></div>
+    ${c.players.length>1?`<div class="card small">${c.players.map(p=>`<b>${esc(p)}</b> ${c.score[p]||0}/${c.asked[p]||0}`).join(' · ')}</div>`:''}`;
+  if(fresh){window.scrollTo({top:0});if(s.speak)quizRead()}
+}
+function quizPick(k){const s=qs(),c=s.cur;if(c.pick!==null)return;const id=c.list[c.i],q=QZ.all[id],who=c.players[c.i%c.players.length],ok=c.ord[c.i][k]===q.a;
+  c.pick=k;c.asked[who]=(c.asked[who]||0)+1;if(ok){c.score[who]=(c.score[who]||0)+1;s.wrong=s.wrong.filter(x=>x!==id)}else{c.miss.push(id);if(!s.wrong.includes(id))s.wrong.push(id)}
+  save();quizShow();if(s.speak)quizRead()}
+function quizNext(){const c=qs().cur;if(c.i+1>=c.list.length){c.done=true;save();return quizEnd()}c.i++;c.pick=null;save();quizShow(true)}
+function quizStop(){const c=qs().cur;if(!Object.keys(c.asked).length){qs().cur=null;save();return quizHome()}c.done=true;c.early=true;save();quizEnd()}
+function quizEnd(){const s=qs(),c=s.cur,right=Object.values(c.score).reduce((a,b)=>a+b,0),n=Object.values(c.asked).reduce((a,b)=>a+b,0),full=n===30&&c.list.length===30,pass=full&&right>=26;
+  if(full&&/^Practice Test/.test(c.name)&&!(s.best[c.name]>=right))s.best[c.name]=right;save();
+  const msg=full?(pass?'✅ That\'s a pass':`Not yet: you need 26, so ${26-right} more`):`${Math.round(right/n*100)}% (the pass mark is 87%)`;
+  $('qzOut').innerHTML=`<div class="card" style="text-align:center"><div class="eyebrow">${esc(c.name)}</div><div style="font-family:var(--serif);font-size:52px;color:var(--gold)">${right} / ${n}</div><p><b>${msg}</b></p>
+    ${c.players.length>1?[...c.players].sort((a,b)=>(c.score[b]||0)/(c.asked[b]||1)-(c.score[a]||0)/(c.asked[a]||1)).map((p,i)=>`<div class="item"><div class="main" style="text-align:left">${['🥇','🥈','🥉'][i]||'·'} ${esc(p)}</div><div class="amt">${c.score[p]||0}/${c.asked[p]||0}</div></div>`).join(''):''}
+    <button class="btn" style="width:100%;margin-top:12px" onclick="qs().cur=null;save();quizHome()">Back to the quiz menu</button></div>
+    ${c.miss.length?`<div class="card"><h3>Worth another look</h3>${c.miss.map(i=>{const q=QZ.all[i];return `<div class="item"><div class="main"><b>${esc(q.q)}</b><div class="small" style="color:var(--green)">${esc(q.o[q.a])}</div>${q.p?`<div class="small muted">Handbook p. ${q.p}</div>`:''}</div></div>`}).join('')}</div>`:''}`;
+  if(s.speak)say(`${right} out of ${n}. ${pass?'That is a pass!':''}`);window.scrollTo({top:0})}
 
 /* ================= BOOT ================= */
 function renderAll(){renderChecks();renderMonths();renderSplit();renderMoney();renderTodo();renderWish();renderMerch();renderNames();renderOrder();renderTrips();renderPlans();renderUpkeep()}

@@ -1,6 +1,6 @@
 // Gorn Fishing — offline service worker (network-first so updates reach installed phones)
-const CACHE = 'gorn-v27';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './assets/copco-logo.svg', './assets/copco-logo-retro-tight.svg', './assets/copco-logo-retro.png', './photos/mq552-on-trailer.jpg'];
+const CACHE = 'gorn-v28';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './assets/copco-logo.svg', './assets/copco-logo-retro-tight.svg', './assets/copco-logo-retro.png', './photos/mq552-on-trailer.jpg', './data/quiz.json', './data/quiz/PT1_Q15.png', './data/quiz/PT1_Q16.png', './data/quiz/PT1_Q2.png', './data/quiz/PT1_Q20.png', './data/quiz/PT1_Q25.png', './data/quiz/PT1_Q8.png', './data/quiz/PT2_Q1.png', './data/quiz/PT2_Q15.png', './data/quiz/PT2_Q20.png', './data/quiz/PT2_Q21.png', './data/quiz/PT2_Q22.png', './data/quiz/PT3_Q13.png', './data/quiz/PT3_Q18.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

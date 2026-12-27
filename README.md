@@ -11,6 +11,7 @@ The official app of **CoPCO — the Co-operative of Pleasure Craft Owners**: Mer
 | **Home** | Crew, progress stage, today's Gorn Index, kitty, next jobs |
 | **The Boat** | Photos, identity & specs, builder history, value scenarios, good-for / not, pre-purchase inspection |
 | **Boat Licence** | How to get a Victorian marine licence: steps, costs, practice tests, who's got theirs |
+| **Licence Quiz** | Safe Transport Victoria's 3 practice tests + 114 handbook questions (`data/quiz.json`), multi-player, read aloud, offline |
 | **Get Legal** | Marine & fishing licences, rego, insurance, safety gear (Victoria) — costs, easiest route, timings |
 | **On the Water** | Towing (incl. Kia Carnival verdict), ramps near Seaford, launching tips, maiden-voyage checklist |
 | **Get it Ready** | Log, mechanic checklist, mechanics, won't-start checklist |
