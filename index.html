@@ -278,7 +278,7 @@ body.subview .top img{display:none}
     <h3>🚦 Before the first run</h3>
     <p class="small muted">If any of these is a no, the boat stays on the trailer.</p>
     <ul class="tidy small">
-      <li><b>A licensed adult aboard.</b> Someone without a licence can only drive with a licensed over-18 on board, ready to take over. <a href="#" onclick="go('licence');return false">Get your boat licence →</a></li>
+      <li><b>Bouncing aboard.</b> They're our only licensed skipper so far. Merv and Ace can only drive with Bouncing on board, ready to take over. <a href="#" onclick="go('licence');return false">Get your boat licence →</a></li>
       <li><b>Boat and trailer rego both current</b>, with the transfers lodged.</li>
       <li><b>Liability cover</b> in place.</li>
       <li><b>Safety gear aboard and in date.</b></li>
@@ -506,7 +506,7 @@ body.subview .top img{display:none}
   <div class="card">
     <h3>⚖️ Do I actually need one?</h3>
     <p class="small"><b>To drive, yes.</b> Anyone operating a powered recreational boat on Victorian waters needs a marine licence. Passengers don't. <span class="tag v">✓</span></p>
-    <p class="small"><b>The exception:</b> you can drive without one under direct supervision, if the supervisor is over 18, holds the right licence, and is on board where they can take control immediately. <span class="tag v">✓</span> Good for practice, but it means <b>at least one of us needs a licence before the first run</b>.</p>
+    <p class="small"><b>The exception:</b> you can drive without one under direct supervision, if the supervisor is over 18, holds the right licence, and is on board where they can take control immediately. <span class="tag v">✓</span> Good for practice. <b>Bouncing is licensed</b>, so until Merv and Ace have theirs, no Bouncing means no boat.</p>
     <p class="small">Your car licence doesn't cover it, though it does let you tow the trailer.</p>
   </div>
   <div class="card">
@@ -1196,7 +1196,7 @@ const BOAT_TIMELINE = [
 const READY_LOG = [
   {when:'27 Dec 2026', what:'Bought. Photos taken of the hull, builder\'s plate, motor and trailer.'},
   {when:'28 Dec 2026', what:'Crew confirms the motor works.'},
-  {when:'Early Jan 2027', what:'First run. Close to the ramp, light wind, licensed skipper.', future:true},
+  {when:'Early Jan 2027', what:'First run. Close to the ramp, light wind, Bouncing aboard as licensed skipper.', future:true},
   {when:'Around then', what:'First inspection (list on the Boat page), and a mechanic: compression, oil injection, impeller, fuel system.', future:true},
 ];
 const STAGES = ['Bought','Paperwork','Check-over','Safety','Maiden','Gorn'];
@@ -1244,7 +1244,7 @@ const SEED_TODOS = [
   {t:'Pay Ace $2,500 for the boat and kitty', id:'mq552-pay-bouncing', who:'Bouncing', list:'Now'},
   {t:'Get your boat licence', id:'mq552-lic-merv', who:'Merv', list:'Now'},
   {t:'Get your boat licence', id:'mq552-lic-ace', who:'Ace', list:'Now'},
-  {t:'Get your boat licence', id:'mq552-lic-bouncing', who:'Bouncing', list:'Now'},
+  {t:'Get your boat licence', id:'mq552-lic-bouncing', who:'Bouncing', list:'Now', done:true},
   {t:'Ace\'s Folly: one-page co-ownership agreement signed (rego is in one name)', who:'Everyone', list:'Now'},
   {t:'Ring for insurance: ashore cover now, liability before launch', who:'', list:'Now'},
   {t:'Decide where the boat lives', who:'Everyone', list:'Now'},
@@ -1257,7 +1257,7 @@ const SEED_TODOS = [
   {t:'Muffs for flushing the motor', who:'', list:'Shopping'},
   {t:'Name the boat', who:'Everyone', list:'Someday'},
   {t:'Order the Motto Range', who:'', list:'Someday'},
-].map((x,i)=>({id:'mq552-t'+i,...x,done:false}));
+].map((x,i)=>({id:'mq552-t'+i,done:false,...x}));
 const OLD_NAMES = ['Uncle Uncle','Reel Commodore']; // about the previous boat — hidden from the poll, listed under Past boats
 const SEED_NAMES = ['The Tontine','Last Man Floating','Gorn Again','Seaworthy-ish','The Flying Hellfish','Knot Dead Yet','Hull of a Time','Precision Blend'];
 // Boat admin & maintenance. due = next due date ('' = unknown, check it). every = months (0 = one-off).
@@ -1909,7 +1909,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='2.1.0', APP_DATE='28-12-2026';
+const APP_VERSION='2.1.1', APP_DATE='28-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){
