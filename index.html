@@ -78,7 +78,7 @@ summary::-webkit-details-marker{display:none}
 .hero h1{font-size:clamp(30px,8vw,46px);line-height:1}
 .hero p{margin:8px 0 0;color:var(--muted)}
 @media(max-width:480px){.hero{flex-direction:column;text-align:center}.hero img{width:260px}}
-.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 @media(max-width:520px){.crew{grid-template-columns:repeat(3,1fr)}}
 .mate{text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
 .mate .av{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:#fff}
@@ -247,7 +247,7 @@ body.subview .top img{display:none}
     <div>
       <div class="eyebrow">The official app of CoPCO</div>
       <h1>Gorn Fishing</h1>
-      <p>Merv, Ace and Bouncing — plus Flash and Northy, both still standing on the jetty — one fibreglass half cabin with a blue stripe, and the whole of Port Phillip Bay. Everything we know, owe, need and want — in one place.</p>
+      <p>Merv, Ace and Bouncing, one fibreglass half cabin with a blue stripe, and the whole of Port Phillip Bay. Everything we know, owe, need and want — in one place.</p>
     </div>
   </div>
 
@@ -272,7 +272,18 @@ body.subview .top img{display:none}
     <div class="dayhead"><h3>Where we're at</h3><span class="small muted" id="stageNo"></span></div>
     <div class="stages" id="stages"></div>
     <div class="stagelbl" id="stageLbl"></div>
-    <p class="small" style="margin-top:12px"><b>Bought, with the transfer form signed by both sides</b> (seller 26 December, buyer 27 December 2026). Next: fill the gaps on the form, lodge it, then a proper check-over before the boat goes near water.</p>
+    <p class="small" style="margin-top:12px"><b>Bought, and the motor runs.</b> First run is planned for the next couple of weeks.</p>
+  </div>
+  <div class="card" style="border-color:var(--gold)">
+    <h3>🚦 Before the first run</h3>
+    <p class="small muted">If any of these is a no, the boat stays on the trailer.</p>
+    <ul class="tidy small">
+      <li><b>A licensed adult aboard.</b> Someone without a licence can only drive with a licensed over-18 on board, ready to take over. <a href="#" onclick="go('licence');return false">Get your boat licence →</a></li>
+      <li><b>Boat and trailer rego both current</b>, with the transfers lodged.</li>
+      <li><b>Liability cover</b> in place.</li>
+      <li><b>Safety gear aboard and in date.</b></li>
+      <li><b>Motor run on muffs</b> with the tell-tale pumping, oil tank full, low-oil alarm tested, and no give in the transom.</li>
+    </ul>
   </div>
 
   <div class="card" id="homeConditions">
@@ -323,7 +334,7 @@ body.subview .top img{display:none}
   <div class="card">
     <h3>💲 What we paid</h3>
     <p><b style="font-family:var(--serif);font-size:26px;color:var(--gold)">$7,000</b> for boat, motor and trailer.</p>
-    <p class="small">Split between the three signed owners that's <b>$2,333.33 each</b>. If Flash and Northy both sign: $1,750 per 25% and $875 per 12.5%.</p>
+    <p class="small">Ace paid the lot. Between three that's <b>$2,333.33 each</b>. The plan is <b>$2,500 each</b>, which leaves $500 in the kitty. <a href="#" onclick="go('money');return false">Settle up →</a></p>
     <p class="small muted">Allow for the first year on top: check-over and service, safety gear, licences and insurance. The Get Legal and Get it Ready pages have the ballparks.</p>
   </div>
 
@@ -339,13 +350,23 @@ body.subview .top img{display:none}
   </div>
 
   <div class="card">
-    <h3>🕵️ Loose ends on the boat's identity</h3>
-    <p class="small">The papers and the plate don't tell the same story. Probably innocent on a boat this old, but sort it out before lodging:</p>
+    <h3>📜 The builder: Jeaba, Gold Coast</h3>
+    <p class="small">Jeaba was a small Gold Coast fibreglass builder that has left almost no trace online. Here's everything we could find:</p>
     <ul class="tidy small">
-      <li><b>Maker:</b> the form says "Custom runabout". The plate says Jeaba Marine Pty Ltd, Labrador, Gold Coast, model 1750 H/C.</li>
+      <li><b>Two names:</b> our plate says Jeaba Marine Pty Ltd, 687 Pine Ridge Rd, Labrador. Another owner's plate said <b>Jeaba Mouldings</b>, also Gold Coast.</li>
+      <li><b>Building by 1987:</b> a poster recalls <i>Trailerboat Fisherman</i> magazine testing a <b>Jeaba Silver Star</b> in August 1987.</li>
+      <li><b>Models people mention:</b> Silver Star, a 15 ft Sealine, and the <b>Silver Line</b>, a 5 m fibreglass half cabin. One owner's Silver Line had a <b>Yamaha 115</b>, the same setup as ours.</li>
+      <li><b>Which one is ours?</b> Not known. Our plate just says 1750 H/C. The Silver Line is the closest match we found, but that's a lead, not an answer.</li>
+      <li><b>Today:</b> directories list a car repair shop at the old factory address. We found no sign of Jeaba still trading.</li>
+    </ul>
+    <p class="small muted">Nearly all of this is from forum posts written from memory: <a href="https://www.ausfish.com.au/vforum/forum/main-chat-area/boating-chat/18261-anyone-heard-of-jeaba-boats" target="_blank" rel="noopener">Ausfish — "Anyone heard of Jeaba boats?"</a>. Best next steps: post our photos there, and ask the State Library of Queensland for the August 1987 magazine.</p>
+  </div>
+  <div class="card">
+    <h3>🕵️ Loose ends on the paperwork</h3>
+    <ul class="tidy small">
+      <li><b>Maker:</b> the form says "Custom runabout". The plate says Jeaba 1750 H/C.</li>
       <li><b>Hull number:</b> the HIN on the form doesn't resemble the plate's serial number, and it's shorter than a standard 14-character HIN. Find the number on the hull (usually the transom, starboard side) and compare.</li>
-      <li><b>Year:</b> the form says 1990. We haven't found anything that confirms it.</li>
-      <li><b>Jeaba Marine:</b> our web search found nothing on them. If anyone knows an old Gold Coast boatie, ask.</li>
+      <li><b>Year:</b> the form says 1990. That fits a builder active in 1987, but nothing confirms it.</li>
     </ul>
   </div>
 
@@ -382,7 +403,7 @@ body.subview .top img{display:none}
     <div class="tblwrap"><table>
       <thead><tr><th>Item</th><th>Who</th><th>Cost</th><th>Time</th></tr></thead>
       <tbody>
-        <tr><td><b>Marine licence</b></td><td>Whoever's driving (only the skipper needs one — but get 2+ of us licensed)</td><td>~$250–390 each (course + $33.70 test + $210 for 5 yrs)</td><td>1–2 days</td></tr>
+        <tr><td><b>Marine licence</b></td><td>Whoever's driving (only the skipper needs one — but get 2+ of us licensed)</td><td>From about $77 (self-study, 1 yr) to about $350 (course, 5 yrs)</td><td>1–2 days</td></tr>
         <tr><td><b>Fishing licence</b></td><td>Every angler, 18–69</td><td>$10 (3-day) · $24.70 (28-day) · $40.80 (1 yr) · $111.20 (3 yr)</td><td>Instant (app)</td></tr>
         <tr><td><b>Boat rego transfer</b></td><td>One registered person (Ace, on the signed form)</td><td>About $22 (VicRoads pages show both $21.50 and $22.10) <span class="tag chk">verify</span></td><td><b>Within 14 days</b> of taking possession</td></tr>
         <tr><td><b>Trailer rego transfer</b></td><td>Same person — <b>separate from the boat</b></td><td>$7.20 <span class="tag chk">verify</span></td><td>Do it in the same visit</td></tr>
@@ -395,15 +416,7 @@ body.subview .top img{display:none}
   </div>
 
   <div class="card">
-    <details open><summary>🎓 Marine licence</summary>
-      <ul class="tidy">
-        <li><b>Who:</b> the person in charge of a powered boat (over 5hp). Passengers don't need one — legally one licensed skipper is enough, but the boat sits idle if only one of us can drive it.</li>
-        <li><b>How:</b> do an approved course (online is quickest — some are free, some ~$100–150), sit the knowledge test ($33.70), then take your certificate to VicRoads/Transport Victoria.</li>
-        <li><b>Fee:</b> $42 for 1 year or $210 for 5 years. New licences come in 1 or 5 year terms.</li>
-        <li><b>Easiest path:</b> all do the online course the same week, sit the test, one trip to a VicRoads centre.</li>
-        <li><a href="https://www.vicroads.vic.gov.au/licences/boat-motorbike-other-licences/marine-boat-licence" target="_blank" rel="noopener">VicRoads — marine licence</a></li>
-      </ul>
-    </details>
+    <details open><summary>🎓 Marine licence</summary><p class="small">Study, a 30-question test and a form. Full guide, costs and practice tests are on their own page.</p><button class="btn sm" onclick="go('licence')">How to get your boat licence →</button></details>
     <details><summary>🎣 Recreational fishing licence</summary>
       <ul class="tidy">
         <li>Everyone who fishes needs their own (it's per angler, not per boat). 2026–27 online prices: <b>3-day $10 · 28-day $24.70 · 1-year $40.80 · 3-year $111.20</b>.</li>
@@ -446,8 +459,8 @@ body.subview .top img{display:none}
             <li><b>Before the maiden voyage:</b> at minimum third-party with $5–10m liability and an agreed hull value. Full comprehensive is optional on a $7k boat.</li>
           </ol></li>
         <li><b>Have ready:</b> photos (hull, deck, cabin, motor, trailer, builder's plate), bill of sale or valuation, the mechanic's report, storage address (say if it's behind a gate or in a garage), rego.</li>
-        <li><b>Ask each insurer:</b> age limit? Any issue with an older 115hp two-stroke? How do we name five owners when the rego's in one name? Minimum premium and excess?</li>
-        <li><b>Co-ownership:</b> declare it, and name every owner (or "any licensed operator") so a claim can't be knocked back because Flash was driving. Mention the Commodore's Folly.</li>
+        <li><b>Ask each insurer:</b> age limit? Any issue with an older 115hp two-stroke? How do we name three owners when the rego's in one name? Minimum premium and excess?</li>
+        <li><b>Co-ownership:</b> declare it, and name every owner (or "any licensed operator") so a claim can't be knocked back because the wrong owner was driving. Mention Ace's Folly.</li>
       </ul>
     </details>
     <details><summary>🦺 Safety gear (Port Phillip Bay = enclosed waters)</summary>
@@ -465,12 +478,12 @@ body.subview .top img{display:none}
       </table></div>
       <p class="small muted">An EPIRB isn't mandatory inside the bay but is cheap insurance. Check expiry dates on any flares and extinguishers that come with the boat. Display the ST173 minimum-safety-equipment sticker. <a href="https://safetransport.vic.gov.au/on-the-water/recreational-boating/safety-equipment/" target="_blank" rel="noopener">Safe Transport Victoria — safety equipment</a></p>
     </details>
-    <details open><summary>⚰️ The Commodore's Folly (our tontine agreement)</summary>
-      <p><b>The Commodore's Folly</b> is CoPCO's co-ownership agreement — a tontine. <b>The deal: last one standing owns the boat.</b> No selling out, no buy-outs. When an owner dies, their share passes to the surviving owners. The final survivor gets the boat (and the fuel bill).</p>
+    <details open><summary>⚰️ Ace's Folly (our tontine agreement)</summary>
+      <p><b>Ace's Folly</b> is CoPCO's co-ownership agreement — a tontine. <b>The deal: last one standing owns the boat.</b> No selling out, no buy-outs. When an owner dies, their share passes to the surviving owners. The final survivor gets the boat (and the fuel bill).</p>
       <p class="small muted">A <i>tontine</i> was originally a 17th-century investment scheme: everyone paid in, and the payouts were shared among the survivors until the last one took the lot. They're banned as financial products today, but the "last survivor takes all" idea is legal for jointly owned property. In Australia it's called <b>joint tenancy with right of survivorship</b>: when one joint owner dies, their interest passes automatically to the others and doesn't go through their will. (Yes, it's also the plot of the Simpsons' Flying Hellfish episode.)</p>
       <h4 style="margin:12px 0 4px">Draft clauses</h4>
       <ol class="tidy small">
-        <li><b>Ownership.</b> The vessel, trailer and gear are owned by the members as <b>joint tenants</b>. Interests: Merv 25%, Ace 25%, Bouncing 25%, Flash 12.5%, Northy 12.5% (Flash's and Northy's interests take effect when they sign — until then Merv, Ace and Bouncing carry them).</li>
+        <li><b>Ownership.</b> The vessel, trailer and gear are owned by the members as <b>joint tenants</b>. Merv, Ace and Bouncing hold one third each.</li>
         <li><b>Survivorship.</b> When a member dies, their interest passes to the surviving members in proportion to their shares. The last surviving member becomes sole owner.</li>
         <li><b>No exit.</b> No member may sell, mortgage or give away their interest. Membership ends only by death (or by unanimous vote of the others).</li>
         <li><b>Pay your way.</b> Costs are split by share through the CoPCO kitty. A member who's more than 6 months behind loses their vote on spending until they catch up. (Optional harder version: unpaid for 12 months = interest forfeits to the others.)</li>
@@ -484,6 +497,62 @@ body.subview .top img{display:none}
       <div class="small" id="tontineSigs" style="margin-top:8px"></div>
     </details>
   </div>
+</section>
+
+<!-- ========== BOAT LICENCE ========== -->
+<section class="view" id="v-licence">
+  <div class="sec"><div class="eyebrow">Next job for the crew</div><h2>Get your boat licence</h2><div class="sub">Victoria calls it a marine licence. Study, one multiple-choice test, one form.</div></div>
+  <div class="card"><h3>Who's got theirs?</h3><div id="licWho"></div><p class="small muted">Tap when you've got it. Shared with the crew.</p></div>
+  <div class="card">
+    <h3>⚖️ Do I actually need one?</h3>
+    <p class="small"><b>To drive, yes.</b> Anyone operating a powered recreational boat on Victorian waters needs a marine licence. Passengers don't. <span class="tag v">✓</span></p>
+    <p class="small"><b>The exception:</b> you can drive without one under direct supervision, if the supervisor is over 18, holds the right licence, and is on board where they can take control immediately. <span class="tag v">✓</span> Good for practice, but it means <b>at least one of us needs a licence before the first run</b>.</p>
+    <p class="small">Your car licence doesn't cover it, though it does let you tow the trailer.</p>
+  </div>
+  <div class="card">
+    <h3>🪜 Two ways to do it</h3>
+    <div class="grid2">
+      <div class="card" style="background:var(--bg2);margin:0;border-color:var(--gold)"><div class="eyebrow">Easiest · course + test</div><p class="small">Do a course with an accredited provider. They run the test and give you a certificate, and VicRoads then skips its own test.</p><p class="small"><b>Roughly $130–140</b> <span class="tag est">est.</span> plus the licence fee.</p></div>
+      <div class="card" style="background:var(--bg2);margin:0"><div class="eyebrow">Cheapest · study it yourself</div><p class="small">Read the free handbook, do the free practice tests, then sit the test at a VicRoads Customer Service Centre.</p><p class="small"><b>$33.70 test</b> plus the licence fee.</p></div>
+    </div>
+    <p class="small"><b>Our pick:</b> the course. None of us has run this boat, and one of the things you're paying for is somebody to ask. If it offers time on the water, take it.</p>
+  </div>
+  <div class="card">
+    <h3>✅ Step by step</h3>
+    <ol class="tidy">
+      <li><b>Read the handbook</b> (free): <a href="https://safetransport.vic.gov.au/wp-content/uploads/2023/10/ST204_2023_update_ST-Vic__Boating-Safety-Handbook_Full-Doc_V1INT.pdf" target="_blank" rel="noopener">Victorian Recreational Boating Safety Handbook</a>.</li>
+      <li><b>Do the official practice tests</b> until you pass comfortably: <a href="https://safetransport.vic.gov.au/on-the-water/recreational-boating/boat-licence-and-registration/marine-licence-practice-tests/marine-licence-practice-test-1/" target="_blank" rel="noopener">Test 1</a> · <a href="https://safetransport.vic.gov.au/on-the-water/recreational-boating/boat-licence-and-registration/marine-licence-practice-tests/marine-licence-practice-test-2/" target="_blank" rel="noopener">Test 2</a> · <a href="https://safetransport.vic.gov.au/on-the-water/recreational-boating/boat-licence-and-registration/marine-licence-practice-tests/marine-licence-practice-test-3/" target="_blank" rel="noopener">Test 3</a>.</li>
+      <li><b>Book</b> a course, or the VicRoads test. Check any provider is on the accredited list before you pay. Book early: it's summer holidays.</li>
+      <li><b>Sit the test:</b> 30 multiple-choice questions, <b>26 right to pass</b>. <span class="tag v">✓</span></li>
+      <li><b>Take to VicRoads:</b> proof of identity, the completed marine licence application form, and your original course certificate if you did a course. Certificates last 12 months.</li>
+      <li><b>Pay the licence fee</b>, then tick yourself off at the top of this page.</li>
+    </ol>
+    <p><a class="btn sm" style="text-decoration:none;display:inline-block" href="https://www.vicroads.vic.gov.au/licences/boat-motorbike-other-licences/marine-boat-licence" target="_blank" rel="noopener">Start at VicRoads →</a></p>
+  </div>
+  <div class="card">
+    <h3>💵 What it costs</h3>
+    <div class="tblwrap"><table><tbody>
+      <tr><td>VicRoads test</td><td><b>$33.70</b></td></tr>
+      <tr><td>Licence, 1 year</td><td><b>$43.20</b></td></tr>
+      <tr><td>Licence, 5 years</td><td><b>$216.00</b> (same price per year)</td></tr>
+      <tr><td><b>Cheapest way to get going</b></td><td><b>$76.90</b> (self-study + 1 year)</td></tr>
+      <tr><td><b>Course + 5 years</b></td><td><b>about $350</b> <span class="tag est">est.</span></td></tr>
+    </tbody></table></div>
+    <p class="small muted">Fees from a VicRoads page that may predate the latest July increase <span class="tag chk">verify</span>: <a href="https://www.vicroads.vic.gov.au/licences/licence-fees/marine-licence-fees" target="_blank" rel="noopener">current marine licence fees</a>. Skip the jet ski (PWC) endorsement: we don't need it.</p>
+  </div>
+  <div class="card">
+    <h3>🧠 Know these cold</h3>
+    <p class="small muted">A warm-up, not a substitute for the handbook.</p>
+    <ul class="tidy small">
+      <li><b>Keep to the right</b> in channels. Head-on: both turn right. Crossing: give way to the boat on your right. Overtaking: keep clear of the boat you're passing.</li>
+      <li><b>Coming in from sea:</b> red marks on your left, green on your right.</li>
+      <li><b>5 knots</b> near people, other boats, jetties and in marked zones. Learn the exact distances from the handbook.</li>
+      <li><b>Alcohol:</b> limits apply on the water just like the road. The skipper stays under 0.05.</li>
+      <li><b>Lifejackets:</b> know when they must be worn, not just carried.</li>
+      <li><b>You're the master:</b> the skipper is responsible for everyone aboard, whoever owns the boat.</li>
+    </ul>
+  </div>
+  <div class="card small"><h3>Under 16?</h3><p class="muted">Ages 12 to 15 can get a restricted licence: daylight only, under 10 knots, no towing.</p></div>
 </section>
 
 <!-- ========== ON THE WATER ========== -->
@@ -737,7 +806,7 @@ body.subview .top img{display:none}
   <div class="card"><h3>All expenses</h3><div id="exList"></div></div>
   <div class="card small">
     <h3>Sharing between phones</h3>
-    <p class="muted">The kitty, to-do list and upgrade wishlist are <b>shared</b> — add something on your phone and the other three see it next time they open the app (or within a minute if it's open). Works offline too: changes wait and send when you're back in signal. Export is a just-in-case backup.</p>
+    <p class="muted">The kitty, to-do list and upgrade wishlist are <b>shared</b> — add something on your phone and the other two see it next time they open the app (or within a minute if it's open). Works offline too: changes wait and send when you're back in signal. Export is a just-in-case backup.</p>
     <div class="row"><button class="btn ghost sm" onclick="shareSummary()">Share summary</button><button class="btn ghost sm" onclick="exportData()">Export backup</button><button class="btn ghost sm" onclick="document.getElementById('imp').click()">Import</button></div>
     <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(this)">
   </div>
@@ -1086,11 +1155,9 @@ body.subview .top img{display:none}
 /* ================= DATA ================= */
 // share = ownership fraction. signed:false = not on board yet (left out of default expense splits).
 const CREW = [
-  {id:'merv', name:'Merv', col:'#e0533d', share:.25, signed:true},
-  {id:'ace', name:'Ace', col:'#2a8c9a', share:.25, signed:true},
-  {id:'bouncing', name:'Bouncing', col:'#7b6fd6', share:.25, signed:true},
-  {id:'mervson', name:'Flash', col:'#4f9d69', share:.125, signed:false, note:"Merv's son · NOT COMMITTED — on the jetty too"},
-  {id:'northy', name:'Northy', col:'#e7b24a', share:.125, signed:false, note:'HOLDOUT — still on the jetty'},
+  {id:'merv', name:'Merv', col:'#e0533d', share:1/3, signed:true},
+  {id:'ace', name:'Ace', col:'#2a8c9a', share:1/3, signed:true},
+  {id:'bouncing', name:'Bouncing', col:'#7b6fd6', share:1/3, signed:true},
 ];
 const SHARE=Object.fromEntries(CREW.map(c=>[c.id,c.share]));
 const pct=x=>(x*100).toFixed(x*100%1?1:0)+'%';
@@ -1109,7 +1176,7 @@ const BOAT_FACTS = [
   ['Year','1990 on the transfer form — unconfirmed'],
   ['Length','5.5 m on the transfer form'],
   ['Hull','Fibreglass, white with a blue stripe'],
-  ['Motor','Yamaha 115 Precision Blend outboard — V4 two-stroke, oil injected. Year and hours unknown'],
+  ['Motor','Yamaha 115 Precision Blend outboard — V4 two-stroke, oil injected. Runs. Year and hours unknown'],
   ['Max rated','Looks like 150 hp on the plate (worn, so check in person)'],
   ['Extras we can see','Clears, bow rail, bowsprit with anchor, spotlights, rod holders, stainless bait board'],
   ['Trailer','Boeing tandem, multi-roller. ATM, brakes and rego to confirm'],
@@ -1118,6 +1185,7 @@ const BOAT_FACTS = [
   ['Name','TBC — vote on the merch page'],
 ];
 const BOAT_TIMELINE = [
+  {when:'By 1987', what:'Jeaba is building fibreglass boats on the Gold Coast (a magazine test that August, per a forum post).'},
   {when:'1990 (per the form)', what:'Built by Jeaba Marine on the Gold Coast as a 1750 half cabin.'},
   {when:'Oct 2026', what:'CoPCO forms and looks hard at a Caribbean Commodore. Doesn\'t buy it (see Past boats).'},
   {when:'26 Dec 2026', what:'Seller signs the transfer form for MQ552.'},
@@ -1127,8 +1195,9 @@ const BOAT_TIMELINE = [
 ];
 const READY_LOG = [
   {when:'27 Dec 2026', what:'Bought. Photos taken of the hull, builder\'s plate, motor and trailer.'},
-  {when:'To log', what:'Has anyone heard the motor run? When, how long, and was the tell-tale pumping?', future:true},
-  {when:'Next', what:'First inspection (list on the Boat page), then a mechanic: compression, oil injection, impeller, fuel system.', future:true},
+  {when:'28 Dec 2026', what:'Crew confirms the motor works.'},
+  {when:'Early Jan 2027', what:'First run. Close to the ramp, light wind, licensed skipper.', future:true},
+  {when:'Around then', what:'First inspection (list on the Boat page), and a mechanic: compression, oil injection, impeller, fuel system.', future:true},
 ];
 const STAGES = ['Bought','Paperwork','Check-over','Safety','Maiden','Gorn'];
 const STAGE_NOW = 1; // index into STAGES
@@ -1171,21 +1240,24 @@ const SEED_TODOS = [
   {t:'Confirm boat and trailer rego are current, and note the expiry dates', who:'', list:'Now'},
   {t:'Get a signed receipt: $7,000 for boat, motor and trailer', who:'', list:'Now'},
   {t:'PPSR check on the HIN and motor serial', who:'', list:'Now'},
-  {t:'Log the $7,000 in the kitty and settle up', who:'', list:'Now'},
-  {t:'One-page co-ownership agreement signed (rego is in one name)', who:'Everyone', list:'Now'},
+  {t:'Pay Ace $2,500 for the boat and kitty', id:'mq552-pay-merv', who:'Merv', list:'Now'},
+  {t:'Pay Ace $2,500 for the boat and kitty', id:'mq552-pay-bouncing', who:'Bouncing', list:'Now'},
+  {t:'Get your boat licence', id:'mq552-lic-merv', who:'Merv', list:'Now'},
+  {t:'Get your boat licence', id:'mq552-lic-ace', who:'Ace', list:'Now'},
+  {t:'Get your boat licence', id:'mq552-lic-bouncing', who:'Bouncing', list:'Now'},
+  {t:'Ace\'s Folly: one-page co-ownership agreement signed (rego is in one name)', who:'Everyone', list:'Now'},
   {t:'Ring for insurance: ashore cover now, liability before launch', who:'', list:'Now'},
   {t:'Decide where the boat lives', who:'Everyone', list:'Now'},
   {t:'First inspection: transom, floor, fuel, steering (list on the Boat page)', who:'', list:'Before maiden voyage'},
   {t:'Mechanic: compression, oil injection and alarm, impeller, gearbox oil, fuel system', who:'', list:'Before maiden voyage'},
   {t:'Trailer: ATM plate, brakes, bearings, tyre dates, lights', who:'', list:'Before maiden voyage'},
-  {t:'Marine licences (at least 2 of us)', who:'', list:'Before maiden voyage'},
   {t:'Fishing licences for everyone who\'s fishing', who:'', list:'Before maiden voyage'},
   {t:'Check safety gear on board, including expiry dates', who:'', list:'Before maiden voyage'},
   {t:'Lifejackets for everyone', who:'', list:'Shopping'},
   {t:'Muffs for flushing the motor', who:'', list:'Shopping'},
   {t:'Name the boat', who:'Everyone', list:'Someday'},
   {t:'Order the Motto Range', who:'', list:'Someday'},
-].map((x,i)=>({...x,id:'mq552-t'+i,done:false}));
+].map((x,i)=>({id:'mq552-t'+i,...x,done:false}));
 const OLD_NAMES = ['Uncle Uncle','Reel Commodore']; // about the previous boat — hidden from the poll, listed under Past boats
 const SEED_NAMES = ['The Tontine','Last Man Floating','Gorn Again','Seaworthy-ish','The Flying Hellfish','Knot Dead Yet','Hull of a Time','Precision Blend'];
 // Boat admin & maintenance. due = next due date ('' = unknown, check it). every = months (0 = one-off).
@@ -1194,7 +1266,7 @@ const SEED_UPKEEP = [
   {t:'Trailer registration — find the expiry date', cat:'Legal', due:'', every:12},
   {t:'Boat insurance', cat:'Legal', due:'', every:12, notes:'Ring Club Marine, RACV, Nautilus. May want a mechanic\'s report.'},
   {t:'Engine service (Yamaha 115)', cat:'Engine', due:'', every:12, notes:'No service history yet.'},
-  {t:'Water-pump impeller', cat:'Engine', due:'', every:24, notes:'Age unknown — replace at the first service.'},
+  {t:'Water-pump impeller', cat:'Engine', due:'', every:36, notes:'Age unknown — replace at the first service.'},
   {t:'Gearbox (lower unit) oil', cat:'Engine', due:'', every:12},
   {t:'Oil injection: tank level, pump and alarm', cat:'Engine', due:'', every:12},
   {t:'Trailer wheel bearings', cat:'Trailer', due:'', every:12},
@@ -1205,6 +1277,8 @@ const SEED_UPKEEP = [
   {t:'Lifejackets — inspect', cat:'Safety', due:'', every:12},
   {t:'Batteries — charge and check', cat:'Electrics', due:'', every:3},
 ].map((x,i)=>({last:'',notes:'',who:'',...x,id:'mq552-u'+i}));
+// Ace bought the boat; logged for everyone by the changeover.
+const BOAT_EXPENSE = {id:'mq552-boat',what:'MQ552: boat, motor and trailer',amt:7000,who:'ace',cat:'Purchase',date:'2026-12-27',split:['merv','ace','bouncing'],mode:'equal',by:''};
 // Present in the shared to-do list = the changeover to MQ552 has been done.
 const MARKER = {id:'mq552-marker',t:'Changed over to MQ552',who:'',list:'Archive:',done:true};
 const SEED_WISH = [{t:'12V fridge',v:4},{t:'Boat cover',v:3},{t:'Fish finder',v:3},{t:'Cabin cushions redo',v:2},{t:'Bimini',v:1}];
@@ -1228,7 +1302,7 @@ const ICON={
  conditions:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
  more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
-const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰'],['archive','Past Boats','🗄️']];
+const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['licence','Boat Licence','🎓'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰'],['archive','Past Boats','🗄️']];
 function navBtn(id,label){return `<button data-v="${id}" onclick="${id==='more'?'openMenu()':`go('${id}')`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${label}</button>`}
 $('nav').innerHTML=navBtn('home','Home')+navBtn('boat','Boat')+navBtn('conditions','Conditions')+navBtn('money','Money')+navBtn('more','Menu');
 const menuHTML=(list,fromSheet)=>list.map(([id,l,e])=>`<button onclick="go('${id}'${fromSheet?",'replace'":''})"><span>${e}</span>${l}</button>`).join('');
@@ -1285,7 +1359,7 @@ function lbShow(){const it=lbItems[lbI];$('lbImg').src=it.src;$('lbImg').style.t
 
 /* ================= HOME / BOAT ================= */
 $('crew').innerHTML=CREW.map(c=>`<div class="mate" style="${c.signed?'':'opacity:.75;border-style:dashed;border-color:var(--coral)'}"><div class="av" style="background:${c.col}">${c.init||c.name[0]}</div><b>${c.name}</b><small style="color:${c.signed?'var(--gold)':'var(--coral-2)'};font-weight:700">${pct(c.share)}${c.signed?'':' (unsigned)'}</small><small>${c.note||''}</small></div>`).join('');
-$('tontineSigs').innerHTML='<b>Signed up:</b> '+CREW.map(c=>`${c.signed?'✅':'⏳'} ${c.name} (${pct(c.share)})`).join(' · ');
+$('tontineSigs').innerHTML='<b>Owners:</b> '+CREW.map(c=>`${c.signed?'✅':'⏳'} ${c.name} (${pct(c.share)})`).join(' · ');
 $('stages').innerHTML=STAGES.map((s,i)=>`<div class="${i<STAGE_NOW?'done':i===STAGE_NOW?'now':''}" title="${s}"></div>`).join('');
 $('stagePill').textContent='Stage: '+STAGES[STAGE_NOW];
 $('stageNo').textContent=`Stage ${STAGE_NOW+1} of ${STAGES.length}`; $('stageLbl').innerHTML=STAGES.map(s=>`<span>${s}</span>`).join('');
@@ -1328,10 +1402,10 @@ function renderMonths(){
 }
 
 /* ================= MONEY ================= */
-$('exWho').innerHTML=CREW.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+$('exWho').innerHTML=CREW.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')+'<option value="kitty">The kitty</option>';
 $('exCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 $('exDate').valueAsDate=new Date();
-if(S.me)$('exWho').value=S.me;
+if(CREW.some(c=>c.id===S.me))$('exWho').value=S.me;
 let split=new Set(CREW.filter(c=>c.signed).map(c=>c.id)), splitMode='share';
 function renderSplit(){$('exMode').innerHTML=[['share','By ownership share'],['equal','Equal split']].map(([k,l])=>`<button class="chip ${splitMode===k?'on':''}" onclick="splitMode='${k}';renderSplit()">${l}</button>`).join('');
   const ws=[...split].map(p=>splitMode==='share'?SHARE[p]:1),tot=ws.reduce((a,b)=>a+b,0);
@@ -1340,31 +1414,49 @@ function renderSplit(){$('exMode').innerHTML=[['share','By ownership share'],['e
 function addExpense(){
   const amt=parseFloat($('exAmt').value), what=$('exWhat').value.trim();
   if(!what||!(amt>0)||!split.size){alert('Need a description, an amount and at least one person to split with.');return}
-  const ex={id:uid(),what,amt,who:$('exWho').value,cat:$('exCat').value,date:$('exDate').value,split:[...split],mode:splitMode,by:S.me||''};S.expenses.unshift(ex);shareOp('expenses','upsert',{item:ex});
+  const fromKit=$('exWho').value==='kitty';const ex={id:uid(),what,amt,who:fromKit?'ace':$('exWho').value,cat:(fromKit?KIT:'')+$('exCat').value,date:$('exDate').value,split:[...split],mode:splitMode,by:S.me||''};S.expenses.unshift(ex);shareOp('expenses','upsert',{item:ex});
   save();$('exWhat').value='';$('exAmt').value='';renderMoney();
 }
 function delExpense(id){if(confirm('Delete this expense for everyone?')){S.expenses=S.expenses.filter(e=>e.id!==id);save();renderMoney();shareOp('expenses','delete',{id})}}
 function balances(){const b={};CREW.forEach(c=>b[c.id]={paid:0,share:0});
-  S.expenses.forEach(e=>{if(b[e.who])b[e.who].paid+=e.amt;const w=p=>e.mode==='share'?(SHARE[p]||0):1,tw=e.split.reduce((a,p)=>a+w(p),0)||1;e.split.forEach(p=>{if(b[p])b[p].share+=e.amt*w(p)/tw})});return b}
+  S.expenses.forEach(e=>{if(isKit(e)||isTop(e))return;if(isBuy(e)){b[e.who].paid+=BOAT_EACH;b.ace.paid-=BOAT_EACH;return}if(b[e.who])b[e.who].paid+=e.amt;const w=p=>e.mode==='share'?(SHARE[p]||0):1,tw=e.split.reduce((a,p)=>a+w(p),0)||1;e.split.forEach(p=>{if(b[p])b[p].share+=e.amt*w(p)/tw})});return b}
 function settlements(b){const d=CREW.map(c=>({id:c.id,v:Math.round((b[c.id].paid-b[c.id].share)*100)/100}));
   const cr=d.filter(x=>x.v>0.009).sort((a,b)=>b.v-a.v),db=d.filter(x=>x.v<-0.009).sort((a,b)=>a.v-b.v),out=[];
   let i=0,j=0;while(i<db.length&&j<cr.length){const x=Math.min(-db[i].v,cr[j].v);out.push([db[i].id,cr[j].id,x]);db[i].v+=x;cr[j].v-=x;if(db[i].v>-0.009)i++;if(cr[j].v<0.009)j++}
   return out}
 const nm=id=>CREW.find(c=>c.id===id)?.name||id;
-function prefillBoat(){$('exWhat').value='MQ552: boat, motor and trailer';$('exAmt').value=BOAT_PRICE;$('exCat').value='Purchase';$('exDate').value='2026-12-27';$('exWho').scrollIntoView({behavior:'smooth',block:'center'})}
+/* Buy-in and kitty. Everyone puts in $2,500: a third of the boat goes to Ace, who paid for it, and the rest is the kitty (Ace holds it).
+   Special expense categories: 'Buy-in' = a member paying Ace · 'Kitty top-up' = equal cash in from all three · 'Kitty · X' = X paid out of the kitty. */
+const BUYIN=2500, BOAT_EACH=BOAT_PRICE/CREW.length, KIT='Kitty · ';
+const isBuy=e=>e.cat==='Buy-in', isTop=e=>e.cat==='Kitty top-up', isKit=e=>(e.cat||'').startsWith(KIT);
+const spent=()=>S.expenses.filter(e=>!isBuy(e)&&!isTop(e)).reduce((a,e)=>a+e.amt,0);
+function kitty(){const n=S.expenses.filter(isBuy).length, owe=CREW.length-1;
+  return (n+(n>=owe?1:0))*(BUYIN-BOAT_EACH)+S.expenses.reduce((a,e)=>a+(isTop(e)?e.amt:isKit(e)?-e.amt:0),0)}
+function togBuyin(id){const eid='mq552-buyin-'+id, had=S.expenses.some(e=>e.id===eid);
+  if(!confirm(had?`Undo ${nm(id)}'s payment?`:`Mark ${nm(id)}'s ${money(BUYIN)} as paid to Ace?`))return;
+  if(had){S.expenses=S.expenses.filter(e=>e.id!==eid);shareOp('expenses','delete',{id:eid})}
+  else{const e={id:eid,what:`${nm(id)} paid Ace: boat + kitty`,amt:BUYIN,who:id,cat:'Buy-in',date:fmtD(new Date()),split:['ace'],mode:'equal',by:S.me||''};S.expenses.unshift(e);shareOp('expenses','upsert',{item:e})}
+  const td=S.todos.find(t=>t.id==='mq552-pay-'+id);if(td&&td.done===had){td.done=!had;shareOp('todos','upsert',{item:td})}
+  save();renderMoney();renderTodo()}
+function topUp(){const v=parseFloat(prompt('How much is EACH of you putting in? ($)'));if(!(v>0))return;
+  const e={id:uid(),what:`Kitty top-up: ${money(v)} each`,amt:Math.round(v*CREW.length*100)/100,who:'ace',cat:'Kitty top-up',date:fmtD(new Date()),split:CREW.map(c=>c.id),mode:'equal',by:S.me||''};S.expenses.unshift(e);save();renderMoney();shareOp('expenses','upsert',{item:e})}
 function renderMoney(){
-  const logged=S.expenses.some(e=>e.cat==='Purchase'&&e.amt>=BOAT_PRICE);
-  $('buyPrompt').style.display=logged?'none':'';
-  $('buyPrompt').innerHTML=`<h3>🛥️ The boat isn't in the kitty yet</h3><p class="small">MQ552 cost ${money(BOAT_PRICE)}. Fill it in, pick who actually paid, and the settle-up works itself out. If more than one person paid, add one entry each.</p><button class="btn sm" onclick="prefillBoat()">Fill it in for me</button>`;
-  const tot=S.expenses.reduce((a,e)=>a+e.amt,0),b=balances();
-  $('moneyTiles').innerHTML=`<div class="tile" style="grid-column:1/-1"><div class="n">${money(tot)}</div><div class="l">Total spent</div></div>`+CREW.map(c=>`<div class="tile"><div class="n" style="font-size:18px">${money(b[c.id].paid)}</div><div class="l">${c.name} paid</div></div>`).join('');
+  const k=kitty();
+  $('buyPrompt').style.display='';
+  $('buyPrompt').innerHTML=`<div class="dayhead"><h3>🛥️ Boat + kitty: ${money(BUYIN)} each</h3></div>
+    <p class="small">Ace paid ${money(BOAT_PRICE)}. Merv and Bouncing each pay Ace ${money(BUYIN)}: ${money(BOAT_EACH)} for the boat and ${money(BUYIN-BOAT_EACH)} for the kitty. Ace keeps the ${money(BUYIN*CREW.length-BOAT_PRICE)} kitty.</p>
+    ${CREW.filter(c=>c.id!=='ace').map(c=>{const p=S.expenses.some(e=>e.id==='mq552-buyin-'+c.id);return `<div class="item"><div class="main"><b>${c.name}</b> → Ace <div class="small muted">${p?'paid ✅':'not yet'}</div></div><button class="btn ${p?'ghost':''} sm" style="flex:0;white-space:nowrap" onclick="togBuyin('${c.id}')">${p?'Undo':'Mark paid'}</button></div>`}).join('')}
+    <div class="item"><div class="main"><b>In the kitty</b><div class="small muted">held by Ace${k<0?' · overspent, time for a top-up':''}</div></div><div class="amt">${money(k)}</div></div>
+    <button class="btn ghost sm" onclick="topUp()">Top up the kitty</button>`;
+  const tot=spent(),b=balances();
+  $('moneyTiles').innerHTML=`<div class="tile" style="grid-column:1/-1"><div class="n">${money(tot)}</div><div class="l">Total spent</div></div>`+CREW.map(c=>`<div class="tile"><div class="n" style="font-size:18px">${money(b[c.id].paid)}</div><div class="l">${c.name} in</div></div>`).join('');
   const st=settlements(b);
   $('settle').innerHTML=S.expenses.length?(st.length?st.map(([f,t,x])=>`<div class="item"><div class="main"><b>${nm(f)}</b> owes <b>${nm(t)}</b></div><div class="amt">${money(x)}</div></div>`).join(''):'<span class="muted">All square. 🍻</span>'):'<span class="muted">Nothing yet — add the first expense below.</span>';
-  $('exList').innerHTML=S.expenses.length?S.expenses.map(e=>`<div class="item"><div class="main"><b>${esc(e.what)}</b><div class="small muted">${esc(e.cat)} · ${nm(e.who)} paid · ${e.mode==='share'?'by share':'equally'} · ${e.split.map(nm).join(', ')} · ${e.date||''}</div></div><div class="amt">${money(e.amt)}</div><button class="x" onclick="delExpense('${e.id}')">×</button></div>`).join(''):'<p class="muted small">No expenses yet.</p>';
-  $('homeMoney').innerHTML=S.expenses.length?`<div style="font-family:var(--serif);font-size:26px;color:var(--gold)">${money(tot)}</div><div>${st.length?st.slice(0,3).map(([f,t,x])=>`${nm(f)} → ${nm(t)} ${money(x)}`).join('<br>'):'All square 🍻'}</div>`:'No expenses yet.';
+  $('exList').innerHTML=S.expenses.length?S.expenses.map(e=>`<div class="item"><div class="main"><b>${esc(e.what)}</b><div class="small muted">${esc(e.cat)}${isBuy(e)||isTop(e)||isKit(e)?'':` · ${nm(e.who)} paid · split ${e.split.map(nm).join(', ')}`} · ${e.date||''}</div></div><div class="amt">${money(e.amt)}</div><button class="x" onclick="delExpense('${e.id}')">×</button></div>`).join(''):'<p class="muted small">No expenses yet.</p>';
+  $('homeMoney').innerHTML=S.expenses.length?`<div style="font-family:var(--serif);font-size:26px;color:var(--gold)">${money(tot)}</div><div>${st.length?st.slice(0,3).map(([f,t,x])=>`${nm(f)} → ${nm(t)} ${money(x)}`).join('<br>'):'All square 🍻'}<br>In the kitty: <b>${money(kitty())}</b></div>`:'No expenses yet.';
 }
-function shareSummary(){const b=balances(),tot=S.expenses.reduce((a,e)=>a+e.amt,0);
-  const txt=`CoPCO kitty — total ${money(tot)}\n`+S.expenses.map(e=>`• ${e.what}: ${money(e.amt)} (${nm(e.who)})`).join('\n')+'\n\nSettle up:\n'+(settlements(b).map(([f,t,x])=>`${nm(f)} → ${nm(t)}: ${money(x)}`).join('\n')||'All square');
+function shareSummary(){const b=balances(),tot=spent();
+  const txt=`CoPCO kitty — total spent ${money(tot)}, in the kitty ${money(kitty())}\n`+S.expenses.map(e=>`• ${e.what}: ${money(e.amt)} (${nm(e.who)})`).join('\n')+'\n\nSettle up:\n'+(settlements(b).map(([f,t,x])=>`${nm(f)} → ${nm(t)}: ${money(x)}`).join('\n')||'All square');
   if(navigator.share)navigator.share({title:'CoPCO kitty',text:txt}).catch(()=>{});else{navigator.clipboard?.writeText(txt);alert('Copied to clipboard')}}
 function exportData(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gorn-fishing-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
 function importData(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);
@@ -1380,7 +1472,9 @@ function addTodo(){const t=$('tdText').value.trim();if(!t)return;const td={id:ui
 function togTodo(id){const x=S.todos.find(t=>t.id===id);x.done=!x.done;save();renderTodo();shareOp('todos','upsert',{item:x})}
 function delTodo(id){S.todos=S.todos.filter(t=>t.id!==id);save();renderTodo();shareOp('todos','delete',{id})}
 const isArch=t=>(t.list||'').startsWith('Archive:'), isArchU=u=>(u.cat||'').startsWith('Arch:');
+function renderLic(){$('licWho').innerHTML=CREW.map(c=>{const t=S.todos.find(x=>x.id==='mq552-lic-'+c.id);return t?`<label class="item" style="margin:0;font-size:16px;color:var(--text)"><input type="checkbox" ${t.done?'checked':''} onchange="togTodo('${t.id}')"><div class="main"><b>${c.name}</b> <span class="muted small">${t.done?'licensed ✅':'not yet'}</span></div></label>`:''}).join('')||'<p class="small muted">Syncing…</p>'}
 function renderTodo(){
+  renderLic();
   const T=S.todos.filter(t=>!isArch(t));
   const lists=['All','Now','Before maiden voyage','Shopping','Someday','Done'];
   $('tdFilter').innerHTML=lists.map(l=>`<button class="chip ${tdF===l?'on':''}" onclick="tdF='${l}';renderTodo()">${l}</button>`).join('');
@@ -1533,7 +1627,7 @@ const RANGE = [
   {id:'mmug', name:'Enamel mug', colors:['#ffffff','#f1e4c8','#0f2a44'], type:'n', each:20, spec:'printed', note:'min ~12–25'},
   {id:'mstick', name:'Esky / ute sticker', colors:['#ffffff'], type:'n', each:4, spec:'outdoor vinyl, die-cut', note:'cheapest way in — min ~25–50'},
 ];
-S.votes=S.votes||{}; S.me=S.me||''; S.pcol=S.pcol||{};
+S.votes=S.votes||{}; if(!CREW.some(c=>c.id===S.me))S.me=''; S.pcol=S.pcol||{};
 let remoteVotes=null;
 const shade=(hex,amt)=>{const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=(n>>8&255)+amt,b=(n&255)+amt;r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
 function mockSVG(pid,col,logo){
@@ -1646,6 +1740,7 @@ function changeover(){
   const addT=SEED_TODOS.filter(x=>!S.todos.some(t=>t.id===x.id)), addU=SEED_UPKEEP.filter(x=>!S.upkeep.some(u=>u.id===x.id));
   S.todos=[MARKER,...addT,...S.todos]; S.upkeep=[...addU,...S.upkeep];
   [...addT].reverse().forEach(x=>ops.push(['todos',x])); [...addU].reverse().forEach(x=>ops.push(['upkeep',x]));
+  if(!S.expenses.some(e=>e.id===BOAT_EXPENSE.id)){S.expenses.unshift(BOAT_EXPENSE);ops.push(['expenses',BOAT_EXPENSE])}
   ops.push(['todos',MARKER]); // last, so an interrupted changeover is picked up again
   ops.forEach(([coll,item])=>S.pending.push({coll,op:'upsert',item})); save(); flush();
 }
@@ -1814,7 +1909,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='2.0.0', APP_DATE='28-12-2026';
+const APP_VERSION='2.1.0', APP_DATE='28-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){

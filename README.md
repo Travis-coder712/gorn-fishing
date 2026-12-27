@@ -1,6 +1,6 @@
 # Gorn Fishing 🎣
 
-The official app of **CoPCO — the Co-operative of Pleasure Craft Owners**: Merv, Ace and Bouncing (25% each), with 12.5% each held open for Flash and Northy. Co-owners under **The Commodore's Folly** (our tontine) of **MQ552**, a Jeaba 1750 fibreglass half cabin with a Yamaha 115 two-stroke on a Boeing tandem, bought December 2026 for $7,000.
+The official app of **CoPCO — the Co-operative of Pleasure Craft Owners**: Merv, Ace and Bouncing, one third each. Co-owners under **Ace's Folly** (our tontine) of **MQ552**, a Jeaba 1750 fibreglass half cabin with a Yamaha 115 two-stroke on a Boeing tandem, bought December 2026 for $7,000.
 
 **Live:** https://travis-coder712.github.io/gorn-fishing/ — open on your phone and *Add to Home Screen*.
 
@@ -10,12 +10,13 @@ The official app of **CoPCO — the Co-operative of Pleasure Craft Owners**: Mer
 | **Welcome** | First open: pick who you are + vote for the CoPCO logo |
 | **Home** | Crew, progress stage, today's Gorn Index, kitty, next jobs |
 | **The Boat** | Photos, identity & specs, builder history, value scenarios, good-for / not, pre-purchase inspection |
+| **Boat Licence** | How to get a Victorian marine licence: steps, costs, practice tests, who's got theirs |
 | **Get Legal** | Marine & fishing licences, rego, insurance, safety gear (Victoria) — costs, easiest route, timings |
 | **On the Water** | Towing (incl. Kia Carnival verdict), ramps near Seaford, launching tips, maiden-voyage checklist |
 | **Get it Ready** | Log, mechanic checklist, mechanics, won't-start checklist |
 | **Seasons** | Port Phillip Bay month by month, rigs, bag limits |
 | **Conditions** | Live **Gorn Index** 0–100 for Carrum/Frankston/Mornington · **What's running now** (bait, rig, depth, habitat, where) · **Where to go** map — fishing, swim/anchor, seals & dolphins, lunch stops, no-fishing zones, hazards (`data/*.json`) |
-| **Money** | Expenses split four ways with settle-up |
+| **Money** | Boat buy-in, kitty balance, expenses split three ways with settle-up |
 | **To-do** | Now / Before maiden voyage / Shopping / Someday |
 | **Upgrades** | Cover, cabin refit, fridge, fishing gear, budget tiers, voting wishlist |
 | **Calendar** | Plan trips, RSVP, Gorn Index for each planned day — shared |
