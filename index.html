@@ -282,7 +282,9 @@ body.subview .top img{display:none}
       <li><b>Boat and trailer rego both current</b>, with the transfers lodged.</li>
       <li><b>Liability cover</b> in place.</li>
       <li><b>Safety gear aboard and in date.</b></li>
-      <li><b>Motor run on muffs</b> with the tell-tale pumping, oil tank full, low-oil alarm tested, and no give in the transom.</li>
+      <li>✅ <b>Motor run with the hose connected.</b> Done.</li>
+      <li><b>Low-oil alarm tested</b> and the oil tank full. Not confirmed yet. If oil stops flowing and nothing warns you, the motor can seize. The test varies by model, so use the owner's manual or ask the mechanic.</li>
+      <li><b>Transom checked.</b> Not confirmed yet. Motor down and off, one person pushes and pulls hard on the leg while another watches where it bolts on. Any flex, cracks or weeping water: get it looked at first.</li>
     </ul>
   </div>
 
@@ -460,7 +462,7 @@ body.subview .top img{display:none}
           </ol></li>
         <li><b>Have ready:</b> photos (hull, deck, cabin, motor, trailer, builder's plate), bill of sale or valuation, the mechanic's report, storage address (say if it's behind a gate or in a garage), rego.</li>
         <li><b>Ask each insurer:</b> age limit? Any issue with an older 115hp two-stroke? How do we name three owners when the rego's in one name? Minimum premium and excess?</li>
-        <li><b>Co-ownership:</b> declare it, and name every owner (or "any licensed operator") so a claim can't be knocked back because the wrong owner was driving. Mention Ace's Folly.</li>
+        <li><b>Co-ownership:</b> declare it, and name every owner (or "any licensed operator") so a claim can't be knocked back because the wrong owner was driving. Mention the agreement (Last Gorn Standing).</li>
       </ul>
     </details>
     <details><summary>🦺 Safety gear (Port Phillip Bay = enclosed waters)</summary>
@@ -478,8 +480,8 @@ body.subview .top img{display:none}
       </table></div>
       <p class="small muted">An EPIRB isn't mandatory inside the bay but is cheap insurance. Check expiry dates on any flares and extinguishers that come with the boat. Display the ST173 minimum-safety-equipment sticker. <a href="https://safetransport.vic.gov.au/on-the-water/recreational-boating/safety-equipment/" target="_blank" rel="noopener">Safe Transport Victoria — safety equipment</a></p>
     </details>
-    <details open><summary>⚰️ Ace's Folly (our tontine agreement)</summary>
-      <p><b>Ace's Folly</b> is CoPCO's co-ownership agreement — a tontine. <b>The deal: last one standing owns the boat.</b> No selling out, no buy-outs. When an owner dies, their share passes to the surviving owners. The final survivor gets the boat (and the fuel bill).</p>
+    <details open><summary>⚰️ Last Gorn Standing (our tontine agreement)</summary>
+      <p><b>Last Gorn Standing</b> is CoPCO's co-ownership agreement — a tontine. <b>The deal: last one standing owns the boat.</b> No selling out, no buy-outs. When an owner dies, their share passes to the surviving owners. The final survivor gets the boat (and the fuel bill).</p>
       <p class="small muted">A <i>tontine</i> was originally a 17th-century investment scheme: everyone paid in, and the payouts were shared among the survivors until the last one took the lot. They're banned as financial products today, but the "last survivor takes all" idea is legal for jointly owned property. In Australia it's called <b>joint tenancy with right of survivorship</b>: when one joint owner dies, their interest passes automatically to the others and doesn't go through their will. (Yes, it's also the plot of the Simpsons' Flying Hellfish episode.)</p>
       <h4 style="margin:12px 0 4px">Draft clauses</h4>
       <ol class="tidy small">
@@ -1195,7 +1197,7 @@ const BOAT_TIMELINE = [
 ];
 const READY_LOG = [
   {when:'27 Dec 2026', what:'Bought. Photos taken of the hull, builder\'s plate, motor and trailer.'},
-  {when:'28 Dec 2026', what:'Crew confirms the motor works.'},
+  {when:'28 Dec 2026', what:'Motor runs, with the hose connected. Low-oil alarm and transom still to check.'},
   {when:'Early Jan 2027', what:'First run. Close to the ramp, light wind, Bouncing aboard as licensed skipper.', future:true},
   {when:'Around then', what:'First inspection (list on the Boat page), and a mechanic: compression, oil injection, impeller, fuel system.', future:true},
 ];
@@ -1245,10 +1247,12 @@ const SEED_TODOS = [
   {t:'Get your boat licence', id:'mq552-lic-merv', who:'Merv', list:'Now'},
   {t:'Get your boat licence', id:'mq552-lic-ace', who:'Ace', list:'Now'},
   {t:'Get your boat licence', id:'mq552-lic-bouncing', who:'Bouncing', list:'Now', done:true},
-  {t:'Ace\'s Folly: one-page co-ownership agreement signed (rego is in one name)', who:'Everyone', list:'Now'},
+  {t:'Last Gorn Standing: one-page co-ownership agreement signed (rego is in one name)', who:'Everyone', list:'Now'},
   {t:'Ring for insurance: ashore cover now, liability before launch', who:'', list:'Now'},
   {t:'Decide where the boat lives', who:'Everyone', list:'Now'},
-  {t:'First inspection: transom, floor, fuel, steering (list on the Boat page)', who:'', list:'Before maiden voyage'},
+  {t:'Test the low-oil alarm (owner\'s manual or mechanic)', id:'mq552-oilalarm', who:'', list:'Now'},
+  {t:'Transom check: push and pull the leg, look for flex, cracks or weeping', id:'mq552-transom', who:'', list:'Now'},
+  {t:'First inspection: floor, fuel, steering (list on the Boat page)', who:'', list:'Before maiden voyage'},
   {t:'Mechanic: compression, oil injection and alarm, impeller, gearbox oil, fuel system', who:'', list:'Before maiden voyage'},
   {t:'Trailer: ATM plate, brakes, bearings, tyre dates, lights', who:'', list:'Before maiden voyage'},
   {t:'Fishing licences for everyone who\'s fishing', who:'', list:'Before maiden voyage'},
@@ -1909,7 +1913,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='2.1.1', APP_DATE='28-12-2026';
+const APP_VERSION='2.1.2', APP_DATE='28-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){

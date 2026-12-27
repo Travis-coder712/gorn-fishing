@@ -1,6 +1,6 @@
 # Gorn Fishing 🎣
 
-The official app of **CoPCO — the Co-operative of Pleasure Craft Owners**: Merv, Ace and Bouncing, one third each. Co-owners under **Ace's Folly** (our tontine) of **MQ552**, a Jeaba 1750 fibreglass half cabin with a Yamaha 115 two-stroke on a Boeing tandem, bought December 2026 for $7,000.
+The official app of **CoPCO — the Co-operative of Pleasure Craft Owners**: Merv, Ace and Bouncing, one third each. Co-owners under **Last Gorn Standing** (our tontine) of **MQ552**, a Jeaba 1750 fibreglass half cabin with a Yamaha 115 two-stroke on a Boeing tandem, bought December 2026 for $7,000.
 
 **Live:** https://travis-coder712.github.io/gorn-fishing/ — open on your phone and *Add to Home Screen*.
 

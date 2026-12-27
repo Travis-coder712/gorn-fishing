@@ -9,7 +9,7 @@ Last updated: 28 December 2026 (v2.0.0).
 | 58 | App updated for the boat we bought ($7k) | ✅ v2.0.0 |
 | 59 | Archive everything about the previous boat | ✅ Past Boats page + `archive/caribbean-205/`; shared to-dos/upkeep archived on first open, restorable |
 | 60 | New merch lines from Ace's two mottos | ✅ The Motto Range: 4 designs × 7 products, voting + orders |
-| 64 | Three owners only (Flash and Northy out); tontine renamed Ace's Folly | ✅ v2.1.0 |
+| 64 | Three owners only (Flash and Northy out); tontine renamed Last Gorn Standing | ✅ v2.1.2 |
 | 65 | $2,500 each: boat + kitty | ✅ buy-in card, kitty balance, pay-from-kitty |
 | 66 | How to get a boat licence | ✅ Boat Licence page |
 | 67 | Research the maker | ✅ what exists online is on the Boat page; ⬜ August 1987 Trailerboat Fisherman test |
