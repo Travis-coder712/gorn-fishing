@@ -283,7 +283,7 @@ body.subview .top img{display:none}
       <li><b>Liability cover</b> in place.</li>
       <li><b>Safety gear aboard and in date.</b></li>
       <li>✅ <b>Motor run with the hose connected.</b> Done.</li>
-      <li><b>Low-oil alarm tested</b> and the oil tank full. Not confirmed yet. If oil stops flowing and nothing warns you, the motor can seize. The test varies by model, so use the owner's manual or ask the mechanic.</li>
+      <li><b>Low-oil alarm tested</b> and the oil tank full. Not confirmed yet. <a href="#" onclick="go('ready');return false">Four ways to test it →</a></li>
       <li><b>Transom checked.</b> Not confirmed yet. Motor down and off, one person pushes and pulls hard on the leg while another watches where it bolts on. Any flex, cracks or weeping water: get it looked at first.</li>
     </ul>
   </div>
@@ -344,7 +344,7 @@ body.subview .top img{display:none}
     <h3>⚙️ The Yamaha 115</h3>
     <p class="small">The cowl says <b>Yamaha 115, Precision Blend</b>: a V4 two-stroke, about 1.7 litres, with oil injection. Published weights for the family are roughly 160–170 kg.</p>
     <ul class="tidy small">
-      <li><b>Oil injection:</b> it mixes its own oil from a tank. If the pump fails the motor can seize, so have the pump and low-oil alarm tested. Until then, ask the mechanic about running a premix as insurance.</li>
+      <li><b>Oil injection:</b> it mixes its own oil from a tank. If the pump fails the motor can seize, and the low-oil alarm won't tell you: it senses oil level, not flow. Have both checked. Until then, ask the mechanic about running a premix as insurance.</li>
       <li><b>Fuel:</b> we're budgeting about 28 L/hr at cruise <span class="tag est">est.</span>. Log real fills and we'll replace the guess.</li>
       <li><b>Power:</b> the plate's maximum looks like 150 hp, so 115 is comfortably inside it.</li>
       <li><b>Exact year and model:</b> on the tag on the motor's mounting bracket. We need that number for the transfer form too.</li>
@@ -433,8 +433,6 @@ body.subview .top img{display:none}
         <li><b>Check:</b> the HIN against the number on the hull, and the make and model against the Jeaba plate. The form warns that giving false or misleading information is an offence, so correct it rather than lodge a guess.</li>
         <li><b>Lodge within 14 days.</b> Counting from the seller's signature on 26 December, that's <b>9 January 2027</b>. The form lists post (VicRoads, GPO Box 1644, Melbourne 3001) and 13 11 71 for questions.</li>
         <li><b>Is it currently registered?</b> The form can't be used if registration has been cancelled. Get the expiry date from the seller or VicRoads.</li>
-        <li><b>Rego isn't ownership.</b> The form says so itself: it's "not a register of vessel ownership or title". With one name on it, the co-op's share needs its own proof: a receipt for $7,000 plus a signed one-page agreement.</li>
-        <li><b>Get a receipt</b> showing date, price, both names, boat, motor and trailer.</li>
         <li><a href="https://vicroads.vic.gov.au/buy-sell-transfer/buy-sell-transfer-vessel" target="_blank" rel="noopener">VicRoads — transfer a boat</a> · <a href="https://www.ppsr.gov.au" target="_blank" rel="noopener">PPSR finance check</a></li>
       </ul>
     </details>
@@ -483,7 +481,7 @@ body.subview .top img{display:none}
     <details open><summary>⚰️ Last Gorn Standing (our tontine agreement)</summary>
       <p><b>Last Gorn Standing</b> is CoPCO's co-ownership agreement — a tontine. <b>The deal: last one standing owns the boat.</b> No selling out, no buy-outs. When an owner dies, their share passes to the surviving owners. The final survivor gets the boat (and the fuel bill).</p>
       <p class="small muted">A <i>tontine</i> was originally a 17th-century investment scheme: everyone paid in, and the payouts were shared among the survivors until the last one took the lot. They're banned as financial products today, but the "last survivor takes all" idea is legal for jointly owned property. In Australia it's called <b>joint tenancy with right of survivorship</b>: when one joint owner dies, their interest passes automatically to the others and doesn't go through their will. (Yes, it's also the plot of the Simpsons' Flying Hellfish episode.)</p>
-      <h4 style="margin:12px 0 4px">Draft clauses</h4>
+      <h4 style="margin:12px 0 4px">The house rules</h4>
       <ol class="tidy small">
         <li><b>Ownership.</b> The vessel, trailer and gear are owned by the members as <b>joint tenants</b>. Merv, Ace and Bouncing hold one third each.</li>
         <li><b>Survivorship.</b> When a member dies, their interest passes to the surviving members in proportion to their shares. The last surviving member becomes sole owner.</li>
@@ -495,7 +493,7 @@ body.subview .top img{display:none}
         <li><b>Skippers.</b> Members need a marine licence plus two supervised trips before taking her out without another member aboard.</li>
         <li><b>Disputes.</b> Settled by a majority vote of the shares. A tie is settled over a beer at the Patterson River ramp.</li>
       </ol>
-      <p class="small muted">Not legal advice. Joint tenancy can be "severed" (for example by a written notice from one owner, or by a bankruptcy), which would turn that share back into an ordinary saleable share. So have a solicitor turn this into a one-page signed agreement, and get every member to note it in their will. Cheap, worth it, and great for the merch.</p>
+      <p class="small muted">A goodwill deal between mates: no lawyers, no paperwork.</p>
       <div class="small" id="tontineSigs" style="margin-top:8px"></div>
     </details>
   </div>
@@ -678,6 +676,19 @@ body.subview .top img{display:none}
         <tr><td colspan="2" class="small muted">Melbourne labour ~$120–160/hr; allow 1–2 weeks. All <span class="tag est">est.</span> — get a quote and a diagnosis fee upfront. Worst case (motor's cooked): repower 90–150hp is $10–25k+.</td></tr>
       </tbody>
     </table></div>
+  </div>
+
+  <div class="card">
+    <h3>🔔 Testing the low-oil alarm</h3>
+    <p class="small muted">From owner forums and a Yamaha manual for a similar system, not the manual for our exact motor. If ours looks different, stop and ask the mechanic. Do 1 to 3 with the motor off.</p>
+    <ol class="tidy small">
+      <li><b>Look and listen (1 minute).</b> Turn the key on without starting. Note any lights or beep. Some setups beep at key-on and some don't, so silence proves nothing.</li>
+      <li><b>Test the buzzer (5 minutes).</b> With the key on, briefly touch the alarm signal wire to bare metal on the engine. The buzzer should sound. On many Yamahas that wire is pink, but <b>confirm it on a wiring diagram first</b>: grounding a live wire can blow a fuse or worse. This proves the buzzer and wiring, not the sensor.</li>
+      <li><b>Test the sensor (15 minutes).</b> With the key on, lower the float of the oil sensor in the engine's own tank by hand, or drain that tank into a clean bottle. The warning should come on as it reaches the low mark. Refill it, and get any air out of the oil lines before starting.</li>
+      <li><b>Ask the mechanic.</b> They can test the sensor, buzzer and pump output together. Best value, because of the catch below.</li>
+    </ol>
+    <p class="small" style="background:rgba(216,116,47,.12);border:1px solid var(--coral);border-radius:12px;padding:10px 12px"><b>The catch:</b> the alarm senses oil <b>level</b>. If the pump fails with a full tank, it stays quiet. Mark the oil level before the first run and check it has dropped afterwards. Until the pump is tested, ask the mechanic about adding two-stroke oil to the fuel as a backup.</p>
+    <p class="small muted">If the alarm goes off on the water, the motor usually limits itself to about 2,000 rpm. Stop, check the oil, top it up.</p>
   </div>
 
   <div class="card">
@@ -1240,17 +1251,15 @@ const SEED_TODOS = [
   {t:'Lodge the boat rego transfer by 9 January 2027 (14 days)', who:'Ace', list:'Now'},
   {t:'Transfer the TRAILER rego too — separate form', who:'Ace', list:'Now'},
   {t:'Confirm boat and trailer rego are current, and note the expiry dates', who:'', list:'Now'},
-  {t:'Get a signed receipt: $7,000 for boat, motor and trailer', who:'', list:'Now'},
   {t:'PPSR check on the HIN and motor serial', who:'', list:'Now'},
   {t:'Pay Ace $2,500 for the boat and kitty', id:'mq552-pay-merv', who:'Merv', list:'Now'},
   {t:'Pay Ace $2,500 for the boat and kitty', id:'mq552-pay-bouncing', who:'Bouncing', list:'Now'},
   {t:'Get your boat licence', id:'mq552-lic-merv', who:'Merv', list:'Now'},
   {t:'Get your boat licence', id:'mq552-lic-ace', who:'Ace', list:'Now'},
   {t:'Get your boat licence', id:'mq552-lic-bouncing', who:'Bouncing', list:'Now', done:true},
-  {t:'Last Gorn Standing: one-page co-ownership agreement signed (rego is in one name)', who:'Everyone', list:'Now'},
   {t:'Ring for insurance: ashore cover now, liability before launch', who:'', list:'Now'},
   {t:'Decide where the boat lives', who:'Everyone', list:'Now'},
-  {t:'Test the low-oil alarm (owner\'s manual or mechanic)', id:'mq552-oilalarm', who:'', list:'Now'},
+  {t:'Test the low-oil alarm (methods on Get it Ready)', id:'mq552-oilalarm', who:'', list:'Now'},
   {t:'Transom check: push and pull the leg, look for flex, cracks or weeping', id:'mq552-transom', who:'', list:'Now'},
   {t:'First inspection: floor, fuel, steering (list on the Boat page)', who:'', list:'Before maiden voyage'},
   {t:'Mechanic: compression, oil injection and alarm, impeller, gearbox oil, fuel system', who:'', list:'Before maiden voyage'},
@@ -1913,7 +1922,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='2.1.2', APP_DATE='28-12-2026';
+const APP_VERSION='2.1.3', APP_DATE='28-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){
