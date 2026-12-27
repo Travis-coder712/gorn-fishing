@@ -1,7 +1,19 @@
 # Gorn Fishing — Backlog
 
 Single source of truth for what's been asked for, what's done, and what's next.
-Last updated: Sunday 18th October 2026 (v1.1).
+Last updated: 28 December 2026 (v2.0.0).
+
+## 0. New boat: MQ552 (Merv, 28-12-2026)
+| # | Ask | Status |
+|---|---|---|
+| 58 | App updated for the boat we bought ($7k) | ✅ v2.0.0 |
+| 59 | Archive everything about the previous boat | ✅ Past Boats page + `archive/caribbean-205/`; shared to-dos/upkeep archived on first open, restorable |
+| 60 | New merch lines from Ace's two mottos | ✅ The Motto Range: 4 designs × 7 products, voting + orders |
+| 61 | Resolve HIN / maker / year mismatch between the form and the plate | ⬜ crew |
+| 62 | Rego expiry (boat + trailer), trailer ATM, motor serial, where it lives, who paid | ⬜ crew |
+| 63 | Interior photos → proper cabin plan | ⬜ crew |
+
+**Sections 1–5 below are from the previous boat's era and kept as history.** Anything there about the Caribbean, its motor or its price is closed.
 
 Legend: ✅ done · 🟡 in progress / partial · ⬜ to do · 🧊 parked / nice-to-have
 

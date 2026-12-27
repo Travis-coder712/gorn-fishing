@@ -247,13 +247,20 @@ body.subview .top img{display:none}
     <div>
       <div class="eyebrow">The official app of CoPCO</div>
       <h1>Gorn Fishing</h1>
-      <p>Merv, Ace and Bouncing — plus Flash and Northy, both still standing on the jetty — one 1980s Caribbean Commodore from Bouncing's Uncle Uncle, and the whole of Port Phillip Bay. Everything we know, owe, need and want — in one place.</p>
+      <p>Merv, Ace and Bouncing — plus Flash and Northy, both still standing on the jetty — one fibreglass half cabin with a blue stripe, and the whole of Port Phillip Bay. Everything we know, owe, need and want — in one place.</p>
     </div>
   </div>
 
-  <div class="card" style="border-color:var(--gold)">
-    <div class="dayhead"><h3>🗳️ Vote: merch & the boat's name</h3><a href="#" onclick="go('merch');return false" class="small">Vote →</a></div>
-    <p class="small muted">Which logo on the caps, tees, polos, spray jackets, stubby holders and golf gear — and what we call her. Plus your merch sizes.</p>
+  <div class="card" style="border-color:var(--gold);padding:0;overflow:hidden">
+    <img src="photos/mq552-on-trailer.jpg" alt="Our half cabin on its tandem trailer" style="width:100%;display:block" onclick="lbOpen(BOAT_PHOTOS,0)">
+    <div style="padding:14px 18px"><div class="eyebrow">We bought a boat</div><h3 style="font-size:22px">MQ552 · $7,000</h3>
+    <p class="small muted" style="margin:4px 0 0">Jeaba half cabin, Yamaha 115, Boeing tandem trailer. <a href="#" onclick="go('boat');return false">Meet the boat →</a></p></div>
+  </div>
+  <div class="card" style="border-color:var(--coral)" id="homeDeadline"></div>
+
+  <div class="card">
+    <div class="dayhead"><h3>🗳️ New merch: the mottos</h3><a href="#" onclick="go('merch');return false" class="small">Vote →</a></div>
+    <p class="small muted">Mottos No. 1 and No. 2 are now official. Vote on tees, hoodies, fishing shirts, bucket hats, mugs and stickers — and pick a name for the boat.</p>
   </div>
 
   <div class="card">
@@ -262,11 +269,10 @@ body.subview .top img{display:none}
   </div>
 
   <div class="card">
-    <div class="dayhead"><h3>Where we're at</h3><span class="small muted">Stage 2 of 6</span></div>
+    <div class="dayhead"><h3>Where we're at</h3><span class="small muted" id="stageNo"></span></div>
     <div class="stages" id="stages"></div>
-    <div class="stagelbl"><span>Found</span><span>Testing</span><span>Service</span><span>Paperwork</span><span>Maiden</span><span>Gorn</span></div>
-    <p class="small" style="margin-top:12px"><b>She's a Caribbean 205 Commodore</b> — built in Scoresby by International Marine, with a Yamaha V6 200 two-stroke on a Dunbier tandem.</p>
-    <p class="small"><b>Saturday 18th October 2026:</b> test day in Heathmont. Fuse found and fixed, trim works, engine cranks — but no spark. Next: Ace (Merv's brother) gets her to a mechanic (ignition, old fuel, compression, transom check).</p>
+    <div class="stagelbl" id="stageLbl"></div>
+    <p class="small" style="margin-top:12px"><b>Bought, with the transfer form signed by both sides</b> (seller 26 December, buyer 27 December 2026). Next: fill the gaps on the form, lodge it, then a proper check-over before the boat goes near water.</p>
   </div>
 
   <div class="card" id="homeConditions">
@@ -303,64 +309,10 @@ body.subview .top img{display:none}
   </div>
 
   <div class="card">
-    <h3>📏 How big is she?</h3>
-    <p class="small muted">No published specs exist for the Commodore's cabin — these are <b>estimates</b> from the photos and the usual proportions of a 20 ft Aussie hardtop cabin boat, scaled to her registered 6.1 m. Grab a tape measure and we'll swap in real numbers.</p>
-    <svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:-apple-system,Segoe UI,Roboto,sans-serif">
-  <rect width="700" height="330" rx="14" fill="#f1e4c8"/>
-  <path d="M40,56.0 L410.0,50.0 Q590.0,60.0 650.0,170 Q590.0,280.0 410.0,290.0 L40,284.0 Z" fill="#fffaf0" stroke="#6b3f22" stroke-width="3"/>
-  <!-- zones -->
-  <rect x="40" y="56" width="45" height="228" fill="#e8d6b2"/>
-  <rect x="85" y="66" width="180" height="208" fill="#cfe7ea" stroke="#2a8c9a" stroke-dasharray="5 4"/>
-  <rect x="265" y="66" width="130" height="208" fill="#fde2c8" stroke="#d8742f" stroke-dasharray="5 4"/>
-  <path d="M395,70 L470,72 Q560,100 585,170 Q560,240 470,268 L395,270 Z" fill="#efd7a8" stroke="#6b3f22" stroke-width="2"/>
-  <!-- V-berth cushions -->
-  <path d="M402,78 L470,80 Q545,108 572,164 L402,140 Z" fill="#6b3f22" opacity=".85"/>
-  <path d="M402,262 L470,260 Q545,232 572,176 L402,200 Z" fill="#6b3f22" opacity=".85"/>
-  <!-- seats -->
-  <rect x="330" y="90" width="42" height="46" rx="8" fill="#d8742f"/><rect x="330" y="204" width="42" height="46" rx="8" fill="#d8742f"/>
-  <circle cx="385" cy="227" r="14" fill="none" stroke="#1b130d" stroke-width="3"/>
-  <!-- outboard -->
-  <rect x="10" y="152" width="30" height="36" rx="6" fill="#1b130d"/>
-  <!-- labels -->
-  <g font-size="13" fill="#1b130d" text-anchor="middle" font-weight="600">
-    <text x="175" y="166">Open cockpit</text><text x="175" y="184" font-weight="400">~1.8 × 2.0 m</text>
-    <text x="300" y="166">Helm</text><text x="300" y="184" font-weight="400">~1.3 m</text><text x="300" y="200" font-size="11" font-weight="400">(under hardtop)</text>
-    <text x="490" y="166" fill="#fff">Cabin</text><text x="490" y="184" fill="#fff" font-weight="400">~1.9 m</text>
-    <text x="62" y="300" font-size="11" font-weight="400">splash-</text><text x="62" y="313" font-size="11" font-weight="400">well</text>
-    <text x="630" y="130" font-size="11" font-weight="400">foredeck &amp;</text><text x="630" y="143" font-size="11" font-weight="400">anchor well</text>
-  </g>
-  <!-- dims -->
-  <g stroke="#6b3f22" stroke-width="1.5" fill="none"><path d="M40,310 H650 M40,304 v12 M650,304 v12"/><path d="M680,50 V290 M674,50 h12 M674,290 h12"/></g>
-  <text x="345" y="328" text-anchor="middle" font-size="13" fill="#6b3f22" font-weight="700">6.1 m overall (rego)</text>
-  <text x="695" y="174" font-size="13" fill="#6b3f22" font-weight="700" transform="rotate(90 695 170)" text-anchor="middle">~2.4 m beam</text>
-  <text x="20" y="24" font-size="15" font-weight="800" fill="#6b3f22">Caribbean Commodore — plan view (estimated)</text>
-</svg>
-    <div class="tblwrap" style="margin-top:10px"><table>
-      <thead><tr><th>Space</th><th>Estimate</th><th>What it means</th></tr></thead>
-      <tbody>
-        <tr><td><b>Overall</b></td><td>6.1 m × ~2.4 m beam</td><td>Registered length; beam typical for the class</td></tr>
-        <tr><td><b>Open cockpit</b> (behind the seats)</td><td>~1.8 m long × ~2.0 m wide inside the gunwales</td><td>Room for 3–4 to fish side by side; ~3.5 m² of floor</td></tr>
-        <tr><td><b>Helm area</b> (under the hardtop)</td><td>~1.3 m long; near standing headroom under the hardtop</td><td>Skipper + passenger seat, out of the sun and spray</td></tr>
-        <tr><td><b>Cabin</b> (lock-up, through the door)</td><td>~1.9 m long · ~1.8–1.9 m wide at the door, tapering to the bow</td><td>Crouch, not stand: ~1.2–1.3 m floor to roof; sit-up headroom on the bunks</td></tr>
-        <tr><td><b>V-berth bunks</b></td><td>2 × ~1.85–1.9 m long, ~0.6 m wide at the head tapering to ~0.25 m</td><td>With an infill cushion: a ~1.9 m triangular double</td></tr>
-        <tr><td><b>Foredeck & anchor well</b></td><td>~1.0–1.2 m from the windscreen to the bow</td><td>Anchor winch, bow rail, sunbaking in port</td></tr>
-        <tr><td><b>Total usable deck</b></td><td>~6 m² (cockpit + helm)</td><td>Plus ~3 m² of cabin floor/bunks</td></tr>
-      </tbody>
-    </table></div>
-    <details style="margin-top:6px"><summary class="small">📐 Tape-measure checklist (send us the numbers)</summary>
-      <ol class="tidy small">
-        <li>Beam — widest point, outside to outside.</li>
-        <li>Cockpit floor — transom/splashwell to the back of the seats; and gunwale to gunwale.</li>
-        <li>Gunwale height above the cockpit floor (knee/thigh support when fishing).</li>
-        <li>Hardtop — floor to underside (do we bump heads?).</li>
-        <li>Cabin door — width and height.</li>
-        <li>Cabin — door to the bow tip of the V-berth, along the centreline.</li>
-        <li>Each bunk — length along the hull; width at the head end and the foot end; height above the cabin floor.</li>
-        <li>Sitting headroom — bunk top to cabin roof.</li>
-        <li>The gap between the bunks at the door end (infill cushion size).</li>
-        <li>Under-bunk lockers — usable depth (fridge? battery? Porta Potti?).</li>
-      </ol>
-    </details>
+    <h3>📏 Size</h3>
+    <p class="small">The transfer form says <b>5.5 m</b>. The builder's plate reads "1750 H/C", which we take as 17.5 ft (about 5.3 m) half cabin. Both can be right if one includes the bowsprit. Measure it.</p>
+    <details><summary class="small">📐 Tape-measure checklist</summary><ol class="tidy small">
+      <li>Length: hull only, then including bowsprit and motor.</li><li>Beam, at the widest point (the form's breadth box is blank).</li><li>Cockpit floor: transom to seats, and side to side.</li><li>Bunk length and width, and sitting headroom.</li><li>Total rig length and height on the trailer, to see if it fits where it's going to live.</li></ol></details>
   </div>
 
   <div class="card">
@@ -369,82 +321,61 @@ body.subview .top img{display:none}
   </div>
 
   <div class="card">
-    <h3>💲 What's she worth?</h3>
-    <div class="tblwrap"><table>
-      <thead><tr><th>Scenario</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td><b>As she sits</b> — motor not running, hull unknown</td><td><b>$4–8k</b> <span class="tag est">est.</span></td></tr>
-        <tr><td><b>Running well</b> after a service, sound transom</td><td><b>$9–15k</b> private sale <span class="tag est">est.</span></td></tr>
-        <tr><td>Repowered with a new 4-stroke (F150–F200) — see below</td><td>$22–30k resale — but the repower alone costs $26–38k fitted</td></tr>
-        <tr><td colspan="2" class="small muted">Comparables: 1984 Commodore at a dealer $19,990 · 1980 205 Commodore via J.V. Marine $22,999 · inboard Commodore private $7,500 · fully refitted Perth Commodore w/ 150hp ~$32k. None listed right now.</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small"><b>Biggest swing factor:</b> the plywood transom & stringers. A wet transom can turn a $12k boat into a $3k project. <b>Second:</b> whether the V6 has healthy compression once it sparks. <b>Mates' rates</b> on a non-runner: roughly $3–8k depending on what the transom check finds.</p>
-    <p class="small" style="background:rgba(216,116,47,.12);border:1px solid var(--coral);border-radius:12px;padding:10px 12px"><b>Our price: $12,000.</b> That's top-of-range for a <i>running</i> boat with a sound hull — and ~$4–8k above what she's worth as a non-runner today. Fair if the mechanic gets the V6 going with good compression and the transom's solid. <b>Suggest:</b> agree it as "$12k subject to the mechanic's report", with Uncle Uncle covering (or knocking off) the cost of any major fault found — e.g. ignition parts, a wet transom. Per share: $3,000 (25%) · $1,500 (12.5%) — or $4,000 each for the three committed owners if Flash and Northy stay on the jetty.</p>
-    <p class="small muted">Gemini's earlier "$11–18k turn-key" is fair for a <i>running</i> boat with a sound hull — $18k is dealer money. Too high for her today.</p>
+    <h3>💲 What we paid</h3>
+    <p><b style="font-family:var(--serif);font-size:26px;color:var(--gold)">$7,000</b> for boat, motor and trailer.</p>
+    <p class="small">Split between the three signed owners that's <b>$2,333.33 each</b>. If Flash and Northy both sign: $1,750 per 25% and $875 per 12.5%.</p>
+    <p class="small muted">Allow for the first year on top: check-over and service, safety gear, licences and insurance. The Get Legal and Get it Ready pages have the ballparks.</p>
   </div>
 
   <div class="card">
-    <h3>⚙️ Keep the two-stroke, or repower?</h3>
-    <p>Our Yamaha V6 200 is a 1990s <b>carburetted two-stroke</b>. Modern outboards are <b>four-strokes</b> (or direct-injection two-strokes). Why people call a four-stroke an "upgrade":</p>
-    <div class="tblwrap"><table>
-      <thead><tr><th></th><th>Our V6 200 2-stroke</th><th>Modern 150hp 4-stroke</th></tr></thead>
-      <tbody>
-        <tr><td>Fuel at cruise</td><td>~35–42 L/hr</td><td>~18–22 L/hr</td></tr>
-        <tr><td>Oil</td><td>Burns 2-stroke oil as it goes (~$15–25 a trip)</td><td>Sump oil, changed at service</td></tr>
-        <tr><td>Smoke, smell, noise</td><td>Smoky at idle, loud</td><td>Quiet enough to talk over</td></tr>
-        <tr><td>Reliability</td><td>30 years old; ignition parts getting scarce</td><td>New, warranty, fuel injected — starts every time</td></tr>
-        <tr><td>Weight</td><td>~180 kg</td><td>~215–220 kg (heavier!)</td></tr>
-        <tr><td>Punch</td><td>Lots — 2-strokes are strong for their weight</td><td>Smooth; 150hp is plenty for this hull</td></tr>
-        <tr><td>Cost</td><td>Already on the boat</td><td><b>$26–30k fitted</b> (F150) · $34–38k (F200)</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small"><b>The maths:</b> saving ~18 L/hr × ~30 hours a year × ~$2.20/L ≈ <b>$1,200 a year</b> in fuel (plus oil). Against a ~$28k repower, that's a <b>20+ year payback</b> — and a new motor adds far less to resale than it costs.</p>
-    <p class="small"><b>Our call:</b> it's an <i>option</i>, not a plan. If the V6 sparks up with good compression, run it — budget fuel at ~$150–200 a day out. Only repower if the mechanic says it's cooked (or the ignition parts can't be found). Middle path: a good <b>second-hand 115–150hp four-stroke</b> ($8–15k) if it comes to that.</p>
-  </div>
-
-  <div class="card">
-    <h3>📜 The builder</h3>
-    <p><b>International Marine</b> of Scoresby is a genuine Victorian boatbuilding dynasty. Founded in 1958 by Arch Spooner, it built Bertrams under licence from 1963 and sold its own trailer boats as <b>Caribbean</b> — the badge on our hull. Barry Spooner ran it from 1971; grandson Richard runs it today, on the same Ferntree Gully Road site. Roughly 50,000–60,000 boats built. Caribbeans have a reputation as tough, conservative, sea-kindly boats that hold their value.</p>
-    <p class="small muted">The factory is reportedly helpful with build details if you quote the serial: <b>(03) 9763 7233</b>, quote "Model P209, serial 2513". That's our best shot at the build year and an original brochure.</p>
-  </div>
-
-  <div class="card">
-    <h3>📸 What she looked like new</h3>
-    <p class="muted">No original brochure online yet — Merv's ringing Caribbean. Meanwhile, these are the closest look at her twin sisters:</p>
+    <h3>⚙️ The Yamaha 115</h3>
+    <p class="small">The cowl says <b>Yamaha 115, Precision Blend</b>: a V4 two-stroke, about 1.7 litres, with oil injection. Published weights for the family are roughly 160–170 kg.</p>
     <ul class="tidy small">
-      <li><a href="https://www.tradeaboat.com.au/news-reviews/6984-caribbean-buyer-s-guide" target="_blank" rel="noopener">Trade-a-Boat — Caribbean buyer's guide</a></li>
-      <li><a href="https://collections.sea.museum/objects/62670/black-and-white-negative-number-32a-depicting-a-caribbean-ca" target="_blank" rel="noopener">Australian National Maritime Museum — 1970s Caribbean photos</a></li>
-      <li><a href="https://www.boatsales.com.au/editorial/details/barry-spooner-the-builder-of-bertram-and-caribbean-boats-dies-128793/" target="_blank" rel="noopener">Barry Spooner — the builder of Bertram and Caribbean</a></li>
-      <li><b><a href="https://www.yachtandboat.com.au/listing/caribbean-205-commodore/5038524/" target="_blank" rel="noopener">1980 Caribbean 205 Commodore — 14 photos</a></b>: hardtop, lock-up cabin, tandem trailer. The closest thing to our boat online (sterndrive version).</li>
-      <li><a href="http://www.jvmarine.com.au/boat/?boat_id=2586" target="_blank" rel="noopener">The same boat at JV Marine</a> — the dealer that sold ours ($22,999, sold).</li>
-      <li>The same hull was also sold as the <b>Pride President 20.5</b>: <a href="https://www.ausfish.com.au/vforum/forum/main-chat-area/boating-chat/141921-is-this-a-pride-21" target="_blank" rel="noopener">Ausfish "is this a Pride 21?"</a> · <a href="http://www.ausfish.com.au/vforum/archive/index.php/t-154637.html" target="_blank" rel="noopener">"Pride what?"</a></li>
+      <li><b>Oil injection:</b> it mixes its own oil from a tank. If the pump fails the motor can seize, so have the pump and low-oil alarm tested. Until then, ask the mechanic about running a premix as insurance.</li>
+      <li><b>Fuel:</b> we're budgeting about 28 L/hr at cruise <span class="tag est">est.</span>. Log real fills and we'll replace the guess.</li>
+      <li><b>Power:</b> the plate's maximum looks like 150 hp, so 115 is comfortably inside it.</li>
+      <li><b>Exact year and model:</b> on the tag on the motor's mounting bracket. We need that number for the transfer form too.</li>
     </ul>
   </div>
 
+  <div class="card">
+    <h3>🕵️ Loose ends on the boat's identity</h3>
+    <p class="small">The papers and the plate don't tell the same story. Probably innocent on a boat this old, but sort it out before lodging:</p>
+    <ul class="tidy small">
+      <li><b>Maker:</b> the form says "Custom runabout". The plate says Jeaba Marine Pty Ltd, Labrador, Gold Coast, model 1750 H/C.</li>
+      <li><b>Hull number:</b> the HIN on the form doesn't resemble the plate's serial number, and it's shorter than a standard 14-character HIN. Find the number on the hull (usually the transom, starboard side) and compare.</li>
+      <li><b>Year:</b> the form says 1990. We haven't found anything that confirms it.</li>
+      <li><b>Jeaba Marine:</b> our web search found nothing on them. If anyone knows an old Gold Coast boatie, ask.</li>
+    </ul>
+  </div>
+
+  
+
   <div class="grid2">
-    <div class="card"><h3>👍 Good for</h3><ul class="tidy muted"><li>Port Phillip Bay, Western Port, Gippsland Lakes</li><li>A deep-V hull that handles bay chop well</li><li>Cabin + toilet for long snapper sessions</li><li>Four mates, rods, an esky (and soon a fridge)</li><li>Cruise ~22–26 knots, top ~35–40</li></ul></div>
-    <div class="card"><h3>👎 Not so good for</h3><ul class="tidy muted"><li>Fuel bills — the V6 2-stroke drinks ~35–42 L/hr at cruise (≈$150–200 a day out)</li><li>Outside the Heads except on settled days</li><li>Being towed by a Kia Carnival</li><li>Parts hunting — 30-year-old Yamaha ignition parts are getting scarce</li></ul></div>
+    <div class="card"><h3>👍 Good for</h3><ul class="tidy muted"><li>Port Phillip on a decent day, Western Port, the Gippsland Lakes</li><li>Getting out of the wind and rain under the half cabin</li><li>Three or four mates with rods (check the plate for its people limit)</li><li>Easier to tow, launch and store than a 6 m-plus boat</li></ul></div>
+    <div class="card"><h3>👎 Not so good for</h3><ul class="tidy muted"><li>Outside the Heads</li><li>Short, steep bay chop when it's blowing</li><li>Overnighters for more than two</li><li>Fuel sipping: it's an old two-stroke</li></ul></div>
   </div>
 
   <div class="card">
-    <h3>🔍 Before we hand over money — inspect</h3>
+    <h3>🔍 First inspection — before it gets wet</h3>
+    <p class="small muted">We own it now, so this is about safety and what to fix first.</p>
     <ol class="tidy">
-      <li><b>Transom:</b> motor trimmed down, push and pull the leg hard — any flex or cracking around the bolts? Tap inside with a small hammer: a dull thud means wet timber.</li>
-      <li><b>Floor:</b> walk the cockpit, especially near the tank hatch. Spongy = rot.</li>
-      <li><b>Stringers/foam:</b> heavier than expected on a weighbridge = waterlogged foam.</li>
-      <li><b>Old sterndrive cut-out?</b> Look for a patched hole in the transom.</li>
-      <li><b>Hardtop & windows:</b> hose test — leaks at the hardtop join and sliding windows; stains in the cabin.</li>
-      <li><b>Fuel tank:</b> old aluminium underfloor tanks corrode. Sender, lines, water separator, and the age of the fuel.</li>
-      <li><b>Trailer:</b> springs, brakes, bearings, rollers, rust at the drawbar, the ATM plate.</li>
-      <li><b>Motor:</b> once it sparks — compression test (all 6 within ~10%), oil injection pump & warning buzzer, tell-tale stream.</li>
+      <li><b>Transom:</b> motor down, push and pull the leg hard. Look for flex or cracks around the bolts. Tap the inside: a dull thud can mean wet timber.</li>
+      <li><b>Floor and stringers:</b> walk every bit of the cockpit. Spongy means rot.</li>
+      <li><b>Fuel:</b> age of the fuel, state of the tank, lines, bulb and water separator.</li>
+      <li><b>Motor:</b> run on muffs, tell-tale stream, compression on all four cylinders, oil injection and alarm.</li>
+      <li><b>Steering and controls:</b> full lock both ways, no stiffness, gears click in cleanly, kill switch kills.</li>
+      <li><b>Clears and windows:</b> can you actually see out? Hose test for leaks.</li>
+      <li><b>Bowsprit, winch and anchor:</b> solid mounts, and the anchor locked down for towing.</li>
+      <li><b>Trailer:</b> compliance plate (ATM), brakes, bearings, tyre date codes, rollers, lights, winch strap.</li>
     </ol>
   </div>
+  <div class="card small"><h3>🗄️ Past boats</h3><p class="muted">The Caribbean 205 Commodore research, photos and to-dos are filed away, not deleted.</p><button class="btn ghost sm" onclick="go('archive')">Open the archive</button></div>
 </section>
 
 <!-- ========== LEGAL ========== -->
 <section class="view" id="v-legal">
-  <div class="sec"><div class="eyebrow">Paperwork</div><h2>Getting legal</h2><div class="sub">Licences, rego, insurance and safety gear — what we need, cost, fastest route, and how long. Victoria, as at October 2026.</div></div>
+  <div class="sec"><div class="eyebrow">Paperwork</div><h2>Getting legal</h2><div class="sub">Licences, rego, insurance and safety gear — what we need, cost, fastest route, and how long. Victoria. Licence and safety prices checked October 2026; transfer rules rechecked December 2026.</div></div>
 
   <div class="card">
     <h3>The short version</h3>
@@ -453,9 +384,9 @@ body.subview .top img{display:none}
       <tbody>
         <tr><td><b>Marine licence</b></td><td>Whoever's driving (only the skipper needs one — but get 2+ of us licensed)</td><td>~$250–390 each (course + $33.70 test + $210 for 5 yrs)</td><td>1–2 days</td></tr>
         <tr><td><b>Fishing licence</b></td><td>Every angler, 18–69</td><td>$10 (3-day) · $24.70 (28-day) · $40.80 (1 yr) · $111.20 (3 yr)</td><td>Instant (app)</td></tr>
-        <tr><td><b>Boat rego</b></td><td>One registered owner</td><td><b>Ours has lapsed 11 months — so a fresh registration</b>, not a $21.50 transfer. ~$99–105/yr <span class="tag chk">verify</span></td><td>Phone/in person, not online</td></tr>
-        <tr><td><b>Trailer rego transfer</b></td><td>Same owner</td><td>$7.20 transfer, no roadworthy for light trailer</td><td>Same visit</td></tr>
-        <tr><td><b>PPSR check</b></td><td>Before money changes hands</td><td>~$3.40 <span class="tag chk">verify</span></td><td>Minutes, online</td></tr>
+        <tr><td><b>Boat rego transfer</b></td><td>One registered person (Ace, on the signed form)</td><td>About $22 (VicRoads pages show both $21.50 and $22.10) <span class="tag chk">verify</span></td><td><b>Within 14 days</b> of taking possession</td></tr>
+        <tr><td><b>Trailer rego transfer</b></td><td>Same person — <b>separate from the boat</b></td><td>$7.20 <span class="tag chk">verify</span></td><td>Do it in the same visit</td></tr>
+        <tr><td><b>PPSR check</b></td><td>Not done yet? Do it now, on the HIN and motor serial</td><td>~$3.40 <span class="tag chk">verify</span></td><td>Minutes, online</td></tr>
         <tr><td><b>Insurance</b></td><td>All owners named</td><td>~$300–700/yr laid up; ~$600–1,500/yr on the water <span class="tag est">est.</span> — old boat, may need a survey</td><td>Days (phone quotes)</td></tr>
         <tr><td><b>Safety kit</b></td><td>The boat</td><td>~$800–1,500 if buying it all new</td><td>One BCF trip</td></tr>
         <tr><td><b>Boat ramp fees</b></td><td>—</td><td><b>Free</b> at Victorian public ramps since 2019</td><td>—</td></tr>
@@ -480,21 +411,22 @@ body.subview .top img{display:none}
         <li>Tip: the 3-year licence is cheapest per year — and part of the fee funds fish stocking and better ramps.</li>
       </ul>
     </details>
-    <details><summary>🛥️ Boat registration</summary>
+    <details open><summary>🛥️ Boat rego transfer — MQ552</summary>
+      <p class="small">The vessel transfer form is signed by both sides. The copy we've seen still has blanks:</p>
       <ul class="tidy">
-        <li>Every powered boat on Victorian waters must be registered, renewed annually (~$104.50 for powered vessels over 4m <span class="tag chk">verify</span>).</li>
-        <li><b>First, find out if Uncle Uncle renewed it in Nov 2025.</b> If he did, it's current to Nov 2026 and we just do the normal $21.50 transfer. There's no public online check for boat rego (the VicRoads checker covers cars and trailers only, and Service Victoria's renewal page rejected AS479 — consistent with it being cancelled <i>or</i> simply not due). Ask Uncle Uncle for a 2025 receipt or to look in his myVicRoads account, or ring VicRoads on 13 11 71 with rego AS479.</li>
-        <li><b>⚠️ If he didn't:</b> the rego expired on 23 Nov 2025. Vic boat rego must be renewed within <b>3 months</b> of expiry or it's cancelled — and after 90 days it can't be done online. So we <b>register her fresh</b> in our nominated owner's name (ID, bill of sale, proof of address) by phoning VicRoads on <b>13 11 71</b> or in person. The old number is probably gone. She can sit on land unregistered, but can't touch the water (not even a test run) until it's done.</li>
-        <li><b>Normal transfer</b> (for reference, when rego is current): seller and buyer sign the Vessel Registration Transfer form; lodge within 14 days with the $21.50 fee.</li>
-        <li><b>Paperwork:</b> a signed bill of sale (price + date — even if it's mates' rates), current rego number, HIN if available.</li>
-        <li><b>PPSR search</b> on the HIN or motor serial at <a href="https://www.ppsr.gov.au" target="_blank" rel="noopener">ppsr.gov.au</a> — checks no finance is owing. Even with family, it's a few dollars well spent.</li>
-        <li>No stamp duty on boats found in Victoria <span class="tag chk">verify</span>.</li>
+        <li><b>Fill in:</b> date of sale, breadth, number of hulls (1), engine number, horsepower (115), and whether there's an Australian Builders Plate.</li>
+        <li><b>Check:</b> the HIN against the number on the hull, and the make and model against the Jeaba plate. The form warns that giving false or misleading information is an offence, so correct it rather than lodge a guess.</li>
+        <li><b>Lodge within 14 days.</b> Counting from the seller's signature on 26 December, that's <b>9 January 2027</b>. The form lists post (VicRoads, GPO Box 1644, Melbourne 3001) and 13 11 71 for questions.</li>
+        <li><b>Is it currently registered?</b> The form can't be used if registration has been cancelled. Get the expiry date from the seller or VicRoads.</li>
+        <li><b>Rego isn't ownership.</b> The form says so itself: it's "not a register of vessel ownership or title". With one name on it, the co-op's share needs its own proof: a receipt for $7,000 plus a signed one-page agreement.</li>
+        <li><b>Get a receipt</b> showing date, price, both names, boat, motor and trailer.</li>
+        <li><a href="https://vicroads.vic.gov.au/buy-sell-transfer/buy-sell-transfer-vessel" target="_blank" rel="noopener">VicRoads — transfer a boat</a> · <a href="https://www.ppsr.gov.au" target="_blank" rel="noopener">PPSR finance check</a></li>
       </ul>
     </details>
-    <details><summary>🚚 Trailer registration</summary>
-      <ul class="tidy"><li>Light trailers (under 4.5t) transfer for $7.20 in a private sale; no roadworthy needed. Annual trailer rego is separate from the boat rego.</li>
-      <li><b>Check the Dunbier's plate/rego first.</b> If it lapsed more than 3 months ago it needs an inspection before re-registering. To tow it to a mechanic or weighbridge meanwhile, get an <b>Unregistered Vehicle Permit</b> — towing an unregistered trailer risks a ~$1,427 fine.</li>
-      <li>While you're there: check the trailer's compliance plate (ATM) — we need it for the towing maths.</li></ul>
+    <details open><summary>🚚 Trailer transfer — don't miss this one</summary>
+      <ul class="tidy"><li>The Boeing tandem has its <b>own registration and its own transfer</b>. The boat form doesn't cover it.</li>
+      <li>Transfer fee $7.20 for a light trailer, no roadworthy in a private sale <span class="tag chk">verify</span>.</li>
+      <li>Check it's currently registered before towing it again, and photograph the compliance plate (ATM).</li></ul>
     </details>
     <details><summary>🛡️ Insurance</summary>
       <ul class="tidy">
@@ -506,15 +438,15 @@ body.subview .top img{display:none}
             <li><a href="https://www.nautilusinsurance.com.au/" target="_blank" rel="noopener">Nautilus Marine</a> (Melbourne, 1300 780 533) — "subject to underwriting"; some old boats accepted, some declined.</li>
             <li>Youi (comprehensive / third-party fire & theft / third-party only, $10m liability) and NRMA/CGU — both reportedly tightening on old boats.</li>
           </ul></li>
-        <li><b>Age is the catch:</b> rule of thumb, insurers get twitchy past 30–35 years and ask for a survey or seaworthiness report. Ours is ~40. Expect to need the mechanic's report and possibly a survey.</li>
+        <li><b>Age is the catch:</b> rule of thumb, insurers get twitchy past 30–35 years and ask for a survey or seaworthiness report. Ours is 1990 on paper, so right on that line. Expect to be asked for a mechanic's report and possibly a survey.</li>
         <li><b>What it'll cost</b> <span class="tag est">est.</span>: roughly <b>$600–1,500/yr</b> comprehensive on the water; <b>$300–700/yr</b> laid up / ashore. No reliable published figures — get quotes.</li>
         <li><b>Plan:</b>
           <ol>
-            <li><b>Now, while she's being fixed:</b> ashore / lay-up cover (fire, theft, storm, trailer), motor declared non-running. Fallback: fire & theft only.</li>
-            <li><b>Before the maiden voyage:</b> at minimum third-party with $5–10m liability and an agreed hull value. Full comprehensive is optional on an $8–15k boat.</li>
+            <li><b>Now, while it's on the trailer:</b> ashore / lay-up cover (fire, theft, storm, trailer).</li>
+            <li><b>Before the maiden voyage:</b> at minimum third-party with $5–10m liability and an agreed hull value. Full comprehensive is optional on a $7k boat.</li>
           </ol></li>
-        <li><b>Have ready:</b> photos (hull, deck, cabin, motor, trailer, builder's plate), bill of sale or valuation, the mechanic's report, storage address (Bouncing's, Seaford — on a trailer at a house usually rates well; say if it's behind a gate or in a garage), rego.</li>
-        <li><b>Ask each insurer:</b> age limit? Any issue with a 200hp two-stroke? Ashore-only for a non-runner? How do we name five owners when the rego's in one name? Minimum premium and excess?</li>
+        <li><b>Have ready:</b> photos (hull, deck, cabin, motor, trailer, builder's plate), bill of sale or valuation, the mechanic's report, storage address (say if it's behind a gate or in a garage), rego.</li>
+        <li><b>Ask each insurer:</b> age limit? Any issue with an older 115hp two-stroke? How do we name five owners when the rego's in one name? Minimum premium and excess?</li>
         <li><b>Co-ownership:</b> declare it, and name every owner (or "any licensed operator") so a claim can't be knocked back because Flash was driving. Mention the Commodore's Folly.</li>
       </ul>
     </details>
@@ -568,14 +500,15 @@ body.subview .top img{display:none}
       <li><b>Licence:</b> a normal car licence is fine within the vehicle's rated capacity.</li>
       <li><b>Vehicles that'll do it comfortably:</b> Ranger, D-Max, BT-50, LandCruiser (3,500kg); Prado/Hilux (~3,000kg). Mid-size SUVs (~1,600–2,000kg) are marginal.</li>
     </ul>
-    <div class="card" style="background:rgba(224,83,61,.12);border-color:var(--coral);margin-top:12px">
-      <b>Our rig:</b> Caribbean Commodore + Yamaha V6 200 + Dunbier tandem ≈ <b>1,700–2,100 kg</b> all up <span class="tag est">est.</span><br>
-      <b>2022 Kia Carnival diesel:</b> 2,000 kg braked, 200 kg ball, front-wheel drive → <b>borderline at best</b>. Over the limit with fuel and gear, and FWD loses grip on a wet ramp. Weigh it at a weighbridge. <b>Ace is the tow vehicle</b> — check his car's braked towing rating (want 2,500 kg+) and ball-weight rating, and whether the Dunbier has brakes.
+    <div class="card" style="background:var(--bg2);border-color:var(--gold);margin-top:12px">
+      <b>Our rig:</b> 5.5 m half cabin + Yamaha 115 + Boeing tandem ≈ <b>1,400–1,800 kg</b> all up <span class="tag est">est.</span>. Get the ATM off the trailer plate, then weigh it.<br>
+      <b>Tow vehicle:</b> the photos show it behind a Mazda BT-50, one of the comfortable options above. Confirm the rating for that model and towbar.<br>
+      <b>2022 Kia Carnival diesel</b> (2,000 kg braked, 200 kg ball): may be inside the limit now, but only a weighbridge will tell, and front-wheel drive still struggles on a wet ramp.
     </div>
     <div class="card" style="background:var(--bg2);margin-top:12px">
       <b>Can my car tow it?</b>
       <div class="row">
-        <div><label>Boat + trailer ATM (kg)</label><input id="towAtm" type="number" placeholder="e.g. 2000" value="2000"></div>
+        <div><label>Boat + trailer ATM (kg)</label><input id="towAtm" type="number" placeholder="e.g. 2000" value="1700"></div>
         <div><label>Car's braked tow rating (kg)</label><input id="towCap" type="number" placeholder="e.g. 3500"></div>
       </div>
       <p id="towOut" class="small" style="margin:10px 0 0"></p>
@@ -642,7 +575,7 @@ body.subview .top img{display:none}
 
 <!-- ========== READY ========== -->
 <section class="view" id="v-ready">
-  <div class="sec"><div class="eyebrow">Recommission</div><h2>Getting it ready</h2><div class="sub">From "won't start" to "on the water".</div></div>
+  <div class="sec"><div class="eyebrow">Recommission</div><h2>Getting it ready</h2><div class="sub">From "just bought it" to "on the water".</div></div>
 
   <div class="card">
     <h3>The log</h3>
@@ -651,7 +584,7 @@ body.subview .top img{display:none}
 
   <div class="card">
     <h3>🔧 What the marine mechanic should do</h3>
-    <p class="small muted">A boat that's been sitting for years needs a full recommission, not just a service. Hand this list over.</p>
+    <p class="small muted">We don't have a service history, so treat it as unknown: a full recommission, not just a service. Hand this list over.</p>
     <ul class="tidy">
       <li><b>Fuel:</b> drain the stale fuel, inspect the tank for water/sludge, replace fuel lines, primer bulb, filters and water separator. Clean or rebuild the carbs/injectors (varnish from old fuel is the usual culprit).</li>
       <li><b>Cooling:</b> new water-pump impeller, check thermostat, flush passages.</li>
@@ -677,51 +610,20 @@ body.subview .top img{display:none}
   </div>
 
   <div class="card">
-    <h3>🏪 Mechanics near the boat (Heathmont)</h3>
+    <h3>🏪 Marine mechanics (eastern suburbs)</h3>
     <ul class="tidy">
-      <li><b>Outboard Motor Services</b> — Unit 1, 13 Malvern St, Bayswater · (03) 9738 1311 · Mon–Fri 8:30–5, Sat 9–12. Services all marine engines — best fit for an old carby 2-stroke. <span class="tag v">✓</span></li>
+      <li><b>Outboard Motor Services</b> — Unit 1, 13 Malvern St, Bayswater · (03) 9738 1311 · Mon–Fri 8:30–5, Sat 9–12. Services all marine engines — a good fit for an older 2-stroke. <span class="tag v">✓</span></li>
       <li><b>Streaker Marine</b> — Bayswater. Big family-owned Yamaha dealer since 1993; good for a full boat + motor + trailer once-over. <span class="tag v">✓</span></li>
       <li><b>Regal Marine</b> — 514 Canterbury Rd, Vermont · (03) 9874 4624. Six-bay service division; ask if they'll take a 1990s 2-stroke. <span class="tag v">✓</span></li>
-      <li><b>JV Marine World</b> — 878 Springvale Rd, Braeside. The dealer that originally sold her (sticker on the cowl). Big workshop; good for repower quotes.</li>
+      <li><b>JV Marine World</b> — 878 Springvale Rd, Braeside. Big workshop.</li>
       <li class="muted">Martins Marine (Boronia) and Casey Marine (mobile), suggested by Gemini, couldn't be verified.</li>
     </ul>
-    <p class="small muted">Closer to Seaford later: Edencraft Marine (Seaford, Mercury) · Advanced Marine Services (Carrum Downs) · Fleet Marine (Chelsea Heights, Yamaha). Ask: do you work on Yamaha V6 2-strokes? Diagnosis fee? Queue?</p>
+    <p class="small muted">Closer to Seaford later: Edencraft Marine (Seaford, Mercury) · Advanced Marine Services (Carrum Downs) · Fleet Marine (Chelsea Heights, Yamaha). Ask: do you work on older Yamaha V4 2-strokes? Diagnosis fee? Queue?</p>
   </div>
 
-  <div class="card">
-    <h3>🤖 Checking Gemini's homework</h3>
-    <p class="small muted">We checked the advice from test day against other sources.</p>
-    <div class="tblwrap"><table>
-      <thead><tr><th>Gemini said</th><th>Verdict</th></tr></thead>
-      <tbody>
-        <tr><td>Caribbean Commodore by International Marine, Scoresby; Yamaha 200AETO V6 2-stroke; Dunbier tandem</td><td><span class="tag v">✓ right</span></td></tr>
-        <tr><td>Engine made late 1980s–90s</td><td><span class="tag v">✓</span> code 6G6 points to early–mid 1990s</td></tr>
-        <tr><td>Engine weighs ~215 kg</td><td><span class="tag chk">✗</span> more like 180–186 kg</td></tr>
-        <tr><td>Kia Carnival: 2,000 kg braked, 200 kg ball, FWD — not recommended</td><td><span class="tag v">✓ right</span></td></tr>
-        <tr><td>Check fuse / battery switch / earth first</td><td><span class="tag v">✓</span> and it was a fuse!</td></tr>
-        <tr><td>No spark on all cylinders → check the kill switch / key circuit first</td><td><span class="tag est">partly</span> right first check, but stator, pulser coils or the two CDI packs can also do it</td></tr>
-        <tr><td>Kill wire is Black/Yellow — unplug it to test</td><td><span class="tag chk">unsure</span> confirm on the wiring diagram before unplugging anything</td></tr>
-        <tr><td>Spray starter fluid in the carbs</td><td><span class="tag chk">✗</span> avoid on a 2-stroke (strips oil) — use a squirt of premix or fogging oil</td></tr>
-        <tr><td>Compression 100–120 psi, within 10%</td><td><span class="tag est">close</span> ~110–130 psi, within 10–15%</td></tr>
-        <tr><td>Package worth $11–18k</td><td><span class="tag est">high</span> fair once running with a sound hull; $4–8k as she sits</td></tr>
-        <tr><td>Marine shops near Heathmont</td><td><span class="tag est">mostly</span> Regal, Streaker, Outboard Motor Services ✓; Martins & Casey unverified</td></tr>
-      </tbody>
-    </table></div>
-  </div>
+  
 
-  <div class="card">
-    <h3>⚡ No spark — next steps for the sparkie</h3>
-    <ol class="tidy small">
-      <li>Battery stays above ~12V while cranking; lanyard clipped; key on; lever in neutral.</li>
-      <li>Isolate the 703 control box: unplug the stop/key leads at the harness (check the wiring diagram first) and re-test for spark.</li>
-      <li>Ohm-test the key switch and lanyard switch.</li>
-      <li>Clean and reseat the main harness plug (corroded pins are common).</li>
-      <li>Peak-voltage test the stator charge coil while cranking (needs a peak-voltage adapter; ~150V+).</li>
-      <li>Test the pulser coils.</li>
-      <li>V6 has <b>two</b> CDI packs (one per bank) — if one bank sparks, suspect the other pack.</li>
-      <li>Still nothing? It's a mechanic job. Budget a full recommission at roughly <b>$1,500–3,500</b>; ignition parts or gearbox seals can push it past $4k.</li>
-    </ol>
-  </div>
+  
 
   <div class="card">
     <h3>🩺 It won't start — checklist</h3>
@@ -798,7 +700,7 @@ body.subview .top img{display:none}
     <div class="chips" id="spotChips2"></div>
     <div id="spotMap"></div>
     <div id="spotList" class="small" style="margin-top:10px"></div>
-    <p class="small muted" style="margin-top:8px">Run times assume ~22 knots; fuel ≈ 38 L/hr at cruise (≈ $2.20/L) — a long way south burns real money. Stay well clear of shipping channels and never go near the Rip. Marine mammals: keep your distance (see pins). Map © OpenStreetMap contributors.</p>
+    <p class="small muted" style="margin-top:8px">Run times assume ~22 knots; fuel ≈ 28 L/hr at cruise (our estimate for the 115, ≈ $2.20/L) — a long way south burns real money. Stay well clear of shipping channels and never go near the Rip. Marine mammals: keep your distance (see pins). Map © OpenStreetMap contributors.</p>
   </div>
   <div class="card small">
     <h3>How it's scored</h3>
@@ -812,6 +714,7 @@ body.subview .top img{display:none}
 <section class="view" id="v-money">
   <div class="sec"><div class="eyebrow">The kitty</div><h2>Money tracker</h2><div class="sub">Every dollar in, split by ownership share (or equally), and who owes who.</div><div class="small syncstat" style="margin-top:6px"></div></div>
   <div class="tiles" id="moneyTiles" ></div>
+  <div class="card" id="buyPrompt" style="display:none;border-color:var(--gold)"></div>
   <div class="card"><h3>Settle up</h3><div id="settle" class="small"></div></div>
   <div class="card">
     <h3>Add an expense</h3>
@@ -856,7 +759,7 @@ body.subview .top img{display:none}
 
 <!-- ========== UPGRADES ========== -->
 <section class="view" id="v-upgrades">
-  <div class="sec"><div class="eyebrow">Pleasure craft goals</div><h2>Upgrades & the cabin</h2><div class="sub">Turning a tired old cabin into a proper pleasure craft — on the cheap.</div></div>
+  <div class="sec"><div class="eyebrow">Pleasure craft goals</div><h2>Upgrades & the cabin</h2><div class="sub">Turning an old half cabin into a proper pleasure craft — on the cheap. Get it safe and running first.</div></div>
 
   <div class="card">
     <h3>💸 Three budgets</h3>
@@ -934,9 +837,9 @@ body.subview .top img{display:none}
         <li><b>Don't put an oversized pan or griddle over a butane stove</b> — if it covers the canister compartment the heat can blow the canister. Pan no wider than the stove.</li>
         <li>Store canisters in the shade, in the cockpit, not in the cabin or bilge. Take empties home.</li>
         <li>Stove on a flat, non-slip spot, out of the wind, away from fuel lines and the fuel tank vent. Fire extinguisher handy.</li>
-        <li><b>The old stove in the cabin:</b> work out what it runs on (metho, gas?). A 40-year-old fixed gas setup must comply with the gas-on-boats standard (AS/NZS 5601.2) and be checked by a licensed gasfitter — otherwise disconnect it and use the portable one in the cockpit.</li>
+        <li><b>If there's an old fixed stove aboard:</b> work out what it runs on. A fixed gas setup must comply with the gas-on-boats standard (AS/NZS 5601.2) and be checked by a licensed gasfitter — otherwise disconnect it and use the portable one in the cockpit.</li>
       </ul>
-      <p class="small"><b>Gas vs lithium:</b> gas is ~$150 vs ~$1,500–2,800, cooks fish properly, and never goes flat. Lithium gives you a real fridge, no flames, and you take it home to charge. <b>Plan:</b> gas + esky now; add the power station + fridge once the motor's sorted and the kitty recovers.</p>
+      <p class="small"><b>Gas vs lithium:</b> gas is ~$150 vs ~$1,500–2,800, cooks fish properly, and never goes flat. Lithium gives you a real fridge, no flames, and you take it home to charge. <b>Plan:</b> gas + esky now; add the power station + fridge once the boat's sorted and the kitty recovers.</p>
     </details>
     <details><summary>🥪 The Gorn Galley — fridge + toasties on one lithium battery</summary>
       <p><b>The idea:</b> one portable lithium "power station" (a big battery with 12V and 240V outlets built in) runs a 12V fridge all day and a sandwich press at lunch. No generator, no wiring job. It lives in the cabin, and you take it home to charge, or camping.</p>
@@ -946,7 +849,7 @@ body.subview .top img{display:none}
           <tr><td><b>Power station</b></td><td>~1 kWh, <b>LiFePO4</b> chemistry (safer, lasts ~3,000 cycles), <b>1,800W+</b> inverter. E.g. EcoFlow Delta 3, Anker SOLIX C1000, Bluetti AC180, Jackery Explorer 1000</td><td>$900–1,500</td></tr>
           <tr><td><b>Fridge</b></td><td>12V <b>compressor</b> fridge, 35–45L, plugged into the 12V socket (not 240V — wastes power). Dometic CFX3, Bushman, or a budget Kings</td><td>$350–1,200</td></tr>
           <tr><td><b>Toastie maker</b></td><td>A <b>small sandwich press, 700–1,000W</b> — not a big 2,000W one</td><td>$40–80</td></tr>
-          <tr><td><b>Solar (optional)</b></td><td>100–200W folding panel laid on the hardtop</td><td>$150–300</td></tr>
+          <tr><td><b>Solar (optional)</b></td><td>100–200W folding panel laid on the cabin top</td><td>$150–300</td></tr>
           <tr><td colspan="3"><b>All in: ~$1,500–2,800.</b> Budget version (Kings fridge + cheaper station): ~$1,000.</td></tr>
         </tbody>
       </table></div>
@@ -979,42 +882,11 @@ body.subview .top img{display:none}
     </details>
   </div>
 
-  <div class="card">
-    <h3>🛏️ Three ways to lay out our cabin</h3>
-    <p class="small muted">Drawn for the Commodore's ~1.9 m V-berth (estimated — confirm with the tape-measure checklist on the Boat tab).</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div><svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:-apple-system,Segoe UI,Roboto,sans-serif">
-  <rect width="260" height="220" rx="12" fill="#f1e4c8"/>
-  <text x="12" y="22" font-size="14" font-weight="800" fill="#6b3f22">A · Weekender double</text>
-  <path d="M20,40 L120,42 Q210,70 245,120 Q210,170 120,198 L20,200 Z" fill="#fffaf0" stroke="#6b3f22" stroke-width="2.5"/>
-  <path d="M26,48 L118,50 Q195,74 236,118 L26,96 Z" fill="#6b3f22"/><path d="M26,192 L118,190 Q195,166 236,122 L26,144 Z" fill="#6b3f22"/>
-  <path d="M26,98 L236,120 L26,142 Z" fill="#d8742f"/><text x="90" y="125" font-size="11" fill="#fff" font-weight="700">infill cushion</text>
-  <rect x="40" y="112" width="34" height="16" rx="4" fill="#e8b04a"/><text x="57" y="108" font-size="9" fill="#6b3f22" text-anchor="middle">loo under</text>
-  <text x="22" y="214" font-size="10" fill="#6b3f22">bulkhead / door</text><text x="250" y="214" font-size="10" fill="#6b3f22" text-anchor="end">bow →</text>
-</svg><p class="small" style="margin:4px 2px 0"><b>Two bunks + an infill cushion = a ~1.9 m triangular double.</b> Porta Potti lives under the infill; stowage under both bunks. Cheapest: ~$300–650 DIY in foam + vinyl.</p></div><div><svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:-apple-system,Segoe UI,Roboto,sans-serif">
-  <rect width="260" height="220" rx="12" fill="#f1e4c8"/>
-  <text x="12" y="22" font-size="14" font-weight="800" fill="#6b3f22">B · Day-tripper dinette</text>
-  <path d="M20,40 L120,42 Q210,70 245,120 Q210,170 120,198 L20,200 Z" fill="#fffaf0" stroke="#6b3f22" stroke-width="2.5"/>
-  <path d="M26,48 L118,50 Q195,74 236,118 L26,96 Z" fill="#6b3f22"/><path d="M26,192 L118,190 Q195,166 236,122 L26,144 Z" fill="#6b3f22"/>
-  <rect x="60" y="100" width="90" height="40" rx="8" fill="#e8b04a" stroke="#6b3f22"/><text x="105" y="124" font-size="11" fill="#6b3f22" text-anchor="middle" font-weight="700">drop-in table</text>
-  <text x="70" y="78" font-size="10" fill="#fff">seat</text><text x="70" y="172" font-size="10" fill="#fff">seat</text>
-  <text x="22" y="214" font-size="10" fill="#6b3f22">bulkhead / door</text><text x="250" y="214" font-size="10" fill="#6b3f22" text-anchor="end">bow →</text>
-</svg><p class="small" style="margin:4px 2px 0"><b>Bunks become bench seats around a pedestal table</b> for four out of the weather; table drops to bunk height + infill = double. Table + pedestal ~$150–300.</p></div><div><svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:-apple-system,Segoe UI,Roboto,sans-serif">
-  <rect width="260" height="220" rx="12" fill="#f1e4c8"/>
-  <text x="12" y="22" font-size="14" font-weight="800" fill="#6b3f22">C · Fisho's cabin</text>
-  <path d="M20,40 L120,42 Q210,70 245,120 Q210,170 120,198 L20,200 Z" fill="#fffaf0" stroke="#6b3f22" stroke-width="2.5"/>
-  <path d="M26,192 L118,190 Q195,166 236,122 L26,144 Z" fill="#6b3f22"/>
-  <rect x="28" y="50" width="56" height="42" rx="6" fill="#2a8c9a"/><text x="56" y="75" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">fridge</text>
-  <rect x="88" y="52" width="50" height="38" rx="6" fill="#d8742f"/><text x="113" y="75" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">galley box</text>
-  <path d="M146,56 L210,86" stroke="#1b130d" stroke-width="4"/><path d="M150,66 L214,94" stroke="#1b130d" stroke-width="4"/><text x="186" y="66" font-size="9" fill="#6b3f22">rod rack</text>
-  <rect x="190" y="112" width="30" height="16" rx="4" fill="#e8b04a"/><text x="205" y="108" font-size="9" fill="#6b3f22" text-anchor="middle">loo</text>
-  <text x="22" y="214" font-size="10" fill="#6b3f22">bulkhead / door</text><text x="250" y="214" font-size="10" fill="#6b3f22" text-anchor="end">bow →</text>
-</svg><p class="small" style="margin:4px 2px 0"><b>Keep one bunk, give the other side to a 40 L fridge, a lift-out galley box and a rod rack.</b> Best for fishing days; sleeps one (or two very good mates).</p></div></div>
-    <p class="small" style="margin-top:10px"><b>Our pick to start:</b> A (the weekender double) — it's the cheapest and keeps the toilet. Add B's drop-in table later, and put the fridge under the helm or passenger seat instead of losing a bunk.</p>
-  </div>
+  
 
   <div class="card" id="interiorLinks">
     <h3>📸 Interiors of boats like ours</h3>
-    <p class="small muted">Real cuddy and half-cabin makeovers (US and Aussie), plus the how-to videos for the jobs in our cabin plan. Tap to watch on YouTube.</p>
+    <p class="small muted">Real cuddy and half-cabin makeovers, plus how-to videos for the jobs above. Tap to watch on YouTube.</p>
     <div class="eyebrow" style="margin:12px 0 6px">Makeovers — cuddy &amp; half cabins</div>
     <div class="vids">
       <a class="vid" href="https://www.youtube.com/watch?v=MayuspZVDtY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/MayuspZVDtY/mqdefault.jpg" alt="" loading="lazy"><b>Fitting out a half cabin boat for camping</b><span>All Things Outdoors</span></a>
@@ -1034,32 +906,20 @@ body.subview .top img{display:none}
     <p class="small muted">Most refit forums (Ausfish etc.) block automated searches, so this is a starting list — post your own finds in the group chat and we'll add them.</p>
   </div>
 
-  <div class="card">
-    <h3>🔨 Real Caribbean rebuilds</h3>
-    <p class="small muted">People have done this to boats just like ours. What it really costs to go all the way:</p>
-    <ul class="tidy small">
-      <li><b><a href="https://thecaptain.tv/project-boats/old-school-caribbean-rebuild/" target="_blank" rel="noopener">The Captain — "Old school Caribbean rebuild"</a></b>: two brothers in WA, a Caribbean Invader 520, 3 years. The stringers turned out to be completely rotten. ~$35k all-in with a Suzuki DF140, 38 knots.</li>
-      <li><b><a href="https://tradeaboat.com.au/news-reviews/5259-project-boat-1976-caribbean-invader" target="_blank" rel="noopener">Trade-a-Boat project boat — 1976 Caribbean Invader</a></b>: transom repair + four-stroke repower, <b>$32,450</b> with a full cost breakdown. Required reading before we start.</li>
-      <li><a href="https://www.ausfish.com.au/vforum/forum/main-chat-area/boating-chat/54559-boat-restoration-restored-cruisers" target="_blank" rel="noopener">Ausfish — restored cruisers thread</a>: before-and-after photos of Aussie half-cabins.</li>
-      <li><a href="https://www.bertram31.com/newbb/viewtopic.php?t=15612" target="_blank" rel="noopener">Bertram 20 rebuild</a>: same builder, same construction — good on transoms and stringers.</li>
-    </ul>
-    <p class="small"><b>The lesson:</b> those big numbers are structural repairs plus a new motor. If our transom is sound and the V6 runs, the cabin refresh below costs a few hundred to a couple of thousand dollars.</p>
-  </div>
+  
 
   <div class="card">
-    <h3>📐 A cabin plan for our Commodore</h3>
-    <p class="small muted">Lock-up cabin, V-berth for two, toilet, little stove, hardtop with sliding windows. Do it in phases, out of the kitty:</p>
+    <h3>📐 A plan for the half cabin</h3>
+    <p class="small muted">We haven't got interior photos yet, so this is the order to do things, not a design.</p>
     <ol class="tidy small">
-      <li><b>Strip & assess (a Saturday, ~$50):</b> everything out — cushions, carpet, junk. Hose-test the hardtop and windows for leaks. Check the bunk bases and the floor for soft spots. Photograph everything.</li>
-      <li><b>Clean & seal (~$150–300):</b> mould wash, new window and hardtop seals, a cut-and-polish of the gelcoat.</li>
-      <li><b>Lining (~$100–300 DIY):</b> paint the fibreglass cabin sides white or grey, or glue thin ribbed marine carpet over ply panels.</li>
-      <li><b>Cushions (~$250–650 DIY / $500–1,500 trimmer):</b> new high-density foam with a waterproof liner, covered in navy marine vinyl with coral piping (the CoPCO colours). Make a filler cushion so the V-berth becomes a full bed.</li>
-      <li><b>Toilet:</b> keep it if it's a Porta Potti (empty it at home), or replace it with a Thetford 335 (~$200). No overboard discharge anywhere in Victoria.</li>
-      <li><b>Galley box (~$150):</b> a removable ply box for the stove, kettle and a small basin. Lift it out on fishing days.</li>
-      <li><b>Lights & power (~$100–200):</b> warm-white LED strips, a 12V/USB panel, a cup holder or four.</li>
-      <li><b>The fridge (~$700–1,500):</b> a 40–50L compressor fridge under the passenger seat, plus a second battery with a DC-DC charger.</li>
-      <li><b>Finishing touches:</b> CoPCO burgee on the bow rail, the new name on the hull, a framed photo of Uncle Uncle in the cabin.</li>
+      <li><b>Strip and look (~$50):</b> everything out, hose test the windows and clears, check bunk bases and floor for soft spots, photograph it all.</li>
+      <li><b>See out (~$50–150):</b> polish or replace cloudy clears. That's safety, not looks.</li>
+      <li><b>Clean and seal (~$150–300):</b> mould wash, window seals, cut and polish. Keep the blue stripe.</li>
+      <li><b>Cushions (~$250–650 DIY):</b> new foam, marine vinyl, plus an infill to make a full bed if there's room.</li>
+      <li><b>Lights and USB (~$100–200).</b></li>
+      <li><b>Name on the hull and a CoPCO burgee on the rail.</b></li>
     </ol>
+    <p class="small muted">All ballparks <span class="tag est">est.</span></p>
   </div>
 
   <div class="card">
@@ -1132,22 +992,29 @@ body.subview .top img{display:none}
 
 <!-- ========== MERCH & VOTE ========== -->
 <section class="view" id="v-merch">
-  <div class="sec"><div class="eyebrow">CoPCO business</div><h2>Votes, names & merch</h2><div class="sub"><b>Retro '87 is the official CoPCO look.</b> Vote on which logo goes on each bit of kit, and what we call the boat. Then order the gear.</div><div class="small syncstat" style="margin-top:6px"></div></div>
+  <div class="sec"><div class="eyebrow">CoPCO business</div><h2>Votes, names & merch</h2><div class="sub"><b>New: The Motto Range.</b> Vote on designs, name the boat, put your order in.</div><div class="small syncstat" style="margin-top:6px"></div></div>
   <div class="card">
     <div class="dayhead"><h3>Voting as</h3><span class="small muted" id="voteMode"></span></div>
     <div class="chips" id="voterChips"></div>
   </div>
+  <div class="card" style="border-color:var(--gold)">
+    <div class="eyebrow">New · by popular demand</div><h3>1 · The Motto Range</h3>
+    <p class="small muted">Words by Ace. Tap a design to see it full size.</p>
+    <div class="logos" id="designCards"></div>
+    <p class="small" style="margin-top:14px"><b>Which design on which bit of kit?</b> Tap a mockup to vote. Colour dots change the garment.</p>
+    <div id="rangeVote"></div>
+  </div>
   <div class="card">
-    <h3>1 · The official logo</h3>
+    <h3>2 · The official logo</h3>
     <div class="logos" id="logoVote"></div>
   </div>
   <div class="card">
-    <h3>2 · Which logo on which kit?</h3>
+    <h3>3 · The classics: which logo on which kit?</h3>
     <p class="small muted">Tap a mockup to vote for it. Tap the colour dots to try other colours.</p>
     <div id="merchVote"></div>
   </div>
   <div class="card">
-    <h3>3 · Name the boat</h3>
+    <h3>4 · Name the boat</h3>
     <p class="small muted">Back as many names as you like — tap again to take your vote back. Add your own.</p>
     <div id="nameOut"></div>
     <div class="row" style="margin-top:10px"><input id="nameText" placeholder="Suggest a name…" maxlength="60"><button class="btn sm" style="flex:0" onclick="addName()">Add</button></div>
@@ -1159,9 +1026,10 @@ body.subview .top img{display:none}
     <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="shareVote()">Share my votes to the group chat</button><button class="btn ghost sm" onclick="refreshVotes(true)">Refresh</button></div>
   </div>
   <div class="card">
-    <h3>4 · Merch order</h3>
+    <h3>5 · Merch order</h3>
     <p class="small muted">Once the vote settles: put in your sizes and how many of each. Everyone sees the running order and the cost per head.</p>
     <div id="orderForm"></div>
+    <div id="rangeForm"></div>
     <div id="orderOut" class="small" style="margin-top:12px"></div>
     <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="shareOrder()">Share order (for the printer)</button></div>
     <details style="margin-top:10px"><summary class="small">Prices & where to get it made</summary>
@@ -1179,6 +1047,14 @@ body.subview .top img{display:none}
     <ul class="tidy" id="printFiles"></ul>
     <p class="muted">For embroidery (caps, polos) the printer will usually "digitise" the logo — simpler logos (the crest, the retro patch) embroider cleanest. The full badge works best printed (tees, stubby holders, towels).</p>
   </div>
+</section>
+
+<!-- ========== PAST BOATS (archive) ========== -->
+<section class="view" id="v-archive">
+  <div class="sec"><div class="eyebrow">Filed away</div><h2>Past boats</h2><div class="sub">Boats we looked at and didn't buy. History only: nothing here applies to MQ552.</div></div>
+  <div class="card"><h3>🗄️ Caribbean 205 Commodore</h3><p class="small muted">Looked at October 2026, not bought. Everything below is as we wrote it at the time.</p></div>
+  <div id="archTodos"></div>
+  <div id="archOut"><div class="card muted">Loading…</div></div>
 </section>
 
 <footer><div id="verLine" style="margin-bottom:6px"></div>Gorn Fishing · CoPCO · Co-operative of Pleasure Craft Owners · Est. 2026<br>Facts tagged <span class="tag v">✓</span> <span class="tag est">est.</span> <span class="tag chk">verify</span> — check official sources before you rely on them.</footer>
@@ -1212,7 +1088,7 @@ body.subview .top img{display:none}
 const CREW = [
   {id:'merv', name:'Merv', col:'#e0533d', share:.25, signed:true},
   {id:'ace', name:'Ace', col:'#2a8c9a', share:.25, signed:true},
-  {id:'bouncing', name:'Bouncing', col:'#7b6fd6', share:.25, signed:true, note:'home port: Seaford'},
+  {id:'bouncing', name:'Bouncing', col:'#7b6fd6', share:.25, signed:true},
   {id:'mervson', name:'Flash', col:'#4f9d69', share:.125, signed:false, note:"Merv's son · NOT COMMITTED — on the jetty too"},
   {id:'northy', name:'Northy', col:'#e7b24a', share:.125, signed:false, note:'HOLDOUT — still on the jetty'},
 ];
@@ -1220,69 +1096,46 @@ const SHARE=Object.fromEntries(CREW.map(c=>[c.id,c.share]));
 const pct=x=>(x*100).toFixed(x*100%1?1:0)+'%';
 // Drop boat photos into /photos and list them here.
 const BOAT_PHOTOS = [
-  {src:'photos/hull-side.jpg',cap:'The Commodore on her Dunbier tandem'},
-  {src:'photos/bow-quarter.jpg',cap:'Hardtop, sliding windows, bow rail'},
-  {src:'photos/caribbean-badge.jpg',cap:'The Caribbean anchor badge'},
-  {src:'photos/commodore-decal.jpg',cap:'Commodore script decal + pinstripes'},
-  {src:'photos/builders-plate.jpg',cap:'International Marine, Scoresby — Model P209'},
-  {src:'photos/v6-200-badge.jpg',cap:'Yamaha V6 200'},
-  {src:'photos/outboard-side.jpg',cap:'Yamaha 200AETO'},
-  {src:'photos/outboard-rear.jpg',cap:'Precision Blend oil injection'},
-  {src:'photos/powerhead-plugs.jpg',cap:'Powerhead — plugs look new'},
-  {src:'photos/helm.jpg',cap:'The helm'},
-  {src:'photos/gauges.jpg',cap:'Yamaha tacho + trim gauge'},
-  {src:'photos/switch-panel.jpg',cap:'Sea-Dog switch panel'},
-  {src:'photos/yamaha-703-control.jpg',cap:'Yamaha 703 control box'},
-  {src:'photos/winch-breaker.jpg',cap:'Lone Star anchor winch + 80A breaker'},
-  {src:'photos/lowrance.jpg',cap:'Lowrance Elite-5 HDI (with manual!)'},
-  {src:'photos/dunbier-trailer.jpg',cap:'Dunbier Supa Roller trailer'},
-  {src:'photos/trailer-winch.jpg',cap:'Dunbier trailer winch'},
-  {src:'photos/v6-200-cowl.jpg',cap:'J.V. Marine dealer sticker'},
+  {src:'photos/mq552-on-trailer.jpg',cap:'MQ552 on the Boeing tandem'},
+  {src:'photos/mq552-side.jpg',cap:'Half cabin, clears, bow rail and bowsprit'},
+  {src:'photos/mq552-yamaha-115.jpg',cap:'Yamaha 115 Precision Blend, plus bait board and rod holders'},
+  {src:'photos/mq552-builders-plate.jpg',cap:"Builder's plate: Jeaba Marine, Labrador, Gold Coast"},
 ];
 const BOAT_FACTS = [
-  ['Make / model','Caribbean 205 Commodore ("Commodore 20.5" / 6.1)'],
-  ['Builder','International Marine Pty Ltd, Ferntree Gully Rd, Scoresby VIC — Model P209'],
-  ['Year','Early 1980s hull likely (Commodore was in the range by 1980) — TBC from the factory'],
-  ['Length / beam','6.1 m (20.5 ft) · ~2.4 m beam'],
-  ['Hull','Fibreglass deep-V with plywood-cored transom, stringers & floor (period-typical)'],
-  ['Layout','Lock-up cabin, V-berth for two, toilet, little stove; hardtop with sliding side windows'],
-  ['Motor','Yamaha 200AETO — 90° V6 2-stroke, 2.6 L, carburetted, Precision Blend oil injection, power trim. Likely early–mid 1990s (code 6G6)'],
-  ['Max rated','200 hp · 8 adults (builder\'s plate)'],
-  ['Extras','Lone Star Marine anchor winch & bowsprit · Lowrance Elite-5 HDI sounder/GPS · Sea-Dog switch panel · rod holders · boarding ladder'],
-  ['Trailer','Dunbier "Supa Roller" galvanised tandem'],
-  ['Originally sold by','J.V. Marine (JV Marine World, Braeside — est. 1976 by John & Vicki Stav)'],
-  ['Registration','Papers show paid to 23 Nov 2025. If Uncle Uncle renewed in Nov 2025 it\'s current; if not, it lapsed >3 months and is cancelled → fresh registration. TBC.'],
-  ['Came from','Bouncing\'s "Uncle Uncle" — currently parked in Heathmont'],
-  ['Home port','Bouncing\'s place in Seaford once we buy her — ~7 km to the Patterson River ramp'],
-  ['Price','$12,000 agreed (so far) — $3,000 per 25% share, $1,500 per 12.5%. Until Flash & Northy commit: Merv/Ace/Bouncing $4,000 each'],
-  ['Name','TBC — needs a name!'],
+  ['Rego','MQ552 (Victoria) — expiry date to confirm'],
+  ['Price','$7,000 for boat, motor and trailer'],
+  ['Builder','Jeaba Marine Pty Ltd, Labrador, Gold Coast (from the plate). The transfer form says "Custom"'],
+  ['Model','1750 H/C on the plate — half cabin'],
+  ['Year','1990 on the transfer form — unconfirmed'],
+  ['Length','5.5 m on the transfer form'],
+  ['Hull','Fibreglass, white with a blue stripe'],
+  ['Motor','Yamaha 115 Precision Blend outboard — V4 two-stroke, oil injected. Year and hours unknown'],
+  ['Max rated','Looks like 150 hp on the plate (worn, so check in person)'],
+  ['Extras we can see','Clears, bow rail, bowsprit with anchor, spotlights, rod holders, stainless bait board'],
+  ['Trailer','Boeing tandem, multi-roller. ATM, brakes and rego to confirm'],
+  ['Rego going to','Ace, on behalf of the co-op'],
+  ['Where it lives','TBC'],
+  ['Name','TBC — vote on the merch page'],
 ];
 const BOAT_TIMELINE = [
-  {when:'1958', what:'Arch Spooner founds International Plastics (later International Marine) in Scoresby, Victoria.'},
-  {when:'1963', what:'Licence to build Bertram boats in Australia — the famous Bertram 20/25/31s.'},
-  {when:'1968–70s', what:'Smaller trailer boats sold under the Caribbean name: Galaxy, Catalina, Invader… Barry Spooner takes over (1971).'},
-  {when:'c.1978–80', what:'Commodore hull reworked (smooth sides, deeper V). Caribbean 205 Commodore in the range by 1980.'},
-  {when:'1980s', what:'Our Commodore built (Model P209, s/n 2513) and sold through J.V. Marine, Braeside.'},
-  {when:'1989', what:'Bertram licence ends — the whole range becomes "Caribbean". Still built in Scoresby today by the Spooner family.'},
-  {when:'Early–mid 1990s', what:'Yamaha V6 200 two-stroke fitted (probably a repower — most Commodores left the factory with MerCruiser sterndrives).'},
-  {when:'Nov 2024', what:'Last rego renewal ($98.80). Then sat for a while.'},
-  {when:'2026', what:'CoPCO forms. Merv, Ace, Northy and Bouncing agree to buy her from Uncle Uncle.'},
-  {when:'Sat 18 Oct 2026', what:'Test day in Heathmont. Engine battery fitted, a blown fuse found & fixed, trim works, engine cranks — but no spark. Off to a mechanic.'},
-  {when:'Next', what:'Mechanic: ignition diagnosis, fuel flush, compression test, transom check.', future:true},
-  {when:'Then', what:'Paperwork, safety gear, licences → maiden voyage from Patterson River.', future:true},
+  {when:'1990 (per the form)', what:'Built by Jeaba Marine on the Gold Coast as a 1750 half cabin.'},
+  {when:'Oct 2026', what:'CoPCO forms and looks hard at a Caribbean Commodore. Doesn\'t buy it (see Past boats).'},
+  {when:'26 Dec 2026', what:'Seller signs the transfer form for MQ552.'},
+  {when:'27 Dec 2026', what:'Ace signs. CoPCO owns a boat: $7,000.'},
+  {when:'By 9 Jan 2027', what:'Lodge the boat transfer, and the trailer\'s.', future:true},
+  {when:'Then', what:'Check-over, safety gear, licences and liability cover → maiden voyage.', future:true},
 ];
 const READY_LOG = [
-  {when:'Sat 18 Oct · morning', what:'Inspected and photographed: Caribbean Commodore, Yamaha 200AETO, Dunbier trailer, rego papers. Winch works off the house battery.'},
-  {when:'Sat 18 Oct', what:'Fitted the engine battery (fully charged, checked with a multimeter). Nothing from the engine — no trim, no crank — even with the battery switch in every position.'},
-  {when:'Sat 18 Oct', what:'With a sparkie on site, traced it to a fuse. Fixed → power trim works and the engine cranks over. 🎉'},
-  {when:'Sat 18 Oct', what:'Cranks but won\'t fire. Muffs on, fuel line hand-pumped, plugs look brand new. Plug test: NO spark on any cylinder → ignition fault (not fuel — yet).'},
-  {when:'Sat 18 Oct', what:'Asked about towing with a 2022 Kia Carnival diesel: borderline at best (see On the Water).'},
-  {when:'Next', what:'Book a mechanic near Heathmont: no-spark diagnosis, drain old fuel, compression test, transom & trailer check.', future:true},
+  {when:'27 Dec 2026', what:'Bought. Photos taken of the hull, builder\'s plate, motor and trailer.'},
+  {when:'To log', what:'Has anyone heard the motor run? When, how long, and was the tell-tale pumping?', future:true},
+  {when:'Next', what:'First inspection (list on the Boat page), then a mechanic: compression, oil injection, impeller, fuel system.', future:true},
 ];
-const STAGES = ['Found','Testing','Service','Paperwork','Maiden','Gorn'];
-const STAGE_NOW = 1; // 0 Found · 1 Testing · 2 Service · 3 Paperwork · 4 Maiden · 5 Gorn
+const STAGES = ['Bought','Paperwork','Check-over','Safety','Maiden','Gorn'];
+const STAGE_NOW = 1; // index into STAGES
+const REGO_DUE = '2027-01-09'; // 14 days after the seller signed. Set to '' once both transfers are lodged.
+const BOAT_PRICE = 7000;
 
-const MAIDEN = ['Lifejackets ×4 (right sizes)','Flares (in date) or VHF/PLB','Fire extinguisher (in date)','Waterproof torch','Anchor, chain + 30m+ rope','Bucket + bailer','Bung (and a spare bung!)','Fresh fuel + spare fuel can','Charged battery + jumper pack','Phones in a dry bag + charger','Basic toolkit, spare fuses, cable ties, duct tape','Spare spark plugs + plug spanner','Paddle','Mooring lines + fenders','Fishing licences on phones','Rods, tackle box, pliers, knife, bait board','Bait: pilchards, squid, pipis','Berley','Esky with ice (and a fish ice slurry)','Brag mat / measuring ruler','Water, food, sunscreen, hats, sunnies','Warm layer + rain jacket','First aid kit','Seasick tablets','Toilet paper (for the head!)','Bin bags — take everything home','Camera for the maiden voyage photo'];
+const MAIDEN = ['Lifejackets ×4 (right sizes)','Flares (in date) or VHF/PLB','Fire extinguisher (in date)','Waterproof torch','Anchor, chain + 30m+ rope','Bucket + bailer','Bung (and a spare bung!)','Fresh fuel + spare fuel can','Charged battery + jumper pack','Phones in a dry bag + charger','Basic toolkit, spare fuses, cable ties, duct tape','Spare spark plugs + plug spanner','Paddle','Mooring lines + fenders','Fishing licences on phones','Rods, tackle box, pliers, knife, bait board','Bait: pilchards, squid, pipis','Berley','Esky with ice (and a fish ice slurry)','Brag mat / measuring ruler','Water, food, sunscreen, hats, sunnies','Warm layer + rain jacket','First aid kit','Seasick tablets','Toilet paper','Bin bags — take everything home','Camera for the maiden voyage photo'];
 
 const START_CHECK = ['Kill-switch lanyard clipped in','Gear lever fully in neutral (neutral safety switch)','Battery 12.6V+, terminals clean and tight, earth good','Inline fuses (near battery and engine harness, often 20A) — check holders for corrosion','Key switch & connectors behind the dash','Click but no crank? Solenoid, cables or flat battery','Starter spins but doesn\'t engage? Bendix','Primer bulb squeezes firm (perished bulbs are common)','Fuel tank vent open','Fresh fuel reaching the filter / water separator','Spark at the plugs; plugs not fouled','Flooded? Hold throttle open and crank, or wait','Still dead → mechanic (compression, carbs)'];
 
@@ -1309,53 +1162,59 @@ const SPOTS = [
   {id:'mornington', name:'Mornington', lat:-38.21, lon:145.02},
 ];
 const CATS = ['Purchase','Mechanic & parts','Fuel','Rego & licences','Insurance','Safety gear','Fishing gear','Upgrades','Other'];
+// ids are fixed so that several phones doing the changeover at once can't create duplicates.
 const SEED_TODOS = [
-  {t:'Book marine mechanic near Heathmont — no-spark diagnosis, drain old fuel, compression test', who:'Ace', list:'Now'},
-  {t:'Ring Caribbean (03 9763 7233) — Model P209, s/n 2513: build year + brochure?', who:'Merv', list:'Now'},
-  {t:'Transom & stringer check (mallet test, flex test) before paying', who:'', list:'Now'},
-  {t:'Price agreed at $12k — make it subject to the mechanic\'s report (as-is value ~$4–8k)', who:'Bouncing', list:'Now'},
-  {t:'Ask Uncle Uncle: did he renew the boat rego (AS479) in Nov 2025? If not, register fresh (VicRoads 13 11 71)', who:'Bouncing', list:'Now'},
-  {t:'Weighbridge the rig; sort a tow vehicle (Carnival is borderline)', who:'', list:'Before maiden voyage'},
-  {t:'Decide: keep Precision Blend oil injection or switch to premix', who:'', list:'Before maiden voyage'},
-  {t:'PPSR check on the HIN / motor serial', who:'', list:'Now'},
-  {t:'Bill of sale + rego transfer form signed with Uncle Uncle', who:'', list:'Now'},
-  {t:'Decide whose name the rego goes in', who:'', list:'Now'},
-  {t:'One-page CoPCO syndicate agreement', who:'', list:'Now'},
-  {t:'Check trailer: bearings, tyres (date code), lights, brakes, compliance plate ATM', who:'', list:'Now'},
-  {t:'Get 3 insurance quotes', who:'', list:'Before maiden voyage'},
+  {t:'Fill the blanks on the boat transfer form: sale date, breadth, hulls, engine number, 115 hp, builder\'s plate', who:'Ace', list:'Now'},
+  {t:'Check the HIN on the hull against the form, and the make/model against the Jeaba plate', who:'Ace', list:'Now'},
+  {t:'Lodge the boat rego transfer by 9 January 2027 (14 days)', who:'Ace', list:'Now'},
+  {t:'Transfer the TRAILER rego too — separate form', who:'Ace', list:'Now'},
+  {t:'Confirm boat and trailer rego are current, and note the expiry dates', who:'', list:'Now'},
+  {t:'Get a signed receipt: $7,000 for boat, motor and trailer', who:'', list:'Now'},
+  {t:'PPSR check on the HIN and motor serial', who:'', list:'Now'},
+  {t:'Log the $7,000 in the kitty and settle up', who:'', list:'Now'},
+  {t:'One-page co-ownership agreement signed (rego is in one name)', who:'Everyone', list:'Now'},
+  {t:'Ring for insurance: ashore cover now, liability before launch', who:'', list:'Now'},
+  {t:'Decide where the boat lives', who:'Everyone', list:'Now'},
+  {t:'First inspection: transom, floor, fuel, steering (list on the Boat page)', who:'', list:'Before maiden voyage'},
+  {t:'Mechanic: compression, oil injection and alarm, impeller, gearbox oil, fuel system', who:'', list:'Before maiden voyage'},
+  {t:'Trailer: ATM plate, brakes, bearings, tyre dates, lights', who:'', list:'Before maiden voyage'},
   {t:'Marine licences (at least 2 of us)', who:'', list:'Before maiden voyage'},
-  {t:'Fishing licences for all 4', who:'', list:'Before maiden voyage'},
-  {t:'Audit safety gear — expiry dates on flares and extinguisher', who:'', list:'Before maiden voyage'},
-  {t:'Lifejackets ×4', who:'', list:'Shopping'},
+  {t:'Fishing licences for everyone who\'s fishing', who:'', list:'Before maiden voyage'},
+  {t:'Check safety gear on board, including expiry dates', who:'', list:'Before maiden voyage'},
+  {t:'Lifejackets for everyone', who:'', list:'Shopping'},
   {t:'Muffs for flushing the motor', who:'', list:'Shopping'},
-  {t:'Name the boat', who:'', list:'Someday'},
-  {t:'CoPCO merch run', who:'', list:'Someday'},
-];
-const SEED_NAMES = ['Uncle Uncle','The Tontine','Last Man Floating','Gorn Again','Reel Commodore','Seaworthy-ish','The Flying Hellfish','Knot Dead Yet','Hull of a Time','Precision Blend'];
+  {t:'Name the boat', who:'Everyone', list:'Someday'},
+  {t:'Order the Motto Range', who:'', list:'Someday'},
+].map((x,i)=>({...x,id:'mq552-t'+i,done:false}));
+const OLD_NAMES = ['Uncle Uncle','Reel Commodore']; // about the previous boat — hidden from the poll, listed under Past boats
+const SEED_NAMES = ['The Tontine','Last Man Floating','Gorn Again','Seaworthy-ish','The Flying Hellfish','Knot Dead Yet','Hull of a Time','Precision Blend'];
 // Boat admin & maintenance. due = next due date ('' = unknown, check it). every = months (0 = one-off).
 const SEED_UPKEEP = [
-  {t:'Boat registration — register fresh (old rego cancelled)', cat:'Legal', due:'2025-11-23', every:12, notes:'Lapsed >3 months (expired 23-11-2025) → cancelled. New registration: ID, bill of sale, proof of address — VicRoads 13 11 71.'},
-  {t:'Trailer registration — check status', cat:'Legal', due:'', every:12},
-  {t:'Boat insurance — lay-up cover now, liability before launch', cat:'Legal', due:'', every:12, notes:'Ring Club Marine, RACV, Nautilus. Old boat → may need mechanic report / survey.'},
-  {t:'Marine licences (at least two of us)', cat:'Legal', due:'', every:0},
-  {t:'Engine recommission / annual service', cat:'Engine', due:'2026-10-18', every:12, notes:'Ignition, fuel, compression, carbs, oils.'},
-  {t:'Water-pump impeller', cat:'Engine', due:'2026-10-18', every:24, notes:'Age unknown — replace at recommission.'},
-  {t:'Gearbox (lower unit) oil change', cat:'Engine', due:'2026-10-18', every:12},
-  {t:'Trailer wheel bearings — repack/replace', cat:'Trailer', due:'2026-10-18', every:12},
-  {t:'Trailer tyres — check date code & pressures', cat:'Trailer', due:'2026-10-18', every:12},
-  {t:'Flares — check expiry date', cat:'Safety', due:'', every:36},
-  {t:'Fire extinguisher — check gauge / service', cat:'Safety', due:'', every:6},
-  {t:'Lifejackets — inspect (inflatables serviced)', cat:'Safety', due:'', every:12},
-  {t:'Batteries — charge & check over winter', cat:'Electrics', due:'', every:3},
-];
+  {t:'Boat registration MQ552 — find the expiry date', cat:'Legal', due:'', every:12},
+  {t:'Trailer registration — find the expiry date', cat:'Legal', due:'', every:12},
+  {t:'Boat insurance', cat:'Legal', due:'', every:12, notes:'Ring Club Marine, RACV, Nautilus. May want a mechanic\'s report.'},
+  {t:'Engine service (Yamaha 115)', cat:'Engine', due:'', every:12, notes:'No service history yet.'},
+  {t:'Water-pump impeller', cat:'Engine', due:'', every:24, notes:'Age unknown — replace at the first service.'},
+  {t:'Gearbox (lower unit) oil', cat:'Engine', due:'', every:12},
+  {t:'Oil injection: tank level, pump and alarm', cat:'Engine', due:'', every:12},
+  {t:'Trailer wheel bearings', cat:'Trailer', due:'', every:12},
+  {t:'Trailer tyres — date codes and pressures', cat:'Trailer', due:'', every:12},
+  {t:'Trailer brakes and lights', cat:'Trailer', due:'', every:12},
+  {t:'Flares — expiry date', cat:'Safety', due:'', every:36},
+  {t:'Fire extinguisher — gauge and service', cat:'Safety', due:'', every:6},
+  {t:'Lifejackets — inspect', cat:'Safety', due:'', every:12},
+  {t:'Batteries — charge and check', cat:'Electrics', due:'', every:3},
+].map((x,i)=>({last:'',notes:'',who:'',...x,id:'mq552-u'+i}));
+// Present in the shared to-do list = the changeover to MQ552 has been done.
+const MARKER = {id:'mq552-marker',t:'Changed over to MQ552',who:'',list:'Archive:',done:true};
 const SEED_WISH = [{t:'12V fridge',v:4},{t:'Boat cover',v:3},{t:'Fish finder',v:3},{t:'Cabin cushions redo',v:2},{t:'Bimini',v:1}];
 
 /* ================= STORE ================= */
 const KEY='gorn-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 let S=load();
-S.expenses=S.expenses||[]; S.todos=S.todos||SEED_TODOS.map((x,i)=>({...x,id:'s'+i,done:false}));
-S.wish=S.wish||SEED_WISH.map((x,i)=>({...x,id:'w'+i})); S.maiden=S.maiden||{}; S.start=S.start||{}; S.pending=S.pending||[]; S.names=S.names||SEED_NAMES.map((t,i)=>({id:'n'+i,t,by:'',voters:[]})); S.sizes=S.sizes||[]; S.trips=S.trips||[]; S.plans=S.plans||[]; S.upkeep=S.upkeep||SEED_UPKEEP.map((x,i)=>({id:'u'+i,last:'',notes:'',who:'',...x}));
+S.expenses=S.expenses||[]; S.todos=S.todos||[MARKER,...SEED_TODOS];
+S.wish=S.wish||SEED_WISH.map((x,i)=>({...x,id:'w'+i})); S.maiden=S.maiden||{}; S.start=S.start||{}; S.pending=S.pending||[]; S.names=S.names||SEED_NAMES.map((t,i)=>({id:'n'+i,t,by:'',voters:[]})); S.sizes=S.sizes||[]; S.trips=S.trips||[]; S.plans=S.plans||[]; S.upkeep=S.upkeep||SEED_UPKEEP;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
@@ -1369,7 +1228,7 @@ const ICON={
  conditions:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
  more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
-const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰']];
+const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰'],['archive','Past Boats','🗄️']];
 function navBtn(id,label){return `<button data-v="${id}" onclick="${id==='more'?'openMenu()':`go('${id}')`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${label}</button>`}
 $('nav').innerHTML=navBtn('home','Home')+navBtn('boat','Boat')+navBtn('conditions','Conditions')+navBtn('money','Money')+navBtn('more','Menu');
 const menuHTML=(list,fromSheet)=>list.map(([id,l,e])=>`<button onclick="go('${id}'${fromSheet?",'replace'":''})"><span>${e}</span>${l}</button>`).join('');
@@ -1390,6 +1249,7 @@ function go(v,mode){
   }
   if(v!==curView)window.scrollTo({top:0});
   curView=v; document.body.classList.toggle('subview',v!=='home');
+  if(v==='archive') loadArchive();
   if(v==='conditions'&&!condLoaded) loadConditions();
   if(v==='conditions'){if(!SPECIES_GUIDE)loadGuides();else setTimeout(()=>{if(spotMap&&$('spotMap').offsetWidth){spotMap.invalidateSize();renderSpots()}},60)}
 }
@@ -1428,6 +1288,10 @@ $('crew').innerHTML=CREW.map(c=>`<div class="mate" style="${c.signed?'':'opacity
 $('tontineSigs').innerHTML='<b>Signed up:</b> '+CREW.map(c=>`${c.signed?'✅':'⏳'} ${c.name} (${pct(c.share)})`).join(' · ');
 $('stages').innerHTML=STAGES.map((s,i)=>`<div class="${i<STAGE_NOW?'done':i===STAGE_NOW?'now':''}" title="${s}"></div>`).join('');
 $('stagePill').textContent='Stage: '+STAGES[STAGE_NOW];
+$('stageNo').textContent=`Stage ${STAGE_NOW+1} of ${STAGES.length}`; $('stageLbl').innerHTML=STAGES.map(s=>`<span>${s}</span>`).join('');
+(()=>{const el=$('homeDeadline');if(!REGO_DUE){el.style.display='none';return}
+  const d=Math.round((new Date(REGO_DUE+'T12:00')-new Date().setHours(12,0,0,0))/864e5);
+  el.innerHTML=`<div class="dayhead"><h3>⏰ Lodge the rego transfer</h3><b style="color:var(--coral-2)">${d>0?d+' day'+(d===1?'':'s')+' left':d===0?'due today':'overdue'}</b></div><p class="small">Due 9 January 2027. Boat <b>and</b> trailer: they're separate transfers. <a href="#" onclick="go('legal');return false">What's missing on the form →</a></p>`})();
 $('boatFacts').innerHTML=BOAT_FACTS.map(([k,v])=>`<tr><th style="width:38%">${k}</th><td>${esc(v)}</td></tr>`).join('');
 const tl=a=>a.map(e=>`<div class="ev ${e.future?'future':''}"><div class="when">${e.when}</div>${esc(e.what)}</div>`).join('');
 $('boatTimeline').innerHTML=tl(BOAT_TIMELINE); $('readyLog').innerHTML=tl(READY_LOG);
@@ -1487,7 +1351,11 @@ function settlements(b){const d=CREW.map(c=>({id:c.id,v:Math.round((b[c.id].paid
   let i=0,j=0;while(i<db.length&&j<cr.length){const x=Math.min(-db[i].v,cr[j].v);out.push([db[i].id,cr[j].id,x]);db[i].v+=x;cr[j].v-=x;if(db[i].v>-0.009)i++;if(cr[j].v<0.009)j++}
   return out}
 const nm=id=>CREW.find(c=>c.id===id)?.name||id;
+function prefillBoat(){$('exWhat').value='MQ552: boat, motor and trailer';$('exAmt').value=BOAT_PRICE;$('exCat').value='Purchase';$('exDate').value='2026-12-27';$('exWho').scrollIntoView({behavior:'smooth',block:'center'})}
 function renderMoney(){
+  const logged=S.expenses.some(e=>e.cat==='Purchase'&&e.amt>=BOAT_PRICE);
+  $('buyPrompt').style.display=logged?'none':'';
+  $('buyPrompt').innerHTML=`<h3>🛥️ The boat isn't in the kitty yet</h3><p class="small">MQ552 cost ${money(BOAT_PRICE)}. Fill it in, pick who actually paid, and the settle-up works itself out. If more than one person paid, add one entry each.</p><button class="btn sm" onclick="prefillBoat()">Fill it in for me</button>`;
   const tot=S.expenses.reduce((a,e)=>a+e.amt,0),b=balances();
   $('moneyTiles').innerHTML=`<div class="tile" style="grid-column:1/-1"><div class="n">${money(tot)}</div><div class="l">Total spent</div></div>`+CREW.map(c=>`<div class="tile"><div class="n" style="font-size:18px">${money(b[c.id].paid)}</div><div class="l">${c.name} paid</div></div>`).join('');
   const st=settlements(b);
@@ -1511,14 +1379,16 @@ let tdF='All';
 function addTodo(){const t=$('tdText').value.trim();if(!t)return;const td={id:uid(),t,who:$('tdWho').value,list:$('tdList').value,done:false};S.todos.unshift(td);shareOp('todos','upsert',{item:td});save();$('tdText').value='';renderTodo()}
 function togTodo(id){const x=S.todos.find(t=>t.id===id);x.done=!x.done;save();renderTodo();shareOp('todos','upsert',{item:x})}
 function delTodo(id){S.todos=S.todos.filter(t=>t.id!==id);save();renderTodo();shareOp('todos','delete',{id})}
+const isArch=t=>(t.list||'').startsWith('Archive:'), isArchU=u=>(u.cat||'').startsWith('Arch:');
 function renderTodo(){
+  const T=S.todos.filter(t=>!isArch(t));
   const lists=['All','Now','Before maiden voyage','Shopping','Someday','Done'];
   $('tdFilter').innerHTML=lists.map(l=>`<button class="chip ${tdF===l?'on':''}" onclick="tdF='${l}';renderTodo()">${l}</button>`).join('');
   const groups=(tdF==='All'?lists.slice(1,5):tdF==='Done'?[]:[tdF]);
-  let html=groups.map(g=>{const it=S.todos.filter(t=>t.list===g&&!t.done);if(!it.length)return'';return `<div class="card"><h3>${g}</h3>${it.map(todoRow).join('')}</div>`}).join('');
-  if(tdF==='Done'||tdF==='All'){const d=S.todos.filter(t=>t.done);if(d.length)html+=`<div class="card"><h3>Done 🎉</h3>${d.map(todoRow).join('')}</div>`}
+  let html=groups.map(g=>{const it=T.filter(t=>t.list===g&&!t.done);if(!it.length)return'';return `<div class="card"><h3>${g}</h3>${it.map(todoRow).join('')}</div>`}).join('');
+  if(tdF==='Done'||tdF==='All'){const d=T.filter(t=>t.done);if(d.length)html+=`<div class="card"><h3>Done 🎉</h3>${d.map(todoRow).join('')}</div>`}
   $('tdOut').innerHTML=html||'<div class="card muted">Nothing here.</div>';
-  $('homeTodo').innerHTML=S.todos.filter(t=>!t.done&&t.list==='Now').slice(0,4).map(t=>`• ${esc(t.t)}${t.who?` <span class="muted">(${esc(t.who)})</span>`:''}`).join('<br>')||'<span class="muted">All clear.</span>';
+  $('homeTodo').innerHTML=T.filter(t=>!t.done&&t.list==='Now').slice(0,4).map(t=>`• ${esc(t.t)}${t.who?` <span class="muted">(${esc(t.who)})</span>`:''}`).join('<br>')||'<span class="muted">All clear.</span>';
 }
 const todoRow=t=>`<div class="item ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="togTodo('${t.id}')"><div class="main">${esc(t.t)}${t.who?`<div class="small muted">${esc(t.who)}</div>`:''}</div><button class="x" onclick="delTodo('${t.id}')">×</button></div>`;
 
@@ -1631,10 +1501,18 @@ const fmtH=d=>d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).re
 const VOTE_API = 'https://copco-votes.travishughes-836.workers.dev';
 const LOGOS = [
   {id:'badge', name:'The Badge', blurb:'Sunrise, the boat, a snapper and four stars', src:'assets/copco-logo.png', print:'assets/copco-logo-print-3000.png'},
-  {id:'retro', name:"Retro '87", blurb:"Stripes lifted from the Commodore's own livery", src:'assets/copco-logo-retro.png', print:'assets/copco-logo-retro-print-3000.png'},
+  {id:'retro', name:"Retro '87", blurb:"Brown, orange and gold. The official look", src:'assets/copco-logo-retro.png', print:'assets/copco-logo-retro-print-3000.png'},
   {id:'crest', name:'Yacht Club Crest', blurb:'Anchor, crossed rods — very Royal Brighton', src:'assets/copco-logo-crest.png', print:'assets/copco-logo-crest-print-3000.png'},
-  {id:'stamp', name:'Uncle Uncle Approved', blurb:'Seaworthy-ish. Certified.', src:'assets/copco-logo-stamp.png', print:'assets/copco-logo-stamp-print-3000.png'},
-];
+  ];
+const DESIGNS = [
+  {id:'motto1', name:'Motto No. 1', blurb:"We've never seen a boat we don't want to buy"},
+  {id:'motto2', name:'Motto No. 2', blurb:"We haven't seen a body of water we don't want to launch in!"},
+  {id:'rules', name:'Both Mottos', blurb:'The full constitution'},
+  {id:'halfcab', name:'The Half Cab', blurb:'Our boat, at sunset. Bought first, questions later'},
+].map(d=>({...d,src:`assets/copco-merch-${d.id}.png`,print:`assets/copco-merch-${d.id}-print-3000.png`,svg:`assets/copco-merch-${d.id}.svg`}));
+// Retired with the previous boat: kept so old votes still resolve, but not offered or counted.
+const RETIRED = [{id:'stamp', name:'Uncle Uncle Approved', src:'assets/copco-logo-stamp.png'}];
+const ART = [...LOGOS,...DESIGNS,...RETIRED];
 const PRODUCTS = [
   {id:'cap', name:'Trucker cap', colors:['#6b3f22','#f1e4c8','#0f2a44','#3d4a3a','#ffffff']},
   {id:'tee', name:'T-shirt', colors:['#f1e4c8','#6b3f22','#0f2a44','#c9b48f','#5d6b74']},
@@ -1645,11 +1523,21 @@ const PRODUCTS = [
   {id:'ball', name:'Golf ball', colors:['#ffffff']},
   {id:'burgee', name:'Boat burgee (flag)', colors:['#f1e4c8','#6b3f22','#0f2a44']},
 ];
+// The Motto Range. type 's' = sized garment, 'n' = quantity. Order of this list is the order in the stored order code — append only.
+const RANGE = [
+  {id:'mtee', name:'Motto tee', colors:['#0f2a44','#6b3f22','#f1e4c8','#3d4a3a'], type:'s', each:36, spec:'AS Colour Staple, big back print', note:'min ~10'},
+  {id:'mshirt', name:'Long-sleeve fishing shirt', colors:['#cfe3e6','#f1e4c8','#0f2a44'], type:'s', each:48, spec:'UPF 50+, big back print', note:'sun protection, so the useful one'},
+  {id:'mhood', name:'Hoodie', colors:['#0f2a44','#6b3f22','#3a3f44'], type:'s', each:78, spec:'mid-weight, big back print', note:'for 5am at the ramp'},
+  {id:'mstubby', name:'Motto stubby holder', colors:['#0f2a44','#f1e4c8','#d8742f'], type:'n', each:5, spec:'neoprene, printed', note:'min ~50'},
+  {id:'mhat', name:'Bucket hat', colors:['#f1e4c8','#0f2a44','#3d4a3a'], type:'n', each:30, spec:'woven or printed patch', note:'The Half Cab works best this small'},
+  {id:'mmug', name:'Enamel mug', colors:['#ffffff','#f1e4c8','#0f2a44'], type:'n', each:20, spec:'printed', note:'min ~12–25'},
+  {id:'mstick', name:'Esky / ute sticker', colors:['#ffffff'], type:'n', each:4, spec:'outdoor vinyl, die-cut', note:'cheapest way in — min ~25–50'},
+];
 S.votes=S.votes||{}; S.me=S.me||''; S.pcol=S.pcol||{};
 let remoteVotes=null;
 const shade=(hex,amt)=>{const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=(n>>8&255)+amt,b=(n&255)+amt;r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
 function mockSVG(pid,col,logo){
-  const L=LOGOS.find(l=>l.id===logo).src, d=shade(col,-28), dd=shade(col,-55), hi=shade(col,25);
+  const L=ART.find(l=>l.id===logo).src, d=shade(col,-28), dd=shade(col,-55), hi=shade(col,25);
   const img=(x,y,w)=>`<image href="${L}" x="${x}" y="${y}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid meet"/>`;
   const g=`<defs><linearGradient id="g${pid}${logo}" x1="0" x2="1"><stop offset="0" stop-color="${d}"/><stop offset=".45" stop-color="${hi}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>`;
   const F=`url(#g${pid}${logo})`;
@@ -1661,13 +1549,20 @@ function mockSVG(pid,col,logo){
     stubby:`${g}<ellipse cx="200" cy="80" rx="62" ry="14" fill="#c9ced3" stroke="#8a9096" stroke-width="3"/><path d="M138,84 L138,96 L262,96 L262,84" fill="#b5bbc1"/><rect x="128" y="92" width="144" height="236" rx="12" fill="${F}" stroke="${dd}" stroke-width="3"/><ellipse cx="200" cy="328" rx="72" ry="14" fill="${d}" stroke="${dd}" stroke-width="3"/><path d="M128,104 Q200,118 272,104" stroke="${dd}" stroke-width="3" fill="none"/>${img(136,140,128)}`,
     towel:`<path d="M200,30 Q225,30 225,55 L225,70 L175,70 L175,55 Q175,30 200,30Z" fill="none" stroke="#9aa1a8" stroke-width="7"/>${g}<path d="M110,70 L290,70 L296,370 L104,370 Z" fill="${F}" stroke="${dd}" stroke-width="3"/><circle cx="200" cy="92" r="11" fill="#c9ced3" stroke="#8a9096" stroke-width="3"/><path d="M106,340 L294,340" stroke="${dd}" stroke-width="3" stroke-dasharray="6 4"/>${img(140,190,120)}`,
     ball:`<defs><radialGradient id="gb${logo}" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e8ebee"/><stop offset="1" stop-color="#b8bec5"/></radialGradient><pattern id="dm${logo}" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="4" fill="#000" opacity=".06"/></pattern></defs><ellipse cx="200" cy="340" rx="110" ry="16" fill="#000" opacity=".12"/><circle cx="200" cy="200" r="130" fill="url(#gb${logo})"/><circle cx="200" cy="200" r="130" fill="url(#dm${logo})"/>${img(132,132,136)}`,
+    mtee:`${g}<path d="M140,60 Q200,72 260,60 L350,100 L322,172 L286,158 L286,360 L114,360 L114,158 L78,172 L50,100 Z" fill="${F}" stroke="${dd}" stroke-width="3" stroke-linejoin="round"/>${img(122,100,156)}`,
+    mshirt:`${g}<path d="M140,60 Q200,72 260,60 L322,88 L372,320 L330,332 L286,172 L286,366 L114,366 L114,172 L70,332 L28,320 L78,88 Z" fill="${F}" stroke="${dd}" stroke-width="3" stroke-linejoin="round"/><path d="M34,296 L76,308 M366,296 L324,308" stroke="${dd}" stroke-width="3"/>${img(122,104,156)}`,
+    mhood:`${g}<path d="M138,72 L322,92 L374,326 L328,340 L292,190 L292,366 L108,366 L108,190 L72,340 L26,326 L78,92 Z" fill="${F}" stroke="${dd}" stroke-width="3" stroke-linejoin="round"/><path d="M128,84 Q140,24 200,22 Q260,24 272,84 Q200,128 128,84 Z" fill="${d}" stroke="${dd}" stroke-width="3"/><path d="M108,346 H292" stroke="${dd}" stroke-width="3"/>${img(122,128,156)}`,
+    mstubby:`${g}<ellipse cx="200" cy="80" rx="62" ry="14" fill="#c9ced3" stroke="#8a9096" stroke-width="3"/><path d="M138,84 L138,96 L262,96 L262,84" fill="#b5bbc1"/><rect x="118" y="92" width="164" height="240" rx="12" fill="${F}" stroke="${dd}" stroke-width="3"/><ellipse cx="200" cy="332" rx="82" ry="14" fill="${d}" stroke="${dd}" stroke-width="3"/>${img(127,138,146)}`,
+    mhat:`${g}<path d="M112,232 L134,104 Q200,78 266,104 L288,232 Z" fill="${F}" stroke="${dd}" stroke-width="3" stroke-linejoin="round"/><path d="M112,228 Q200,252 288,228 L360,300 Q200,360 40,300 Z" fill="${d}" stroke="${dd}" stroke-width="3" stroke-linejoin="round"/><path d="M96,262 Q200,296 304,262 M72,284 Q200,326 328,284" fill="none" stroke="${dd}" stroke-width="2" stroke-dasharray="5 4"/>${img(148,112,104)}`,
+    mmug:`${g}<path d="M288,136 Q366,136 362,206 Q358,274 286,272" fill="none" stroke="${dd}" stroke-width="20"/><path d="M288,136 Q366,136 362,206 Q358,274 286,272" fill="none" stroke="${d}" stroke-width="13"/><path d="M92,92 L300,92 L294,322 Q196,340 98,322 Z" fill="${F}" stroke="${dd}" stroke-width="3"/><ellipse cx="196" cy="92" rx="104" ry="15" fill="${d}" stroke="#0f2a44" stroke-width="7"/>${img(118,126,156)}`,
+    mstick:`<rect x="62" y="66" width="276" height="276" rx="34" fill="#000" opacity=".14"/><rect x="56" y="58" width="276" height="276" rx="34" fill="#fff" stroke="#cfd4d9" stroke-width="2"/>${img(62,64,264)}<path d="M332,284 L332,300 Q332,334 298,334 L284,334 Z" fill="#dfe4ea" stroke="#b9c0c7" stroke-width="2"/>`,
     burgee:`<rect x="62" y="40" width="10" height="340" rx="4" fill="#8a6a45"/><circle cx="67" cy="38" r="9" fill="#c9a24a"/>${g}<path d="M72,70 L352,170 L72,270 Z" fill="${F}" stroke="${dd}" stroke-width="3" stroke-linejoin="round"/>${img(84,108,124)}`,
   };
   return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${P[pid]}</svg>`;
 }
 const allVotes=()=>remoteVotes||S.votes;
 const myVote=()=>(S.me&&allVotes()[S.me])||{logo:'',items:{}};
-function tally(){const t={logo:{},items:{}};Object.values(allVotes()).forEach(v=>{if(v.logo)t.logo[v.logo]=(t.logo[v.logo]||0)+1;Object.entries(v.items||{}).forEach(([k,x])=>{t.items[k]=t.items[k]||{};t.items[k][x]=(t.items[k][x]||0)+1})});return t}
+function tally(){const t={logo:{},items:{}};Object.values(allVotes()).forEach(v=>{if(v.logo&&!RETIRED.some(x=>x.id===v.logo))t.logo[v.logo]=(t.logo[v.logo]||0)+1;Object.entries(v.items||{}).forEach(([k,x])=>{if(!ART.some(a=>a.id===x)||RETIRED.some(a=>a.id===x))return;t.items[k]=t.items[k]||{};t.items[k][x]=(t.items[k][x]||0)+1})});return t}
 function leader(obj){let b=null,n=0;Object.entries(obj||{}).forEach(([k,v])=>{if(v>n){b=k;n=v}});return b}
 async function castVote(patch){
   if(!S.me){alert('First pick who you are (top of this page).');go('merch');return}
@@ -1677,24 +1572,26 @@ async function castVote(patch){
   else if(remoteVotes) remoteVotes[S.me]=v;
   renderMerch();
 }
-async function refreshVotes(force){if(!VOTE_API)return renderMerch();try{remoteVotes=await fetch(VOTE_API+'/votes',{cache:'no-store'}).then(r=>r.json())}catch(e){}renderMerch()}
+async function refreshVotes(force){if(!VOTE_API)return renderMerch();try{remoteVotes=await fetch(VOTE_API+'/votes',{cache:'no-store'}).then(r=>r.json())}catch(e){}renderMerch();renderOrder()}
 function logoCards(el,sel,onpick,showVotes){const t=tally();$(el).innerHTML=LOGOS.map(l=>`<button class="logopick ${sel===l.id?'on':''}" onclick="${onpick}('${l.id}')">${showVotes&&t.logo[l.id]?`<span class="votes">${t.logo[l.id]} ⭐</span>`:''}<img src="${l.src}" alt="${l.name}"><b>${l.name}</b><small>${l.blurb}</small></button>`).join('')}
 function renderMerch(){
   const t=tally(), me=myVote();
   $('voteMode').textContent=VOTE_API?'🟢 live — everyone sees votes':'📱 saved on this phone — share to group chat';
   $('voterChips').innerHTML=CREW.map(c=>`<button class="chip ${S.me===c.id?'on':''}" onclick="S.me='${c.id}';save();renderMerch();renderNames();renderOrder()">${c.name}</button>`).join('');
   logoCards('logoVote',me.logo,'pickLogo',true);
-  $('merchVote').innerHTML=PRODUCTS.map(p=>{const col=S.pcol[p.id]||p.colors[0];return `<div style="margin:14px 0 4px"><b>${p.name}</b>${p.colors.length>1?`<div class="swatches">${p.colors.map(c=>`<span class="sw ${c===col?'on':''}" style="background:${c}" onclick="S.pcol['${p.id}']='${c}';save();renderMerch()"></span>`).join('')}</div>`:'<div style="height:8px"></div>'}<div class="mockrow">${LOGOS.map(l=>{const n=t.items[p.id]?.[l.id]||0;return `<div class="mock ${me.items?.[p.id]===l.id?'on':''}" onclick="castVote({item:'${p.id}',logo2:'${l.id}'})">${n?`<span class="votes">${n}</span>`:''}${mockSVG(p.id,col,l.id)}<div class="cap">${l.name}</div></div>`}).join('')}</div></div>`}).join('');
+  const kit=(list,art)=>list.map(p=>{const col=S.pcol[p.id]||p.colors[0];return `<div style="margin:14px 0 4px"><b>${p.name}</b>${p.each?` <span class="small muted">~${money(p.each)} · ${p.spec}</span>`:''}${p.colors.length>1?`<div class="swatches">${p.colors.map(c=>`<span class="sw ${c===col?'on':''}" style="background:${c}" onclick="S.pcol['${p.id}']='${c}';save();renderMerch()"></span>`).join('')}</div>`:'<div style="height:8px"></div>'}<div class="mockrow">${art.map(l=>{const n=t.items[p.id]?.[l.id]||0;return `<div class="mock ${me.items?.[p.id]===l.id?'on':''}" onclick="castVote({item:'${p.id}',logo2:'${l.id}'})">${n?`<span class="votes">${n}</span>`:''}${mockSVG(p.id,col,l.id)}<div class="cap">${l.name}</div></div>`}).join('')}</div></div>`}).join('');
+  $('merchVote').innerHTML=kit(PRODUCTS,LOGOS); $('rangeVote').innerHTML=kit(RANGE,DESIGNS);
+  $('designCards').innerHTML=DESIGNS.map((d,i)=>`<button class="logopick" onclick="lbOpen(DESIGNS.map(x=>({src:x.src,cap:x.name})),${i})"><img src="${d.src}" alt="${d.name}: ${d.blurb}"><b>${d.name}</b><small>${d.blurb}</small></button>`).join('');
   const lead=leader(t.logo), voters=Object.keys(allVotes());
-  $('voteResults').innerHTML=`<p><b>Official logo:</b> ${lead?`${LOGOS.find(l=>l.id===lead).name} leads (${t.logo[lead]} of ${voters.length} votes)`:'no votes yet'}</p>`+
+  $('voteResults').innerHTML=`<p><b>Official logo:</b> ${lead?`${ART.find(l=>l.id===lead).name} leads (${t.logo[lead]} of ${voters.length} votes)`:'no votes yet'}</p>`+
     `<p class="muted">Voted: ${CREW.map(c=>`${voters.includes(c.id)?'✅':'⏳'} ${c.name}`).join(' · ')}</p>`+
-    PRODUCTS.map(p=>{const w=leader(t.items[p.id]);return `<div class="item"><div class="main">${p.name}</div><div>${w?LOGOS.find(l=>l.id===w).name:'<span class="muted">—</span>'}</div></div>`}).join('');
-  $('printFiles').innerHTML=LOGOS.map(l=>`<li><a href="${l.print}" target="_blank" rel="noopener">${l.name} — 3000px PNG</a></li>`).join('')+'<li><a href="assets/copco-logo-2colour.png" target="_blank" rel="noopener">The Badge — 2-colour (screen print)</a></li>';
+    [...RANGE,...PRODUCTS].map(p=>{const w=leader(t.items[p.id]);return `<div class="item"><div class="main">${p.name}</div><div>${w?ART.find(l=>l.id===w).name:'<span class="muted">—</span>'}</div></div>`}).join('');
+  $('printFiles').innerHTML=DESIGNS.map(l=>`<li><a href="${l.print}" target="_blank" rel="noopener">${l.name} — 3000px PNG</a> · <a href="${l.svg}" target="_blank" rel="noopener">vector SVG</a></li>`).join('')+LOGOS.map(l=>`<li><a href="${l.print}" target="_blank" rel="noopener">${l.name} — 3000px PNG</a></li>`).join('')+'<li><a href="assets/copco-logo-2colour.png" target="_blank" rel="noopener">The Badge — 2-colour (screen print)</a></li>';
   // header shows the leading logo
 }
 function pickLogo(id){castVote({logo:id})}
 function shareVote(){const v=myVote();if(!S.me){alert('Pick who you are first');return}
-  const txt=`🗳️ ${nm(S.me)}'s CoPCO votes\nLogo: ${LOGOS.find(l=>l.id===v.logo)?.name||'—'}\n`+PRODUCTS.map(p=>`${p.name}: ${LOGOS.find(l=>l.id===v.items?.[p.id])?.name||'—'}`).join('\n')+`\n\nVote here: ${location.origin+location.pathname}#merch`;
+  const txt=`🗳️ ${nm(S.me)}'s CoPCO votes\nLogo: ${ART.find(l=>l.id===v.logo)?.name||'—'}\n`+[...RANGE,...PRODUCTS].map(p=>`${p.name}: ${ART.find(l=>l.id===v.items?.[p.id])?.name||'—'}`).join('\n')+`\n\nVote here: ${location.origin+location.pathname}#merch`;
   if(navigator.share)navigator.share({title:'CoPCO vote',text:txt}).catch(()=>{});else{navigator.clipboard?.writeText(txt);alert('Copied — paste into the group chat')}}
 // first-run welcome: who are you + logo pick
 let wWho=S.me, wLogo='';
@@ -1735,10 +1632,38 @@ async function syncNow(){
   await flush(); if(S.pending.length){renderShared();return}
   try{const st=await fetch(VOTE_API+'/state',{cache:'no-store'}).then(r=>r.json());applyState(st);syncState.ok=true;syncState.at=Date.now();if(S.pending.length)await flush()}
   catch(e){syncState.ok=false}
+  if(syncState.ok&&!S.pending.length)changeover();
   renderShared();
 }
+/* Changeover to MQ552 (Dec 2026). Runs once for the whole crew, only on fresh data from the server.
+   Nothing is deleted: old rows get an "Archive:" list / "Arch:" category and move to the Past boats page.
+   Fixed ids + the marker row make it safe if two phones do it at the same moment. */
+function changeover(){
+  if(S.todos.some(t=>t.id===MARKER.id))return;
+  const ops=[];
+  S.todos=S.todos.map(t=>{if(isArch(t)||t.id.startsWith('mq552-'))return t;const x={...t,list:('Archive:'+t.list).slice(0,40)};ops.push(['todos',x]);return x});
+  S.upkeep=S.upkeep.map(u=>{if(isArchU(u)||u.id.startsWith('mq552-'))return u;const x={...u,cat:('Arch:'+u.cat).slice(0,20)};ops.push(['upkeep',x]);return x});
+  const addT=SEED_TODOS.filter(x=>!S.todos.some(t=>t.id===x.id)), addU=SEED_UPKEEP.filter(x=>!S.upkeep.some(u=>u.id===x.id));
+  S.todos=[MARKER,...addT,...S.todos]; S.upkeep=[...addU,...S.upkeep];
+  [...addT].reverse().forEach(x=>ops.push(['todos',x])); [...addU].reverse().forEach(x=>ops.push(['upkeep',x]));
+  ops.push(['todos',MARKER]); // last, so an interrupted changeover is picked up again
+  ops.forEach(([coll,item])=>S.pending.push({coll,op:'upsert',item})); save(); flush();
+}
+function unarchive(coll,id){const x=S[coll].find(y=>y.id===id);if(!x)return;
+  if(coll==='todos')x.list=x.list.slice(8)||'Now';else x.cat=x.cat.slice(5)||'Other';
+  save();shareOp(coll,'upsert',{item:x});renderShared()}
+function renderArchTodos(){if(!$('archTodos'))return;
+  const row=(coll,x,sub)=>`<div class="item"><div class="main">${x.done?'✅ ':''}${esc(x.t)}<div class="small muted">${esc(sub)}</div></div><button class="btn ghost sm" style="flex:0" onclick="unarchive('${coll}','${x.id}')">Bring back</button></div>`;
+  const T=S.todos.filter(t=>isArch(t)&&t.id!==MARKER.id), U=S.upkeep.filter(isArchU), N=S.names.filter(n=>OLD_NAMES.includes(n.t));
+  $('archTodos').innerHTML=T.length||U.length||N.length?`<div class="card"><details><summary>✅ Shared to-dos, upkeep & names we archived (${T.length+U.length+N.length})</summary><p class="small muted">"Bring back" puts an item on the live list for everyone.</p>${T.map(t=>row('todos',t,[t.list.slice(8),t.who].filter(Boolean).join(' · '))).join('')}${U.map(u=>row('upkeep',u,'Upkeep · '+u.cat.slice(5))).join('')}${N.map(n=>`<div class="item"><div class="main">${esc(n.t)}<div class="small muted">Boat name · ${n.voters.length} vote${n.voters.length===1?'':'s'}</div></div></div>`).join('')}</details></div>`:'';
+}
+let archLoaded=false;
+async function loadArchive(){renderArchTodos();if(archLoaded)return;
+  try{const r=await fetch('archive/caribbean-205/index-fragment.html');if(!r.ok)throw 0;$('archOut').innerHTML=await r.text();archLoaded=true}
+  catch(e){$('archOut').innerHTML='<div class="card muted">The archive needs signal the first time you open it.</div>'}}
+function archPhoto(el){const im=[...document.querySelectorAll('#archOut .photos img')];lbOpen(im.map(i=>({src:i.getAttribute('src'),cap:i.alt})),im.indexOf(el))}
 function renderShared(){
-  renderMoney();renderTodo();renderWish();renderNames();renderOrder();renderTrips();renderPlans();renderUpkeep();
+  renderMoney();renderTodo();renderWish();renderNames();renderOrder();renderTrips();renderPlans();renderUpkeep();renderArchTodos();
   const n=S.pending.length, ago=syncState.at?Math.round((Date.now()-syncState.at)/60000):null;
   const txt=!VOTE_API?'📱 Saved on this phone only':syncState.ok===false||n?`📴 Offline — ${n} change${n===1?'':'s'} waiting to send`:syncState.ok?`🟢 Shared with the crew · synced ${ago<1?'just now':ago+' min ago'}`:'⏳ Syncing…';
   document.querySelectorAll('.syncstat').forEach(e=>{e.textContent=txt;e.style.color=txt.startsWith('🟢')?'var(--green)':'var(--muted)'});
@@ -1751,7 +1676,7 @@ setInterval(()=>{if(!document.hidden)syncNow()},60000);
 /* ================= BOAT NAME POLL ================= */
 function renderNames(){
   if(!$('nameOut'))return;
-  const L=[...S.names].sort((a,b)=>b.voters.length-a.voters.length||a.t.localeCompare(b.t));
+  const L=S.names.filter(n=>!OLD_NAMES.includes(n.t)).sort((a,b)=>b.voters.length-a.voters.length||a.t.localeCompare(b.t));
   const top=L[0]&&L[0].voters.length?L[0]:null;
   $('nameOut').innerHTML=(top?`<p class="small">Leading: <b style="font-family:var(--serif);font-size:18px;color:var(--gold)">${esc(top.t)}</b></p>`:'')+L.map(n=>{const mine=S.me&&n.voters.includes(S.me);
     return `<div class="item"><div class="main"><b>${esc(n.t)}</b><div class="small muted">${n.voters.length?n.voters.map(nm).join(', '):'no votes yet'}${n.by?` · suggested by ${nm(n.by)}`:''}</div></div><button class="btn ${mine?'':'ghost'} sm" style="flex:0" onclick="toggleName('${n.id}')">${mine?'✓':'＋'} ${n.voters.length}</button>${n.by&&n.by===S.me?`<button class="x" onclick="delName('${n.id}')">×</button>`:''}</div>`}).join('');
@@ -1775,16 +1700,23 @@ const MERCH_PRICES=[
 ];
 const SIZES=['','XS','S','M','L','XL','2XL','3XL','4XL'];
 const mySizes=()=>S.sizes.find(x=>x.id===S.me)||{id:S.me,tee:'',polo:'',jacket:'',cap:0,stubby:0,towel:0,balls:0};
+/* Motto Range orders ride along with each member's vote as one short code (e.g. "XL-0-2XL-4-1-2-6"),
+   because the server's order record only knows the original products and would drop new fields. */
+const rangeOrder=id=>{const v=((allVotes()[id]||{}).items||{}).xorder;const a=v?String(v).split('-'):[];return RANGE.map((p,i)=>p.type==='s'?(SIZES.includes(a[i])?a[i]:''):Math.min(99,parseInt(a[i])||0))};
+const rangeCost=o=>RANGE.reduce((s,p,i)=>s+(p.type==='s'?(o[i]?p.each:0):o[i]*p.each),0);
+const rangeBits=o=>RANGE.map((p,i)=>!o[i]?'':p.type==='s'?`${p.name.toLowerCase()} ${o[i]}`:`${o[i]} × ${p.name.toLowerCase()}`).filter(Boolean);
+function setRange(i,v){const o=rangeOrder(S.me);o[i]=RANGE[i].type==='s'?v:Math.max(0,Math.min(99,parseInt(v)||0));castVote({item:'xorder',logo2:o.map(x=>x||0).join('-')}).then(renderOrder)}
 function renderOrder(){
   if(!$('orderForm'))return;
-  $('priceRows').innerHTML=MERCH_PRICES.map(p=>`<tr><td>${p.name}</td><td>$${p.each}</td><td class="muted">${p.note}</td></tr>`).join('');
+  if(S.me){const o=rangeOrder(S.me);$('rangeForm').innerHTML=`<div class="small" style="margin:12px 0 0"><b>The Motto Range</b></div><div class="row">${RANGE.map((p,i)=>`<div><label>${p.name}</label>${p.type==='s'?`<select onchange="setRange(${i},this.value)">${SIZES.map(z=>`<option value="${z}" ${o[i]===z?'selected':''}>${z||'—'}</option>`).join('')}</select>`:`<input type="number" min="0" max="99" value="${o[i]}" onchange="setRange(${i},this.value)">`}</div>`).join('')}</div>`}else $('rangeForm').innerHTML='';
+  $('priceRows').innerHTML=[...RANGE.map(p=>({...p,name:`${p.name} (${p.spec})`})),...MERCH_PRICES].map(p=>`<tr><td>${p.name}</td><td>$${p.each}</td><td class="muted">${p.note}</td></tr>`).join('');
   if(!S.me){$('orderForm').innerHTML='<p class="small muted">Pick who you are (top of this page) to put in your order.</p>'}
   else{const m=mySizes(),sel=k=>`<select onchange="setSize('${k}',this.value)">${SIZES.map(z=>`<option ${m[k]===z?'selected':''} value="${z}">${z||'—'}</option>`).join('')}</select>`,num=k=>`<input type="number" min="0" max="50" value="${m[k]||0}" onchange="setSize('${k}',this.value)">`;
     $('orderForm').innerHTML=`<div class="small" style="margin-bottom:4px"><b>${nm(S.me)}'s order</b></div><div class="row"><div><label>Tee size</label>${sel('tee')}</div><div><label>Polo size</label>${sel('polo')}</div><div><label>Jacket size</label>${sel('jacket')}</div></div><div class="row"><div><label>Caps</label>${num('cap')}</div><div><label>Stubby holders</label>${num('stubby')}</div><div><label>Golf towels</label>${num('towel')}</div><div><label>Golf balls</label>${num('balls')}</div></div>`}
   const price=Object.fromEntries(MERCH_PRICES.map(p=>[p.k,p.each]));
-  const rows=CREW.map(c=>{const x=S.sizes.find(y=>y.id===c.id);if(!x)return null;
-    const cost=(x.tee?price.tee:0)+(x.polo?price.polo:0)+(x.jacket?price.jacket:0)+x.cap*price.cap+x.stubby*price.stubby+x.towel*price.towel+x.balls*price.balls;
-    const bits=[x.tee&&`tee ${x.tee}`,x.polo&&`polo ${x.polo}`,x.jacket&&`jacket ${x.jacket}`,x.cap&&`${x.cap} cap${x.cap>1?'s':''}`,x.stubby&&`${x.stubby} stubby`,x.towel&&`${x.towel} towel`,x.balls&&`${x.balls} balls`].filter(Boolean);
+  const rows=CREW.map(c=>{const ro=rangeOrder(c.id),y0=S.sizes.find(y=>y.id===c.id);if(!y0&&!rangeCost(ro))return null;const x=y0||{cap:0,stubby:0,towel:0,balls:0};
+    const cost=(x.tee?price.tee:0)+(x.polo?price.polo:0)+(x.jacket?price.jacket:0)+x.cap*price.cap+x.stubby*price.stubby+x.towel*price.towel+x.balls*price.balls+rangeCost(ro);
+    const bits=[x.tee&&`tee ${x.tee}`,x.polo&&`polo ${x.polo}`,x.jacket&&`jacket ${x.jacket}`,x.cap&&`${x.cap} cap${x.cap>1?'s':''}`,x.stubby&&`${x.stubby} stubby`,x.towel&&`${x.towel} towel`,x.balls&&`${x.balls} balls`,...rangeBits(ro)].filter(Boolean);
     return {c,cost,bits}}).filter(Boolean);
   const tot=rows.reduce((a,r)=>a+r.cost,0);
   $('orderOut').innerHTML=rows.length?rows.map(r=>`<div class="item"><div class="main"><b>${r.c.name}</b><div class="muted">${r.bits.join(' · ')||'nothing yet'}</div></div><div class="amt">${money(r.cost)}</div></div>`).join('')+`<div class="item"><div class="main"><b>Total</b> <span class="muted">(+ burgee $${price.burgee} from the kitty, + digitising fees)</span></div><div class="amt">${money(tot)}</div></div>`
@@ -1792,8 +1724,9 @@ function renderOrder(){
 }
 function setSize(k,v){const m={...mySizes()};m[k]=['tee','polo','jacket'].includes(k)?v:Math.max(0,Math.min(50,parseInt(v)||0));
   S.sizes=S.sizes.filter(x=>x.id!==S.me).concat(m);save();renderOrder();shareOp('sizes','upsert',{item:m})}
-function shareOrder(){const t=tally(),lead=k=>{const w=leader(t.items[k]);return w?LOGOS.find(l=>l.id===w).name:'(logo TBC)'};
+function shareOrder(){const t=tally(),lead=k=>{const w=leader(t.items[k]);return w?ART.find(l=>l.id===w).name:'(logo TBC)'};
   const lines=[];S.sizes.forEach(x=>{const n=nm(x.id);if(x.tee)lines.push(`T-shirt ${x.tee} — ${n} [${lead('tee')}]`);if(x.polo)lines.push(`Polo ${x.polo} — ${n} [${lead('polo')}]`);if(x.jacket)lines.push(`Spray jacket ${x.jacket} — ${n} [${lead('jacket')}]`)});
+  CREW.forEach(c=>rangeOrder(c.id).forEach((v,i)=>{if(v)lines.push(`${RANGE[i].name} ${RANGE[i].type==='s'?v:'× '+v} — ${c.name} [${lead(RANGE[i].id)}]`)}));
   const sum=k=>S.sizes.reduce((a,x)=>a+(x[k]||0),0);
   const txt=`CoPCO merch order\n\n${lines.join('\n')}\n\nCaps: ${sum('cap')} [${lead('cap')}]\nStubby holders: ${sum('stubby')} [${lead('stubby')}]\nGolf towels: ${sum('towel')} [${lead('towel')}]\nGolf balls: ${sum('balls')} [${lead('ball')}]\nBoat burgee: 1 [${lead('burgee')}]\n\nLogo files: ${location.origin+location.pathname.replace(/index\.html$/,'')}assets/`;
   if(navigator.share)navigator.share({title:'CoPCO merch order',text:txt}).catch(()=>{});else{navigator.clipboard?.writeText(txt);alert('Copied')}}
@@ -1881,7 +1814,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='1.12.0', APP_DATE='19-10-2026';
+const APP_VERSION='2.0.0', APP_DATE='28-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){
@@ -1958,7 +1891,7 @@ function renderUpkeep(){
   if(!$('upList'))return;
   if(!$('upCat').options.length){$('upCat').innerHTML=UP_CATS.map(c=>`<option>${c}</option>`).join('');$('upWho').innerHTML=WHO_OPTS.map(w=>`<option>${w}</option>`).join('')}
   const order={overdue:0,check:1,soon:2,ok:3};
-  const L=S.upkeep.map(u=>({u,st:upStatus(u)})).sort((a,b)=>order[a.st[0]]-order[b.st[0]]||(a.u.due||'').localeCompare(b.u.due||''));
+  const L=S.upkeep.filter(u=>!isArchU(u)).map(u=>({u,st:upStatus(u)})).sort((a,b)=>order[a.st[0]]-order[b.st[0]]||(a.u.due||'').localeCompare(b.u.due||''));
   const cnt=k=>L.filter(x=>x.st[0]===k).length;
   $('upTiles').innerHTML=[[cnt('overdue'),'Overdue'],[cnt('check'),'To check'],[cnt('soon'),'Due ≤30 days'],[cnt('ok'),'All good']].map(([n,l])=>`<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
   $('upList').innerHTML=UP_CATS.map(cat=>{const it=L.filter(x=>x.u.cat===cat);if(!it.length)return'';
@@ -1990,7 +1923,7 @@ function renderRunning(){
 }
 let spotSpecies='';
 function showSpecies(sp){spotSpecies=sp;renderSpots();$('spotMap').scrollIntoView({behavior:'smooth',block:'center'})}
-function runInfo(nm){if(nm==null)return'';const h=nm/22,fuel=h*38*2;return `${nm} nm · ~${h<1?Math.round(h*60)+' min':h.toFixed(1)+' hr'} each way · ~$${Math.round(fuel*2.2)} fuel return`}
+function runInfo(nm){if(nm==null)return'';const h=nm/22,fuel=h*28*2;return `${nm} nm · ~${h<1?Math.round(h*60)+' min':h.toFixed(1)+' hr'} each way · ~$${Math.round(fuel*2.2)} fuel return`}
 function ensureLeaflet(){return new Promise(res=>{if(window.L)return res();
   const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
   const j=document.createElement('script');j.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';j.onload=res;j.onerror=res;document.head.appendChild(j)})}

@@ -1,6 +1,6 @@
 // Gorn Fishing — offline service worker (network-first so updates reach installed phones)
-const CACHE = 'gorn-v21';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './assets/copco-logo.svg', './assets/copco-logo-retro-tight.svg', './assets/copco-logo-retro.png'];
+const CACHE = 'gorn-v22';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './assets/copco-logo.svg', './assets/copco-logo-retro-tight.svg', './assets/copco-logo-retro.png', './photos/mq552-on-trailer.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
