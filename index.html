@@ -1174,14 +1174,17 @@ body.subview .top img{display:none}
   <div class="card" id="tpForm">
     <h3>📝 Trip plan</h3>
     <label>Who's aboard</label><div class="chips" id="tpWho"></div>
-    <div class="row"><div><label for="tpFrom">Launching from</label><input id="tpFrom" list="tpRamps" autocomplete="off"><datalist id="tpRamps"></datalist></div></div>
+    <label for="tpFromSel">Launching from</label><select id="tpFromSel"></select><input id="tpFrom" autocomplete="off" maxlength="80" placeholder="Type the ramp" aria-label="Launch ramp" style="margin-top:6px">
     <label for="tpOut">Launch time</label><input id="tpOut" type="datetime-local">
-    <label for="tpArea">Where we're going (area, marks, any second stop)</label><input id="tpArea" maxlength="160" placeholder="e.g. Snapper off Mornington, 18 m, then lunch at Frankston">
+    <label for="tpAreaSel">Where we're going</label><select id="tpAreaSel"><option value="">Choose an area, or type below</option><option value="Shakedown run, staying close to the ramp">Shakedown run, staying close to the ramp</option><option value="Carrum and Seaford">Carrum and Seaford</option><option value="Frankston and Olivers Hill">Frankston and Olivers Hill</option><option value="Mornington and Mount Martha">Mornington and Mount Martha</option><option value="Mordialloc and Ricketts Point">Mordialloc and Ricketts Point</option><option value="Safety Beach and Dromana">Safety Beach and Dromana</option><option value="Sorrento and Portsea">Sorrento and Portsea</option><option value="Western Port">Western Port</option></select><input id="tpArea" maxlength="160" placeholder="Add details: marks, depth, second stop" aria-label="Details of where you're going" style="margin-top:6px">
+    <label for="tpDur">How long will you be out?</label><select id="tpDur"><option value="">Pick a time below</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="8">8 hours</option><option value="10">10 hours</option></select>
     <label for="tpBack">Back by</label><input id="tpBack" type="datetime-local">
-    <label for="tpAlarm">Raise the alarm at</label><input id="tpAlarm" type="datetime-local">
-    <p class="small muted" style="margin:4px 0 0">The alarm time starts at one hour after "Back by". Change it if you like.</p>
+    <label for="tpGap">Raise the alarm if not back</label><select id="tpGap"><option value="30">30 minutes after that</option><option value="60">1 hour after that</option><option value="120">2 hours after that</option><option value="">At a time I choose</option></select>
+    <div id="tpAlarmBox"><label for="tpAlarm">Raise the alarm at</label><input id="tpAlarm" type="datetime-local"></div>
+    <p class="small muted" id="tpAlarmNote" style="margin:4px 0 0"></p>
     <div class="row"><div><label for="tpPh1">Mobile aboard</label><input id="tpPh1" type="tel" autocomplete="off"></div><div><label for="tpPh2">Second mobile aboard</label><input id="tpPh2" type="tel" autocomplete="off"></div></div>
-    <div class="row"><div><label for="tpCar">Car and trailer at the ramp</label><input id="tpCar" maxlength="80" placeholder="e.g. white BT-50, rego…"></div><div><label for="tpGear">Radio or beacon aboard</label><input id="tpGear" maxlength="80" placeholder="e.g. PLB, VHF, none"></div></div>
+    <label for="tpGearSel">Radio or beacon aboard</label><select id="tpGearSel"><option value="">Choose…</option><option value="PLB">PLB</option><option value="EPIRB">EPIRB</option><option value="Fixed VHF radio">Fixed VHF radio</option><option value="Handheld VHF radio">Handheld VHF radio</option><option value="VHF radio and PLB or EPIRB">VHF radio and PLB or EPIRB</option><option value="None, phones only">None, phones only</option><option value="other">Something else…</option></select><input id="tpGear" maxlength="80" placeholder="Type what's aboard" aria-label="Radio or beacon details" style="margin-top:6px">
+    <label for="tpCar">Car and trailer at the ramp</label><input id="tpCar" maxlength="80" placeholder="e.g. white BT-50, rego…">
     <label for="tpNotes">Anything else (medical, kids aboard)</label><input id="tpNotes" maxlength="160">
     <div class="row"><div><label for="tpCName">Shore contact's name</label><input id="tpCName" maxlength="40" autocomplete="off"></div><div><label for="tpCPh">Their mobile</label><input id="tpCPh" type="tel" autocomplete="off"></div></div>
     <p class="small" id="tpErr" style="color:var(--coral-2);margin:10px 0 0" role="alert"></p>
@@ -1997,7 +2000,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='2.3.0', APP_DATE='29-12-2026';
+const APP_VERSION='2.3.1', APP_DATE='29-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){
@@ -2140,17 +2143,25 @@ const tpS=()=>S.tp=S.tp||{form:null,trip:null}, tpPad=n=>String(n).padStart(2,'0
 const tpISO=d=>`${d.getFullYear()}-${tpPad(d.getMonth()+1)}-${tpPad(d.getDate())}T${tpPad(d.getHours())}:${tpPad(d.getMinutes())}`;
 const tpT=(s,ref)=>{const d=new Date(s),t=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',hour12:true});return ref&&ref.slice(0,10)===s.slice(0,10)?t:`${t} ${d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}`};
 const TP_F={from:'tpFrom',out:'tpOut',area:'tpArea',back:'tpBack',alarm:'tpAlarm',ph1:'tpPh1',ph2:'tpPh2',car:'tpCar',gear:'tpGear',notes:'tpNotes',cname:'tpCName',cph:'tpCPh'};
-let tpWhoSel=[], tpAlarmTouched=false;
+let tpWhoSel=[];
+// A dropdown paired with a text box: "Something else…" reveals the box, any other choice fills it.
+function tpPair(sel,inp,focus){const s=$(sel),x=$(inp),o=s.value==='other';x.style.display=o?'':'none';if(!o)x.value=s.value;else if(focus){x.value='';x.focus()}}
+function tpPairSet(sel,inp){const v=$(inp).value,s=$(sel);s.value=[...s.options].some(o=>o.value===v)?v:'other';tpPair(sel,inp)}
+function tpTimes(){const add=(v,m)=>tpISO(new Date(new Date(v).getTime()+m*6e4)),dur=+$('tpDur').value,gap=+$('tpGap').value;
+  if(dur&&$('tpOut').value)$('tpBack').value=add($('tpOut').value,dur*60);
+  if(gap)$('tpAlarm').value=$('tpBack').value?add($('tpBack').value,gap):'';
+  $('tpAlarmBox').style.display=gap?'none':'';$('tpAlarmNote').textContent=gap&&$('tpAlarm').value?`Alarm time: ${tpT($('tpAlarm').value)}`:''}
 function tpFill(f){const now=new Date();now.setMinutes(Math.ceil(now.getMinutes()/15)*15,0,0);
   // people, phones, car and contact carry over from last time; times and destination never do
   const o=f||{},d={from:RAMPS[0],...o,area:'',notes:'',out:tpISO(now),back:'',alarm:''};
-  Object.entries(TP_F).forEach(([k,id])=>$(id).value=d[k]||'');tpWhoSel=o.who?[...o.who]:(S.me?[nm(S.me)]:[]);tpAlarmTouched=false;tpWho()}
+  Object.entries(TP_F).forEach(([k,id])=>$(id).value=d[k]||'');tpWhoSel=o.who?[...o.who]:(S.me?[nm(S.me)]:[]);$('tpAreaSel').value='';$('tpDur').value='';$('tpGap').value='60';tpPairSet('tpFromSel','tpFrom');tpPairSet('tpGearSel','tpGear');tpTimes();tpWho()}
 function tpWho(){const names=[...new Set([...CREW.map(c=>c.name),...tpWhoSel])];$('tpWho').innerHTML=names.map((n,i)=>`<button class="chip ${tpWhoSel.includes(n)?'on':''}" aria-pressed="${tpWhoSel.includes(n)}" onclick="tpTog(${i})">${esc(n)}</button>`).join('')+'<button class="chip" onclick="tpAdd()">＋ Add person</button>';tpWho.names=names}
 function tpTog(i){const n=tpWho.names[i];tpWhoSel=tpWhoSel.includes(n)?tpWhoSel.filter(x=>x!==n):[...tpWhoSel,n];tpWho()}
 function tpAdd(){const n=(prompt("Name? Add 'child' and an age for kids.")||'').trim().slice(0,30);if(n&&!tpWhoSel.includes(n)){tpWhoSel.push(n);tpWho()}}
-$('tpRamps').innerHTML=RAMPS.filter(x=>x!=='Other').map(x=>`<option value="${x}">`).join('');
-$('tpBack').addEventListener('change',()=>{const v=$('tpBack').value;if(v&&!tpAlarmTouched)$('tpAlarm').value=tpISO(new Date(new Date(v).getTime()+36e5))});
-$('tpAlarm').addEventListener('change',()=>tpAlarmTouched=true);
+$('tpFromSel').innerHTML=RAMPS.filter(x=>x!=='Other').map(x=>`<option>${x}</option>`).join('')+'<option value="other">Somewhere else…</option>';
+$('tpFromSel').addEventListener('change',()=>tpPair('tpFromSel','tpFrom',true));$('tpGearSel').addEventListener('change',()=>tpPair('tpGearSel','tpGear',true));
+['tpOut','tpDur','tpGap'].forEach(id=>$(id).addEventListener('change',tpTimes));
+$('tpBack').addEventListener('change',()=>{$('tpDur').value='';tpTimes()});
 function tpCheck(t){const now=Date.now(),D=s=>new Date(s).getTime();
   if(!t.who.length)return'Pick who\'s aboard.';if(!t.from)return'Add where you\'re launching.';if(!t.out)return'Add a launch time.';if(!t.area)return'Add where you\'re going. It tells rescuers where to look.';
   if(!t.back)return'Add a "Back by" time.';if(D(t.back)<=D(t.out))return'"Back by" needs to be after the launch time.';if(D(t.back)<=now)return'"Back by" is already in the past.';
@@ -2159,7 +2170,7 @@ function tpCheck(t){const now=Date.now(),D=s=>new Date(s).getTime();
 function tpText(t){const ph=[t.ph1,t.ph2].filter(Boolean).join(' or ');
   return `BOAT TRIP PLAN. Please reply OK.\n\n${t.cname}, you're our shore contact.\n\nBack by: ${tpT(t.back)}\nRAISE THE ALARM AT: ${tpT(t.alarm)}\n\nIf you haven't heard from us by then:\n1. Ring ${ph}\n2. No answer? Call 000 straight away, say a boat is overdue on the water, and read this out.\n\nAboard (${t.who.length}): ${t.who.join(', ')}\nLaunching: ${t.from}, ${tpT(t.out)}\nGoing to: ${t.area}\nBoat: ${BOAT_DESC}\nPhoto: ${location.origin+location.pathname.replace(/index\.html$/,'')}photos/mq552-side.jpg`
    +(t.car?`\nCar and trailer: ${t.car}`:'')+`\nRadio or beacon: ${t.gear||'not stated'}`+(t.notes?`\nNotes: ${t.notes}`:'')+`\n\nWe'll message you when we're back.`}
-function tpMake(){const t={who:[...tpWhoSel]};Object.entries(TP_F).forEach(([k,id])=>t[k]=$(id).value.trim());const e=tpCheck(t);$('tpErr').textContent=e;if(e)return;
+function tpMake(){const t={who:[...tpWhoSel]};Object.entries(TP_F).forEach(([k,id])=>t[k]=$(id).value.trim());t.area=[$('tpAreaSel').value,t.area].filter(Boolean).join(': ');const e=tpCheck(t);$('tpErr').textContent=e;if(e)return;
   tpS().form=t;tpS().trip={...t,sent:false,ok:false,msg:tpText(t)};save();tpRender();window.scrollTo({top:0,behavior:'smooth'})}
 // kind: sms | share | copy
 function tpSend(kind){const t=tpS().trip;if(!t)return;const done=()=>{t.sent=true;save();tpRender()};
