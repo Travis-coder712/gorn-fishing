@@ -14,7 +14,8 @@ Last updated: 28 December 2026 (v2.0.0).
 | 66 | How to get a boat licence | ✅ Boat Licence page |
 | 67 | Research the maker | ✅ what exists online is on the Boat page; ⬜ August 1987 Trailerboat Fisherman test |
 | 68 | Useful links page | ✅ v2.2.1 |
-| 69 | Trip notification form with overdue alert to a shore contact (server-side timer; phones kept private; crew PIN) | ⬜ options put to Merv 29-12-2026 |
+| 69 | Trip plan to a shore contact (Tell Someone page; on-phone only) | ✅ v2.3.0 |
+| 70 | Automatic overdue texts from the server (needs crew PIN + SMS account) | ⬜ after VF7 Carrum confirms whether it takes log-ons |
 | 61 | Resolve HIN / maker / year mismatch between the form and the plate | ⬜ crew |
 | 62 | Rego expiry (boat + trailer), trailer ATM, motor serial, where it lives | ⬜ crew |
 | 63 | Interior photos → proper cabin plan | ⬜ crew |

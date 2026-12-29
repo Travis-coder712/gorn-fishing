@@ -261,6 +261,7 @@ body.subview .top img{display:none}
     <div style="padding:14px 18px"><div class="eyebrow">We bought a boat</div><h3 style="font-size:22px">MQ552 · $7,000</h3>
     <p class="small muted" style="margin:4px 0 0">Jeaba half cabin, Yamaha 115, Boeing tandem trailer. <a href="#" onclick="go('boat');return false">Meet the boat →</a></p></div>
   </div>
+  <div class="card" id="homeTp"></div>
   <div class="card" style="border-color:var(--coral)" id="homeDeadline"></div>
 
   <div class="card">
@@ -287,6 +288,7 @@ body.subview .top img{display:none}
     <h3>🚦 Before the first run</h3>
     <p class="small muted">If any of these is a no, the boat stays on the trailer.</p>
     <ul class="tidy small">
+      <li><b>Someone ashore has the trip plan</b> and has replied. <a href="#" onclick="go('tripplan');return false">Write it →</a></li>
       <li><b>Bouncing aboard.</b> They're our only licensed skipper so far. Merv and Ace can only drive with Bouncing on board, ready to take over. <a href="#" onclick="go('licence');return false">Get your boat licence →</a></li>
       <li><b>Boat and trailer rego both current</b>, with the transfers lodged.</li>
       <li><b>Liability cover</b> in place.</li>
@@ -1165,11 +1167,38 @@ body.subview .top img{display:none}
   </div>
 </section>
 
+<!-- ========== TRIP PLAN (shore contact) ========== -->
+<section class="view" id="v-tripplan">
+  <div class="sec"><div class="eyebrow">Safety · every trip</div><h2>Tell someone ashore</h2><div class="sub">Send your plan to someone who isn't on the boat, with a time to raise the alarm.</div></div>
+  <div id="tpActive"></div>
+  <div class="card" id="tpForm">
+    <h3>📝 Trip plan</h3>
+    <label>Who's aboard</label><div class="chips" id="tpWho"></div>
+    <div class="row"><div><label for="tpFrom">Launching from</label><input id="tpFrom" list="tpRamps" autocomplete="off"><datalist id="tpRamps"></datalist></div></div>
+    <label for="tpOut">Launch time</label><input id="tpOut" type="datetime-local">
+    <label for="tpArea">Where we're going (area, marks, any second stop)</label><input id="tpArea" maxlength="160" placeholder="e.g. Snapper off Mornington, 18 m, then lunch at Frankston">
+    <label for="tpBack">Back by</label><input id="tpBack" type="datetime-local">
+    <label for="tpAlarm">Raise the alarm at</label><input id="tpAlarm" type="datetime-local">
+    <p class="small muted" style="margin:4px 0 0">The alarm time starts at one hour after "Back by". Change it if you like.</p>
+    <div class="row"><div><label for="tpPh1">Mobile aboard</label><input id="tpPh1" type="tel" autocomplete="off"></div><div><label for="tpPh2">Second mobile aboard</label><input id="tpPh2" type="tel" autocomplete="off"></div></div>
+    <div class="row"><div><label for="tpCar">Car and trailer at the ramp</label><input id="tpCar" maxlength="80" placeholder="e.g. white BT-50, rego…"></div><div><label for="tpGear">Radio or beacon aboard</label><input id="tpGear" maxlength="80" placeholder="e.g. PLB, VHF, none"></div></div>
+    <label for="tpNotes">Anything else (medical, kids aboard)</label><input id="tpNotes" maxlength="160">
+    <div class="row"><div><label for="tpCName">Shore contact's name</label><input id="tpCName" maxlength="40" autocomplete="off"></div><div><label for="tpCPh">Their mobile</label><input id="tpCPh" type="tel" autocomplete="off"></div></div>
+    <p class="small" id="tpErr" style="color:var(--coral-2);margin:10px 0 0" role="alert"></p>
+    <button class="btn" style="width:100%;margin-top:12px;padding:14px" onclick="tpMake()">Write the message</button>
+    <p class="small muted">🔒 Stays on this phone. It isn't sent to the crew's shared data, because anyone with the app link could read that.</p>
+  </div>
+  <div class="card"><h3>📻 Log on with the Coast Guard too</h3>
+    <p class="small"><b>VF7 Carrum</b> (Australian Volunteer Coast Guard) is on Launching Way, right at our ramp. It patrols roughly Seaford to Sandringham.</p>
+    <ul class="tidy small"><li><b>Ring first: <a href="tel:0397727638">(03) 9772 7638</a>.</b> Ask if they take trip log-ons, on which days and hours, and what they do if you don't log off.</li><li>They're volunteers, reportedly on duty at weekends. <b>Don't assume anyone is listening.</b></li><li>Coast Guard also has an online system called TripWatch. We couldn't confirm what it does when a boat is overdue, so ask about that too.</li><li>If you log on, you must log off, or you could start a search.</li></ul>
+    <p class="small"><b>In an emergency: 000 or VHF 16.</b></p></div>
+</section>
+
 <!-- ========== LINKS ========== -->
 <section class="view" id="v-links">
   <div class="sec"><div class="eyebrow">Bookmarks</div><h2>Useful links</h2><div class="sub">Got a good one? Post it in the group chat and we'll add it.</div></div>
   <div class="card"><h3>🛒 Parts &amp; gear</h3><div class="item"><div class="main"><a href="https://www.boataccessoriesaustralia.com.au/" target="_blank" rel="noopener"><b>Boat Accessories Australia</b></a><div class="small muted">Odds and ends for boats. Used and recommended by the crew</div></div></div></div>
-  <div class="card"><h3>🚨 Safety</h3><div class="item"><div class="main"><a href="https://www.vic.gov.au/marine-search-and-rescue-unit-locations" target="_blank" rel="noopener"><b>Marine Search and Rescue units</b></a><div class="small muted">Our local units, including Carrum, Mornington and Safety Beach. In an emergency call 000</div></div></div><div class="item"><div class="main"><a href="https://safetransport.vic.gov.au/news/introducing-the-deckee-app-for-victorian-boaters/" target="_blank" rel="noopener"><b>DECKEE app</b></a><div class="small muted">Free boating app backed by Safe Transport Victoria: trip logging and live location sharing</div></div></div><div class="item"><div class="main"><a href="https://beacons.amsa.gov.au" target="_blank" rel="noopener"><b>Register an EPIRB or PLB</b></a><div class="small muted">Free, with AMSA</div></div></div></div>
+  <div class="card"><h3>🚨 Safety</h3><div class="item"><div class="main"><a href="https://www.vic.gov.au/marine-search-and-rescue-unit-locations" target="_blank" rel="noopener"><b>Marine Search and Rescue units</b></a><div class="small muted">Our local units, including Carrum, Mornington and Safety Beach. In an emergency call 000</div></div></div><div class="item"><div class="main"><a href="tel:0397727638"><b>VF7 Carrum Coast Guard: (03) 9772 7638</b></a><div class="small muted">Launching Way, at our ramp. Volunteers, so not always staffed. Emergencies: 000 or VHF 16</div></div></div><div class="item"><div class="main"><a href="https://safetransport.vic.gov.au/news/introducing-the-deckee-app-for-victorian-boaters/" target="_blank" rel="noopener"><b>DECKEE app</b></a><div class="small muted">Free boating app backed by Safe Transport Victoria: trip logging and live location sharing</div></div></div><div class="item"><div class="main"><a href="https://beacons.amsa.gov.au" target="_blank" rel="noopener"><b>Register an EPIRB or PLB</b></a><div class="small muted">Free, with AMSA</div></div></div></div>
   <div class="card"><h3>🌤️ Weather &amp; water</h3><div class="item"><div class="main"><a href="http://www.bom.gov.au/vic/forecasts/portphillip.shtml" target="_blank" rel="noopener"><b>BOM Port Phillip forecast</b></a><div class="small muted">Forecast and warnings</div></div></div><div class="item"><div class="main"><a href="http://www.bom.gov.au/marine/" target="_blank" rel="noopener"><b>BOM marine</b></a><div class="small muted">Wind, waves and radar</div></div></div><div class="item"><div class="main"><a href="https://betterboating.vic.gov.au" target="_blank" rel="noopener"><b>Better Boating Victoria</b></a><div class="small muted">Ramps and upgrades</div></div></div></div>
   <div class="card"><h3>📋 Licence &amp; rego</h3><div class="item"><div class="main"><a href="https://www.vicroads.vic.gov.au/licences/boat-motorbike-other-licences/marine-boat-licence" target="_blank" rel="noopener"><b>VicRoads marine licence</b></a><div class="small muted">Apply and check fees</div></div></div><div class="item"><div class="main"><a href="https://vicroads.vic.gov.au/buy-sell-transfer/buy-sell-transfer-vessel" target="_blank" rel="noopener"><b>VicRoads boat transfer</b></a><div class="small muted">For MQ552</div></div></div><div class="item"><div class="main"><a href="https://safetransport.vic.gov.au/wp-content/uploads/2023/10/ST204_2023_update_ST-Vic__Boating-Safety-Handbook_Full-Doc_V1INT.pdf" target="_blank" rel="noopener"><b>Boating handbook (PDF, 16 MB)</b></a><div class="small muted">What the licence test is based on</div></div></div><div class="item"><div class="main"><a href="https://www.ppsr.gov.au" target="_blank" rel="noopener"><b>PPSR</b></a><div class="small muted">Finance check</div></div></div></div>
   <div class="card"><h3>🎣 Fishing</h3><div class="item"><div class="main"><a href="https://service.vic.gov.au/fishing" target="_blank" rel="noopener"><b>Fishing licence</b></a><div class="small muted">Buy online</div></div></div><div class="item"><div class="main"><a href="https://vfa.vic.gov.au/recreational-fishing/recreational-fishing-guide" target="_blank" rel="noopener"><b>VFA fishing guide</b></a><div class="small muted">Size and bag limits</div></div></div></div>
@@ -1359,7 +1388,7 @@ const ICON={
  conditions:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
  more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
-const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['licence','Boat Licence','🎓'],['quiz','Licence Quiz','🧠'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰'],['links','Useful Links','🔗'],['archive','Past Boats','🗄️']];
+const VIEWS=[['home','Home','🏠'],['boat','The Boat','🛥️'],['conditions','Conditions','🌤️'],['money','Money','💰'],['legal','Get Legal','📋'],['licence','Boat Licence','🎓'],['quiz','Licence Quiz','🧠'],['water','On the Water','⚓'],['ready','Get it Ready','🔧'],['seasons','Seasons','🐟'],['todo','To-do','✅'],['upgrades','Upgrades','🛋️'],['merch','Votes & Merch','🧢'],['tripplan','Tell Someone','🛟'],['trips','Trip Log','🎣'],['calendar','Calendar','📅'],['upkeep','Upkeep','🧰'],['links','Useful Links','🔗'],['archive','Past Boats','🗄️']];
 function navBtn(id,label){return `<button data-v="${id}" onclick="${id==='more'?'openMenu()':`go('${id}')`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${label}</button>`}
 $('nav').innerHTML=navBtn('home','Home')+navBtn('boat','Boat')+navBtn('conditions','Conditions')+navBtn('money','Money')+navBtn('more','Menu');
 const menuHTML=(list,fromSheet)=>list.map(([id,l,e])=>`<button onclick="go('${id}'${fromSheet?",'replace'":''})"><span>${e}</span>${l}</button>`).join('');
@@ -1381,6 +1410,7 @@ function go(v,mode){
   if(v!==curView)window.scrollTo({top:0});
   curView=v; document.body.classList.toggle('subview',v!=='home');
   if(v==='archive') loadArchive();
+  if(v==='tripplan') tpRender();
   if(v==='quiz') quizHome(); else if(window.speechSynthesis)speechSynthesis.cancel();
   if(v==='conditions'&&!condLoaded) loadConditions();
   if(v==='conditions'){if(!SPECIES_GUIDE)loadGuides();else setTimeout(()=>{if(spotMap&&$('spotMap').offsetWidth){spotMap.invalidateSize();renderSpots()}},60)}
@@ -1967,7 +1997,7 @@ function renderTrips(){
 
 /* ================= APP VERSION ================= */
 // Bump APP_VERSION here AND in version.json together on every release.
-const APP_VERSION='2.2.1', APP_DATE='29-12-2026';
+const APP_VERSION='2.3.0', APP_DATE='29-12-2026';
 $('verLine').innerHTML=`<b>Version ${APP_VERSION}</b> · ${APP_DATE} · <span id="verCheck">checking for updates…</span>`;
 $('verMore').textContent='v'+APP_VERSION;
 async function checkVersion(){
@@ -2100,6 +2130,75 @@ async function renderSpots(){
   fit();setTimeout(fit,120);
 }
 function flyTo(lat,lon){if(spotMap&&$('spotMap').offsetWidth){spotMap.setView([lat,lon],13);$('spotMap').scrollIntoView({behavior:'smooth',block:'center'})}}
+
+/* ================= TRIP PLAN FOR A SHORE CONTACT ================= */
+// Lives only in this phone's storage: names, mobiles and "the house is empty" don't belong in the shared state, which is public.
+// There is no background alarm. The person ashore is the alarm; the app writes the message and tracks the trip while it's open.
+// S.tp = {form, trip:{...form, sent, ok, msg}}
+const BOAT_DESC='White fibreglass half cabin with a blue stripe, about 5.5 m, Yamaha 115 outboard, rego MQ552';
+const tpS=()=>S.tp=S.tp||{form:null,trip:null}, tpPad=n=>String(n).padStart(2,'0');
+const tpISO=d=>`${d.getFullYear()}-${tpPad(d.getMonth()+1)}-${tpPad(d.getDate())}T${tpPad(d.getHours())}:${tpPad(d.getMinutes())}`;
+const tpT=(s,ref)=>{const d=new Date(s),t=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',hour12:true});return ref&&ref.slice(0,10)===s.slice(0,10)?t:`${t} ${d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}`};
+const TP_F={from:'tpFrom',out:'tpOut',area:'tpArea',back:'tpBack',alarm:'tpAlarm',ph1:'tpPh1',ph2:'tpPh2',car:'tpCar',gear:'tpGear',notes:'tpNotes',cname:'tpCName',cph:'tpCPh'};
+let tpWhoSel=[], tpAlarmTouched=false;
+function tpFill(f){const now=new Date();now.setMinutes(Math.ceil(now.getMinutes()/15)*15,0,0);
+  // people, phones, car and contact carry over from last time; times and destination never do
+  const o=f||{},d={from:RAMPS[0],...o,area:'',notes:'',out:tpISO(now),back:'',alarm:''};
+  Object.entries(TP_F).forEach(([k,id])=>$(id).value=d[k]||'');tpWhoSel=o.who?[...o.who]:(S.me?[nm(S.me)]:[]);tpAlarmTouched=false;tpWho()}
+function tpWho(){const names=[...new Set([...CREW.map(c=>c.name),...tpWhoSel])];$('tpWho').innerHTML=names.map((n,i)=>`<button class="chip ${tpWhoSel.includes(n)?'on':''}" aria-pressed="${tpWhoSel.includes(n)}" onclick="tpTog(${i})">${esc(n)}</button>`).join('')+'<button class="chip" onclick="tpAdd()">＋ Add person</button>';tpWho.names=names}
+function tpTog(i){const n=tpWho.names[i];tpWhoSel=tpWhoSel.includes(n)?tpWhoSel.filter(x=>x!==n):[...tpWhoSel,n];tpWho()}
+function tpAdd(){const n=(prompt("Name? Add 'child' and an age for kids.")||'').trim().slice(0,30);if(n&&!tpWhoSel.includes(n)){tpWhoSel.push(n);tpWho()}}
+$('tpRamps').innerHTML=RAMPS.filter(x=>x!=='Other').map(x=>`<option value="${x}">`).join('');
+$('tpBack').addEventListener('change',()=>{const v=$('tpBack').value;if(v&&!tpAlarmTouched)$('tpAlarm').value=tpISO(new Date(new Date(v).getTime()+36e5))});
+$('tpAlarm').addEventListener('change',()=>tpAlarmTouched=true);
+function tpCheck(t){const now=Date.now(),D=s=>new Date(s).getTime();
+  if(!t.who.length)return'Pick who\'s aboard.';if(!t.from)return'Add where you\'re launching.';if(!t.out)return'Add a launch time.';if(!t.area)return'Add where you\'re going. It tells rescuers where to look.';
+  if(!t.back)return'Add a "Back by" time.';if(D(t.back)<=D(t.out))return'"Back by" needs to be after the launch time.';if(D(t.back)<=now)return'"Back by" is already in the past.';
+  if(!t.alarm||D(t.alarm)<=D(t.back))return'The alarm time needs to be after "Back by".';if(!t.ph1)return'Add a mobile number that will be aboard.';if(!t.cname)return'Add your shore contact\'s name.';
+  if(t.who.some(w=>w.toLowerCase()===t.cname.toLowerCase()))return`${t.cname} is on the boat. Pick someone staying ashore.`;return''}
+function tpText(t){const ph=[t.ph1,t.ph2].filter(Boolean).join(' or ');
+  return `BOAT TRIP PLAN. Please reply OK.\n\n${t.cname}, you're our shore contact.\n\nBack by: ${tpT(t.back)}\nRAISE THE ALARM AT: ${tpT(t.alarm)}\n\nIf you haven't heard from us by then:\n1. Ring ${ph}\n2. No answer? Call 000 straight away, say a boat is overdue on the water, and read this out.\n\nAboard (${t.who.length}): ${t.who.join(', ')}\nLaunching: ${t.from}, ${tpT(t.out)}\nGoing to: ${t.area}\nBoat: ${BOAT_DESC}\nPhoto: ${location.origin+location.pathname.replace(/index\.html$/,'')}photos/mq552-side.jpg`
+   +(t.car?`\nCar and trailer: ${t.car}`:'')+`\nRadio or beacon: ${t.gear||'not stated'}`+(t.notes?`\nNotes: ${t.notes}`:'')+`\n\nWe'll message you when we're back.`}
+function tpMake(){const t={who:[...tpWhoSel]};Object.entries(TP_F).forEach(([k,id])=>t[k]=$(id).value.trim());const e=tpCheck(t);$('tpErr').textContent=e;if(e)return;
+  tpS().form=t;tpS().trip={...t,sent:false,ok:false,msg:tpText(t)};save();tpRender();window.scrollTo({top:0,behavior:'smooth'})}
+// kind: sms | share | copy
+function tpSend(kind){const t=tpS().trip;if(!t)return;const done=()=>{t.sent=true;save();tpRender()};
+  if(kind==='sms'){location.href=`sms:${t.cph.replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(t.msg)}`;done()}
+  else if(kind==='share'&&navigator.share)navigator.share({text:t.msg}).then(done).catch(()=>{});
+  else (navigator.clipboard?navigator.clipboard.writeText(t.msg):Promise.reject()).then(()=>{alert('Copied. Paste it into a message to '+t.cname+'.');done()}).catch(()=>alert('Couldn\'t copy. Press and hold the message text to copy it.'))}
+function tpOK(){tpS().trip.ok=true;save();tpRender()}
+function tpLate(m){const t=tpS().trip,base=Math.max(Date.now(),new Date(t.back).getTime()),gap=new Date(t.alarm)-new Date(t.back);
+  t.back=tpISO(new Date(base+m*6e4));t.alarm=tpISO(new Date(base+m*6e4+gap));
+  t.msg=`BOAT TRIP UPDATE. Please reply OK.\n\n${t.cname}, we're all fine but running late.\n\nNew back by: ${tpT(t.back)}\nNew RAISE THE ALARM time: ${tpT(t.alarm)}\n\nEverything else in the plan is the same.`;
+  t.sent=false;t.ok=false;t.upd=true;save();tpRender()}
+function tpBack(){const t=tpS().trip;t.home=true;t.msg=`We're back safe, ${t.cname}. Everyone's ashore. You can stand down, thanks.`;t.sent=false;save();tpRender()}
+function tpClose(log){const t=tpS().trip;tpS().trip=null;save();
+  if(log){go('trips');resetTrip();trip.date=t.out.slice(0,10);trip.ramp=RAMPS.includes(t.from)?t.from:'Other';trip.who=CREW.filter(c=>t.who.includes(c.name)).map(c=>c.id);trip.spot=t.area.slice(0,80);fillTripForm();$('tripFormCard').scrollIntoView({behavior:'smooth'})}else tpRender()}
+function tpCancel(){if(confirm('Cancel this plan? If you already sent it, tell your shore contact.')){tpS().trip=null;save();tpRender()}}
+function tpStatus(t){const n=Date.now(),b=new Date(t.back).getTime(),a=new Date(t.alarm).getTime();
+  if(t.home)return['🏠 Back safe','var(--green)','Now tell '+t.cname+'.'];
+  if(n>=a)return['🚨 Past the alarm time','var(--red)',`${t.cname} may be calling 000 now. If you're safe, ring them straight away.`];
+  if(n>=b)return['⏰ Overdue','var(--coral)',`Due back ${tpT(t.back,tpISO(new Date()))}. Ring ${t.cname} before ${tpT(t.alarm,tpISO(new Date()))}.`];
+  if(!t.sent)return[t.upd?'✉️ Send the new time':'✉️ Not sent yet','var(--amber)',t.upd?`${t.cname} still has the old time.`:'Send it before you launch.'];
+  if(!t.ok)return['⏳ Waiting for a reply','var(--amber)',t.upd?`Until ${t.cname} replies, assume the old alarm time stands.`:`Don't launch until ${t.cname} has replied.`];
+  return['🛟 '+t.cname+' has your plan','var(--green)',`Back by ${tpT(t.back,tpISO(new Date()))}. Alarm at ${tpT(t.alarm,tpISO(new Date()))}.`]}
+function tpRender(){const t=tpS().trip,home=$('homeTp');
+  $('tpForm').style.display=t?'none':'';
+  if(!t){$('tpActive').innerHTML='';if(!$('tpOut').value||tpRender.had)tpFill(tpS().form);tpRender.had=false;
+    home.style.borderColor='';home.innerHTML=`<div class="dayhead"><h3>🛟 Going out?</h3><a href="#" onclick="go('tripplan');return false" class="small">Write a trip plan →</a></div><p class="small muted">Tell someone ashore where you're going and when to raise the alarm.</p>`;return}
+  tpRender.had=true;const [title,col,sub]=tpStatus(t);
+  home.style.borderColor=col;home.innerHTML=`<div class="dayhead"><h3 style="color:${col}">${esc(title)}</h3><a href="#" onclick="go('tripplan');return false" class="small">Open →</a></div><p class="small">${esc(sub)}</p>`;
+  const needSend=!t.sent;
+  $('tpActive').innerHTML=`<div class="card" style="border-color:${col}"><h3 style="color:${col};font-size:22px">${esc(title)}</h3><p>${esc(sub)}</p>
+    ${t.cph?`<a class="btn ghost sm" style="text-decoration:none;display:inline-block" href="tel:${esc(t.cph.replace(/[^\d+]/g,''))}">📞 Ring ${esc(t.cname)}</a>`:''}
+    <pre style="white-space:pre-wrap;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;user-select:text;-webkit-user-select:text">${esc(t.msg)}</pre>
+    <div class="row"><button class="btn ${needSend?'':'ghost'}" onclick="tpSend('sms')">💬 Text it</button><button class="btn ghost" onclick="tpSend('share')">WhatsApp / share</button><button class="btn ghost" onclick="tpSend('copy')">Copy</button></div>
+    ${t.sent&&!t.ok&&!t.home?`<button class="btn" style="width:100%;margin-top:10px;padding:14px" onclick="tpOK()">✅ ${esc(t.cname)} replied OK</button>`:''}
+    ${t.home?`<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="tpClose(true)">Finish and log the trip</button><button class="btn ghost" onclick="tpClose(false)">Finish</button></div>`
+     :t.sent||t.upd?`<button class="btn" style="width:100%;margin-top:10px;padding:14px;background:var(--teal)" onclick="tpBack()">🏠 We're back safe</button><div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="tpLate(30)">30 min late</button><button class="btn ghost sm" onclick="tpLate(60)">1 hour late</button><button class="btn ghost sm" onclick="tpLate(120)">2 hours late</button></div>`:''}
+    ${t.home?'':`<p class="small muted" style="margin-top:12px">⏰ <b>Set an alarm on your phone for ${tpT(t.back,tpISO(new Date()))}.</b> This app can't alert anyone while it's closed, and it can't tell whether a message arrived. ${esc(t.cname)} is the alarm.</p><button class="btn ghost sm" onclick="tpCancel()">Cancel plan</button>`}</div>`}
+tpRender();setInterval(()=>{if(!document.hidden&&tpS().trip)tpRender()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tpS().trip)tpRender()});
 
 /* ================= LICENCE QUIZ ================= */
 // data/quiz.json: tests = Safe Transport Victoria's own practice tests with their answers · own = our questions from the 2023 handbook (p = printed page).
